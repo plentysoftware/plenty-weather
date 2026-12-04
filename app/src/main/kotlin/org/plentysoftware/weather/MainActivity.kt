@@ -42,13 +42,13 @@ abstract class WeatherBaseActivity : BaseSimpleActivity() {
 
 /**
  * Plenty Weather: the place's weather in the coloured top bar, then Today (the long scroll), Hourly, Week, Radar and
- * Alerts along the bottom. Swipe sideways (or tap the dots) to go between places.
+ * Alerts along the bottomBar. Swipe sideways (or tap the dots) to go between places.
  */
 class MainActivity : WeatherBaseActivity() {
     private val prefs by lazy { WeatherPrefs(this) }
     private val work = Executors.newSingleThreadExecutor()
-    private lateinit var top: PlentyTopBar
-    private lateinit var bottom: PlentyBottomBar
+    private lateinit var topBar: PlentyTopBar
+    private lateinit var bottomBar: PlentyBottomBar
     private lateinit var content: FrameLayout
     private var places: List<Place> = emptyList()
     private var weather: Weather? = null
@@ -68,19 +68,19 @@ class MainActivity : WeatherBaseActivity() {
         super.onCreate(savedInstanceState)
         tab = savedInstanceState?.getString("tab") ?: intent.getStringExtra(EXTRA_TAB) ?: TODAY
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        top = PlentyTopBar(this)
+        topBar = PlentyTopBar(this)
         content = FrameLayout(this)
-        bottom = PlentyBottomBar(this)
-        root.addView(top, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        bottomBar = PlentyBottomBar(this)
+        root.addView(topBar, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         root.addView(content, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
-        root.addView(bottom, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        root.addView(bottomBar, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         setContentView(root)
         androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
-        top.addAction(org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(R.string.w_settings)) {
+        topBar.addAction(org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(R.string.w_settings)) {
             startActivity(Intent(this, WeatherSettingsActivity::class.java))
         }
-        top.setOnClickListener { openPlaces() }
-        bottom.setTabs(
+        topBar.setOnClickListener { openPlaces() }
+        bottomBar.setTabs(
             listOf(
                 PlentyBottomBar.Tab(TODAY, R.drawable.w_ic_today, getString(R.string.w_today)),
                 PlentyBottomBar.Tab(HOURLY, R.drawable.w_ic_hourly, getString(R.string.w_hourly)),
@@ -90,15 +90,15 @@ class MainActivity : WeatherBaseActivity() {
             ),
             tab,
         )
-        bottom.onSelect = { id -> tab = id; draw() }
-        bottom.onReselect = { if (it == TODAY) (content.getChildAt(0) as? ViewGroup)?.let { v -> scrollTop(v) } }
+        bottomBar.onSelect = { id -> tab = id; draw() }
+        bottomBar.onReselect = { if (it == TODAY) (content.getChildAt(0) as? ViewGroup)?.let { v -> scrollTop(v) } }
         handleIncoming(intent)
         org.plentysoftware.welcome.PlentyWelcome.maybeShow(this)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        intent.getStringExtra(EXTRA_TAB)?.let { tab = it; bottom.select(it) }
+        intent.getStringExtra(EXTRA_TAB)?.let { tab = it; bottomBar.select(it) }
         intent.getStringExtra(EXTRA_PLACE)?.let { id -> places.indexOfFirst { it.id == id }.takeIf { it >= 0 }?.let { prefs.selected = it } }
         handleIncoming(intent)
         load(force = false)
@@ -106,13 +106,13 @@ class MainActivity : WeatherBaseActivity() {
 
     /** A place handed over by another app (a geo: link from Plenty Maps, or a shared map link). */
     private fun handleIncoming(i: Intent?) {
-        val text = when (i?.action) {
+        val incoming = when (i?.action) {
             Intent.ACTION_VIEW -> i.dataString
             Intent.ACTION_SEND -> i.getStringExtra(Intent.EXTRA_TEXT)
             else -> null
         } ?: return
-        val (lat, lon) = Geo.parse(text) ?: return
-        val label = Regex("""\(([^)]{1,60})\)""").find(text)?.groupValues?.get(1)
+        val (lat, lon) = Geo.parse(incoming) ?: return
+        val label = Regex("""\(([^)]{1,60})\)""").find(incoming)?.groupValues?.get(1)
         work.execute {
             val named = label?.let { it to "" } ?: Here.name(this, lat, lon)
             val p = Places.add(this, Place("", named?.first ?: Geo.describe(lat, lon), named?.second ?: "", lat, lon))
@@ -122,7 +122,7 @@ class MainActivity : WeatherBaseActivity() {
                 load(force = true)
             }
         }
-        i.action = null
+        i?.action = null
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -132,8 +132,8 @@ class MainActivity : WeatherBaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        top.colour()
-        bottom.colour()
+        topBar.colour()
+        bottomBar.colour()
         val page = getProperBackgroundColor()
         window.setStatusBarAppearance(PlentyTheme.shownBarColor(this))
         window.setNavigationBarAppearance(page)
@@ -220,7 +220,7 @@ class MainActivity : WeatherBaseActivity() {
 
     // ---------------------------------------------------------------- drawing
 
-    private val text get() = getProperTextColor()
+    private val ink get() = getProperTextColor()
     private val muted get() = PlentyTheme.mix(getProperTextColor(), getProperBackgroundColor(), 0.4f)
     private val accent get() = PlentyTheme.textAccent(this)
     private val card get() = PlentyUi.cardColor(this)
@@ -256,8 +256,8 @@ class MainActivity : WeatherBaseActivity() {
     private fun drawTop() {
         val p = place
         val w = weather?.takeIf { it.placeId == p?.id }
-        top.setTitle(p?.name ?: getString(R.string.w_app_title))
-        top.setSubtitle(
+        topBar.setTitle(p?.name ?: getString(R.string.w_app_title))
+        topBar.setSubtitle(
             when {
                 p == null -> null
                 places.size > 1 -> (if (p.mine) getString(R.string.w_my_location) + " · " else "") + "${prefs.selected + 1} of ${places.size}"
@@ -265,7 +265,7 @@ class MainActivity : WeatherBaseActivity() {
                 else -> p.area.takeIf { it.isNotBlank() }
             },
         )
-        top.slot.removeAllViews()
+        topBar.slot.removeAllViews()
         if (p == null) return
         val on = PlentyTheme.onColor(PlentyTheme.shownBarColor(this))
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -299,8 +299,8 @@ class MainActivity : WeatherBaseActivity() {
             box.addView(PlentyUi.text(this, line.joinToString(" · "), 1f, on, bold = true))
         }
         if (places.size > 1) box.addView(dots(on))
-        top.slot.addView(box)
-        top.slot.setPadding(0, dp(2), dp(10), 0)
+        topBar.slot.addView(box)
+        topBar.slot.setPadding(0, dp(2), dp(10), 0)
     }
 
     private fun dots(on: Int) = LinearLayout(this).apply {
@@ -368,7 +368,7 @@ class MainActivity : WeatherBaseActivity() {
     private fun heading(title: String, action: String? = null, onAction: (() -> Unit)? = null) = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        addView(PlentyUi.text(this@MainActivity, title, 0.95f, text, bold = true), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        addView(PlentyUi.text(this@MainActivity, title, 0.95f, ink, bold = true), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         if (action != null) addView(PlentyUi.text(this@MainActivity, action, 0.9f, accent, bold = true).apply {
             minHeight = dp(40); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, 0, 0)
             setOnClickListener { onAction?.invoke() }
@@ -378,7 +378,7 @@ class MainActivity : WeatherBaseActivity() {
     private fun emptyPlaces(): View {
         val col = column()
         val b = box()
-        b.addView(PlentyUi.text(this, getString(R.string.w_empty_title), 1.2f, text, bold = true))
+        b.addView(PlentyUi.text(this, getString(R.string.w_empty_title), 1.2f, ink, bold = true))
         b.addView(PlentyUi.text(this, getString(R.string.w_empty_text), 0.95f, muted).apply { setPadding(0, dp(6), 0, dp(10)) })
         b.addView(button(getString(R.string.w_use_my_location)) { startActivity(Intent(this, PlacesActivity::class.java).putExtra(PlacesActivity.EXTRA_MINE, true)) })
         b.addView(button(getString(R.string.w_search_place), main = false) { openPlaces() }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
@@ -392,8 +392,8 @@ class MainActivity : WeatherBaseActivity() {
         textSize = 16f
         typeface = Typeface.DEFAULT_BOLD
         minHeight = dp(48)
-        val bg = if (main) PlentyTheme.buttonColor(this@MainActivity) else PlentyTheme.mix(card, text, 0.08f)
-        setTextColor(if (main) PlentyTheme.onColor(bg) else this@MainActivity.text)
+        val bg = if (main) PlentyTheme.buttonColor(this@MainActivity) else PlentyTheme.mix(card, ink, 0.08f)
+        setTextColor(if (main) PlentyTheme.onColor(bg) else this@MainActivity.ink)
         background = PlentyUi.rounded(this@MainActivity, bg, 16)
         setOnClickListener { onClick() }
     }
@@ -407,7 +407,7 @@ class MainActivity : WeatherBaseActivity() {
             val words = d.text ?: d.short
             if (!words.isNullOrBlank()) {
                 val b = box()
-                b.addView(PlentyUi.text(this, "Today: $words", 0.95f, text).apply { setLineSpacing(0f, 1.15f) })
+                b.addView(PlentyUi.text(this, "Today: $words", 0.95f, ink).apply { setLineSpacing(0f, 1.15f) })
                 if (d.fireDanger != null && Tiles.FIRE !in prefs.tiles) b.addView(PlentyUi.text(this, "Fire danger: ${d.fireDanger}", 0.85f, muted).apply { setPadding(0, dp(6), 0, 0) })
                 gap(col, b)
             }
@@ -444,7 +444,7 @@ class MainActivity : WeatherBaseActivity() {
             addView(PlentyUi.text(this@MainActivity, wr.short, 1f, fg, bold = true))
             val until = wr.expires?.let { "until " + Words.time(this@MainActivity, it, zone) } ?: ""
             addView(PlentyUi.text(this@MainActivity, listOf(wr.title.takeIf { it != wr.short }, until).filter { !it.isNullOrBlank() }.joinToString(" · "), 0.88f, fg))
-            setOnClickListener { tab = ALERTS; bottom.select(ALERTS); draw() }
+            setOnClickListener { tab = ALERTS; bottomBar.select(ALERTS); draw() }
             contentDescription = "Warning: ${wr.title}. Opens Alerts."
         }
     }
@@ -479,7 +479,7 @@ class MainActivity : WeatherBaseActivity() {
 
     private fun next24(w: Weather): View {
         val b = box()
-        b.addView(heading(getString(R.string.w_next_24), getString(R.string.w_hourly)) { tab = HOURLY; bottom.select(HOURLY); draw() })
+        b.addView(heading(getString(R.string.w_next_24), getString(R.string.w_hourly)) { tab = HOURLY; bottomBar.select(HOURLY); draw() })
         val scroll = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false }
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         w.hours.take(24).forEachIndexed { i, h ->
@@ -490,7 +490,7 @@ class MainActivity : WeatherBaseActivity() {
             }
             cell.addView(PlentyUi.text(this, if (i == 0) "Now" else Words.hour(this, h.at, zone), 0.8f, muted))
             cell.addView(ImageView(this).apply { setImageDrawable(ConditionIcon(h.code, h.isNight, PlentyTheme.isDark(this@MainActivity))) }, LinearLayout.LayoutParams(dp(30), dp(30)).apply { topMargin = dp(4); bottomMargin = dp(4) })
-            cell.addView(PlentyUi.text(this, units.temp(h.tempC), 1.05f, text, bold = true))
+            cell.addView(PlentyUi.text(this, units.temp(h.tempC), 1.05f, ink, bold = true))
             cell.addView(PlentyUi.text(this, (h.rainChance ?: 0).let { if (it >= 5) "$it%" else " " }, 0.8f, accent, bold = true))
             row.addView(cell, LinearLayout.LayoutParams(dp(58), ViewGroup.LayoutParams.WRAP_CONTENT))
         }
@@ -501,7 +501,7 @@ class MainActivity : WeatherBaseActivity() {
 
     private fun next7(w: Weather): View {
         val b = box()
-        b.addView(heading(getString(R.string.w_next_7), getString(R.string.w_14_days)) { tab = WEEK; bottom.select(WEEK); draw() })
+        b.addView(heading(getString(R.string.w_next_7), getString(R.string.w_14_days)) { tab = WEEK; bottomBar.select(WEEK); draw() })
         val days = w.days.take(7)
         val lo = days.mapNotNull { it.minC }.minOrNull() ?: 0.0
         val hi = days.mapNotNull { it.maxC }.maxOrNull() ?: 1.0
@@ -515,12 +515,12 @@ class MainActivity : WeatherBaseActivity() {
             minimumHeight = dp(44)
             contentDescription = "${if (first) "Today" else Words.weekday(d.date, zone, long = true)}: ${Words.condition(d.code)}, low ${units.temp(d.minC)}, high ${units.temp(d.maxC)}, ${d.rainChance ?: 0}% chance of rain"
         }
-        row.addView(PlentyUi.text(this, if (first) "Today" else Words.weekday(d.date, zone), 0.95f, text, bold = true), LinearLayout.LayoutParams(dp(64), ViewGroup.LayoutParams.WRAP_CONTENT))
+        row.addView(PlentyUi.text(this, if (first) "Today" else Words.weekday(d.date, zone), 0.95f, ink, bold = true), LinearLayout.LayoutParams(dp(64), ViewGroup.LayoutParams.WRAP_CONTENT))
         row.addView(ImageView(this).apply { setImageDrawable(ConditionIcon(d.code, false, PlentyTheme.isDark(this@MainActivity))) }, LinearLayout.LayoutParams(dp(26), dp(26)))
         row.addView(PlentyUi.text(this, (d.rainChance ?: 0).let { if (it >= 5) "$it%" else "" }, 0.85f, accent, bold = true).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(dp(44), ViewGroup.LayoutParams.WRAP_CONTENT))
         row.addView(PlentyUi.text(this, units.temp(d.minC), 0.9f, muted).apply { gravity = Gravity.END }, LinearLayout.LayoutParams(dp(36), ViewGroup.LayoutParams.WRAP_CONTENT))
         row.addView(RangeBar(this, lo, hi, d.minC, d.maxC), LinearLayout.LayoutParams(0, dp(6), 1f).apply { marginStart = dp(8); marginEnd = dp(8) })
-        row.addView(PlentyUi.text(this, units.temp(d.maxC), 0.95f, text, bold = true), LinearLayout.LayoutParams(dp(36), ViewGroup.LayoutParams.WRAP_CONTENT))
+        row.addView(PlentyUi.text(this, units.temp(d.maxC), 0.95f, ink, bold = true), LinearLayout.LayoutParams(dp(36), ViewGroup.LayoutParams.WRAP_CONTENT))
         return row
     }
 
@@ -615,7 +615,7 @@ class MainActivity : WeatherBaseActivity() {
         val b = box(18)
         b.minimumHeight = dp(104)
         b.addView(PlentyUi.text(this, title, 0.8f, muted, bold = true))
-        b.addView(PlentyUi.text(this, value, 1.25f, text, bold = true).apply { setPadding(0, dp(2), 0, dp(6)); maxLines = 2; ellipsize = TextUtils.TruncateAt.END })
+        b.addView(PlentyUi.text(this, value, 1.25f, ink, bold = true).apply { setPadding(0, dp(2), 0, dp(6)); maxLines = 2; ellipsize = TextUtils.TruncateAt.END })
         b.addView(Meter(this, fill.coerceIn(0f, 1f)), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(5)))
         if (sub.isNotBlank()) b.addView(PlentyUi.text(this, sub, 0.8f, muted).apply { setPadding(0, dp(6), 0, 0) })
         b.contentDescription = "$title: $value. $sub"
@@ -633,9 +633,9 @@ class MainActivity : WeatherBaseActivity() {
         val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         listOf("temp" to "Temp and rain", "wind" to "Wind", "uv" to "UV", "humidity" to "Humidity", "feels" to "Feels like").forEach { (id, label) ->
             val on = id == hourlyMetric
-            chips.addView(PlentyUi.text(this, label, 0.85f, if (on) PlentyTheme.onColor(PlentyTheme.buttonColor(this)) else text, bold = on).apply {
+            chips.addView(PlentyUi.text(this, label, 0.85f, if (on) PlentyTheme.onColor(PlentyTheme.buttonColor(this)) else ink, bold = on).apply {
                 minHeight = dp(36); gravity = Gravity.CENTER; setPadding(dp(12), 0, dp(12), 0)
-                background = PlentyUi.rounded(this@MainActivity, if (on) PlentyTheme.buttonColor(this@MainActivity) else PlentyTheme.mix(card, text, 0.07f), 18)
+                background = PlentyUi.rounded(this@MainActivity, if (on) PlentyTheme.buttonColor(this@MainActivity) else PlentyTheme.mix(card, ink, 0.07f), 18)
                 setOnClickListener { hourlyMetric = id; draw() }
                 contentDescription = "$label chart" + if (on) ", showing" else ""
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(6) })
@@ -645,14 +645,14 @@ class MainActivity : WeatherBaseActivity() {
         gap(col, b)
         val list = box()
         w.hours.forEachIndexed { i, h ->
-            if (i > 0) list.addView(View(this).apply { setBackgroundColor(text); alpha = 0.08f }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1))
+            if (i > 0) list.addView(View(this).apply { setBackgroundColor(ink); alpha = 0.08f }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1))
             val r = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; minimumHeight = dp(48)
                 contentDescription = "${Words.hour(this@MainActivity, h.at, zone)}: ${units.temp(h.tempC)}, ${Words.condition(h.code, h.isNight)}, ${h.rainChance ?: 0}% rain, wind ${units.wind(h.windKmh)}"
             }
-            r.addView(PlentyUi.text(this, if (i == 0) "Now" else Words.hour(this, h.at, zone), 0.9f, text, bold = true), LinearLayout.LayoutParams(dp(58), ViewGroup.LayoutParams.WRAP_CONTENT))
+            r.addView(PlentyUi.text(this, if (i == 0) "Now" else Words.hour(this, h.at, zone), 0.9f, ink, bold = true), LinearLayout.LayoutParams(dp(58), ViewGroup.LayoutParams.WRAP_CONTENT))
             r.addView(ImageView(this).apply { setImageDrawable(ConditionIcon(h.code, h.isNight, PlentyTheme.isDark(this@MainActivity))) }, LinearLayout.LayoutParams(dp(26), dp(26)))
-            r.addView(PlentyUi.text(this, units.temp(h.tempC), 1f, text, bold = true).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(dp(48), ViewGroup.LayoutParams.WRAP_CONTENT))
+            r.addView(PlentyUi.text(this, units.temp(h.tempC), 1f, ink, bold = true).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(dp(48), ViewGroup.LayoutParams.WRAP_CONTENT))
             r.addView(PlentyUi.text(this, "${h.rainChance ?: 0}%" + (h.rainMm?.takeIf { it >= 0.1 }?.let { " · ${units.rain(it)}" } ?: ""), 0.85f, accent, bold = true), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             r.addView(PlentyUi.text(this, listOfNotNull(h.windKmh?.let { units.wind(it) + " " + (h.windFrom?.let(Geo::compass) ?: "") }, h.uv?.takeIf { it >= 1 }?.let { "UV ${it.roundToInt()}" }, h.humidity?.let { "$it%" }).joinToString(" · ").trim(), 0.8f, muted).apply { gravity = Gravity.END })
             list.addView(r)
@@ -679,7 +679,7 @@ class MainActivity : WeatherBaseActivity() {
 
     private fun dayDetail(d: Day): View {
         val v = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(8), 0, dp(4)) }
-        (d.text ?: d.short)?.let { v.addView(PlentyUi.text(this, it, 0.92f, text).apply { setLineSpacing(0f, 1.15f) }) }
+        (d.text ?: d.short)?.let { v.addView(PlentyUi.text(this, it, 0.92f, ink).apply { setLineSpacing(0f, 1.15f) }) }
         val facts = listOfNotNull(
             units.rainRange(d.rainMinMm, d.rainMaxMm).takeIf { it.isNotBlank() }?.let { "Rain" to it },
             d.rainChance?.let { "Chance" to "$it%" },
@@ -694,10 +694,10 @@ class MainActivity : WeatherBaseActivity() {
             three.forEach { (k, value) ->
                 val c = LinearLayout(this).apply {
                     orientation = LinearLayout.VERTICAL
-                    background = PlentyUi.rounded(this@MainActivity, PlentyTheme.mix(card, text, 0.05f), 12)
+                    background = PlentyUi.rounded(this@MainActivity, PlentyTheme.mix(card, ink, 0.05f), 12)
                     setPadding(dp(10), dp(8), dp(10), dp(8))
                     addView(PlentyUi.text(this@MainActivity, k, 0.75f, muted, bold = true))
-                    addView(PlentyUi.text(this@MainActivity, value, 0.9f, text, bold = true))
+                    addView(PlentyUi.text(this@MainActivity, value, 0.9f, ink, bold = true))
                 }
                 row.addView(c, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f).apply { marginEnd = dp(6) })
             }
@@ -714,7 +714,7 @@ class MainActivity : WeatherBaseActivity() {
         if (prefs.srcRadar != WeatherPrefs.BOM || !p.inAustralia) {
             val col = column()
             val b = box()
-            b.addView(PlentyUi.text(this, getString(R.string.w_radar_off_title), 1.1f, text, bold = true))
+            b.addView(PlentyUi.text(this, getString(R.string.w_radar_off_title), 1.1f, ink, bold = true))
             b.addView(PlentyUi.text(this, getString(if (!p.inAustralia) R.string.w_radar_outside else R.string.w_radar_off), 0.95f, muted).apply { setPadding(0, dp(6), 0, 0) })
             gap(col, b)
             content.addView(scroller(col))
@@ -740,7 +740,7 @@ class MainActivity : WeatherBaseActivity() {
             return loadingNote(col)
         } else if (w.warnings.isEmpty()) {
             val b = box()
-            b.addView(PlentyUi.text(this, getString(R.string.w_no_warnings), 1.05f, text, bold = true))
+            b.addView(PlentyUi.text(this, getString(R.string.w_no_warnings), 1.05f, ink, bold = true))
             b.addView(PlentyUi.text(this, getString(R.string.w_no_warnings_text), 0.9f, muted).apply { setPadding(0, dp(4), 0, 0) })
             gap(col, b)
         } else {
@@ -771,9 +771,9 @@ class MainActivity : WeatherBaseActivity() {
         head.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
         wr.phase?.let { head.addView(PlentyUi.text(this, it.replaceFirstChar { c -> c.uppercase() }, 0.75f, muted)) }
         b.addView(head)
-        b.addView(PlentyUi.text(this, wr.title, 1.05f, text, bold = true).apply { setPadding(0, dp(8), 0, dp(2)) })
+        b.addView(PlentyUi.text(this, wr.title, 1.05f, ink, bold = true).apply { setPadding(0, dp(8), 0, dp(2)) })
         b.addView(PlentyUi.text(this, listOfNotNull(wr.issued?.let { "Issued ${Words.weekday(it, zone)} ${Words.time(this, it, zone)}" }, wr.expires?.let { "until ${Words.weekday(it, zone)} ${Words.time(this, it, zone)}" }).joinToString(" · "), 0.82f, muted))
-        val body = PlentyUi.text(this, "", 0.9f, text).apply { setPadding(0, dp(10), 0, 0); setLineSpacing(0f, 1.15f); visibility = View.GONE }
+        val body = PlentyUi.text(this, "", 0.9f, ink).apply { setPadding(0, dp(10), 0, 0); setLineSpacing(0f, 1.15f); visibility = View.GONE }
         b.addView(body)
         val more = PlentyUi.text(this, getString(R.string.w_read_warning), 0.9f, accent, bold = true).apply { minHeight = dp(40); gravity = Gravity.CENTER_VERTICAL }
         b.addView(more)
@@ -800,7 +800,7 @@ class MainActivity : WeatherBaseActivity() {
         return b
     }
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (permissions.contains(Manifest.permission.ACCESS_COARSE_LOCATION)) refreshMyLocation()
     }

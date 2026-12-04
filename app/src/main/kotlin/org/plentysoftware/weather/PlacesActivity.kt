@@ -262,7 +262,7 @@ class PlacesActivity : WeatherBaseActivity() {
         }
     }
 
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == 7) {
             if (Here.allowed(this)) useMyLocation() else toast(R.string.w_location_denied)
