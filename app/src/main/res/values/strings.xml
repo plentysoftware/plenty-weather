@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Plenty Weather</string>
+    <string name="app_launcher_name">Plenty Weather</string>
+    <string name="app_home_name">Calculator</string>
+
+    <!-- The main screen -->
+    <string name="calc_history">History</string>
+    <string name="calc_settings">Settings</string>
+    <string name="calc_scientific">Scientific</string>
+    <string name="calc_show_scientific">Show the scientific keys</string>
+    <string name="calc_hide_scientific">Hide the scientific keys</string>
+    <string name="calc_display">The sum and its answer. Hold to copy the answer or paste a number.</string>
+    <string name="calc_copy">Copy answer</string>
+    <string name="calc_paste">Paste</string>
+    <string name="calc_paste_not_a_sum">What you copied isn\'t a number or a sum</string>
+    <string name="calc_paste_too_long">That\'s too long to paste</string>
+    <string name="calc_earlier">Earlier: %1$s = %2$s</string>
+    <string name="calc_copied">Copied %s</string>
+    <string name="calc_in_degrees">Angles in degrees</string>
+    <string name="calc_in_radians">Angles in radians</string>
+
+    <!-- Keys, as a screen reader says them -->
+    <string name="calc_clear">Clear</string>
+    <string name="calc_brackets">Brackets</string>
+    <string name="calc_percent">Percent</string>
+    <string name="calc_divide">divided by</string>
+    <string name="calc_times">times</string>
+    <string name="calc_minus">minus</string>
+    <string name="calc_plus">plus</string>
+    <string name="calc_point">Point</string>
+    <string name="calc_delete">Delete. Hold to clear</string>
+    <string name="calc_equals">Equals</string>
+    <string name="calc_second">Second functions</string>
+    <string name="calc_power">To the power of</string>
+    <string name="calc_squared">Squared</string>
+    <string name="calc_pi">Pi</string>
+    <string name="calc_e">e</string>
+    <string name="calc_factorial">Factorial</string>
+    <string name="calc_inverse">One over</string>
+    <string name="calc_abs">Absolute value</string>
+    <string name="calc_ans">Last answer</string>
+    <string name="calc_ee">Times ten to the power of</string>
+    <string name="calc_random">Random number</string>
+
+    <!-- When it can't work it out -->
+    <string name="calc_divide_by_zero">Can\'t divide by 0</string>
+    <string name="calc_not_a_number">That has no answer</string>
+    <string name="calc_too_big">Too big to show</string>
+    <string name="calc_incomplete">Finish the sum first</string>
+
+    <!-- History -->
+    <string name="calc_clear_history">Clear history</string>
+    <string name="calc_clear_history_sure">Your past sums are deleted from this phone. This can\'t be undone.</string>
+    <string name="calc_history_cleared">History cleared</string>
+    <string name="calc_history_empty">Sums you work out show here.</string>
+    <string name="calc_history_tip">Tap one to use its answer. Hold to copy it.</string>
+    <string name="calc_history_row">%1$s equals %2$s</string>
+
+    <!-- Settings -->
+    <string name="calc_settings_desc">How numbers show, the keys, your history, and the look of the app.</string>
+    <string name="calc_section">Calculator</string>
+    <string name="calc_page">Numbers and keys</string>
+    <string name="calc_page_desc">Degrees or radians, decimal places, the keys and your history.</string>
+    <string name="calc_section_numbers">Numbers</string>
+    <string name="calc_angles">Angles</string>
+    <string name="calc_angles_info">What sin, cos and tan take, and what their inverses give back. The Deg key changes it too.</string>
+    <string name="calc_degrees">Degrees</string>
+    <string name="calc_radians">Radians</string>
+    <string name="calc_places">Decimal places</string>
+    <string name="calc_places_info">Auto shows as many as the answer needs, up to 10.</string>
+    <string name="calc_places_auto">Auto</string>
+    <string name="calc_grouping">Commas in big numbers</string>
+    <string name="calc_grouping_info">1,284,000 rather than 1284000.</string>
+    <string name="calc_section_keys">Keys</string>
+    <string name="calc_vibrate">Vibrate on each key</string>
+    <string name="calc_vibrate_info">A small tap you can feel as you type.</string>
+    <string name="calc_sci_open">Scientific keys open</string>
+    <string name="calc_sci_open_info">Show the scientific keys in portrait without tapping Scientific. Turned on its side, they always show.</string>
+    <string name="calc_keep_history">Keep history</string>
+    <string name="calc_keep_history_info">Remember the last 200 sums on this phone.</string>
+    <string name="calc_about">About Plenty Weather</string>
+    <string name="calc_about_desc">Version, licence and source code.</string>
+    <string name="calc_version">Version</string>
+    <string name="calc_licence">Licence</string>
+    <string name="calc_source">Source code</string>
+    <string name="calc_privacy_title">Nothing leaves your phone</string>
+    <string name="calc_privacy">Plenty Weather has no internet access at all. Your sums and history stay on this phone.</string>
+
+    <!-- Your data -->
+    <string name="calc_not_history">That isn\'t a Plenty Weather history file.</string>
+    <string name="calc_import_too_big">That file is too big to be a Plenty Weather history.</string>
+    <string name="calc_import_nothing">Nothing new: those sums are already in your history</string>
+    <plurals name="calc_imported">
+        <item quantity="one">Added %d sum to your history</item>
+        <item quantity="other">Added %d sums to your history</item>
+    </plurals>
+</resources>
