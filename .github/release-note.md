@@ -1,0 +1,1 @@
+First testing release of Plenty Weather: Today, Hourly, Week, live radar from the Bureau of Meteorology, warnings with notifications, your places, a home screen widget, and the same settings as the other Plenty apps. Open-Meteo fills in the rest and covers everywhere outside Australia (the free service, your own key or your own server).
