@@ -53,7 +53,7 @@ jobs:
             grep -E "^e: |error:|FAILED|BUILD (SUCCESSFUL|FAILED)|tests completed|Exception" "$GITHUB_WORKSPACE/build.log" | head -150 || true
             echo
             echo "---- last 120 lines ----"
-            tail -120 "$GITHUB_WORKSPACE/build.log" 2>/dev/null || true
+            grep -v "^w: " "$GITHUB_WORKSPACE/build.log" | tail -150 2>/dev/null || true
           } > "$sha.log"
           cp "$sha.log" latest.log
           ls -1t *.log | tail -n +40 | xargs -r rm -f
