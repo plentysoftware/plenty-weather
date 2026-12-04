@@ -21,11 +21,11 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
-      - name: Build Plenty Weather and run its tests
+      - name: Build Plenty Weather (debug and minified release) and run its tests
         id: build
         run: |
           set -o pipefail
-          ./gradlew --no-daemon :app:assembleFossDebug :app:testFossDebugUnitTest 2>&1 | tee build.log
+          ./gradlew --no-daemon :app:assembleFossDebug :app:testFossDebugUnitTest :app:assembleFossRelease 2>&1 | tee build.log
       - name: Signing key present
         if: always()
         env:

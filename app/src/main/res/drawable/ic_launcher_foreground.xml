@@ -1,21 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Plenty Weather app icon: a textured sun behind a layered cloud. -->
+<!-- Plenty Weather app icon. Written by plenty-fdroid/tools/make_icons.py. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- sun rays -->
-    <group android:translateX="44" android:translateY="44">
-        <path android:pathData="M0,-26L0,-21M0,21L0,26M-26,0L-21,0M21,0L26,0M-18.4,-18.4L-14.8,-14.8M14.8,-14.8L18.4,-18.4M-18.4,18.4L-14.8,14.8"
-            android:strokeColor="#FFF5B82E" android:strokeWidth="4" android:strokeLineCap="round" />
+    <group android:translateX="16.8" android:translateY="16.8" android:scaleX="0.62" android:scaleY="0.62">
+        <path android:pathData="M68.0 50.0L75.0 50.0" android:fillColor="#FF000000" android:strokeColor="#FFF5B82E" android:strokeWidth="5" android:strokeLineCap="round" />
+        <path android:pathData="M28.0 50.0L21.0 50.0" android:fillColor="#FF000000" android:strokeColor="#FFF5B82E" android:strokeWidth="5" android:strokeLineCap="round" />
+        <path android:pathData="M33.9 35.9L28.9 30.9" android:fillColor="#FF000000" android:strokeColor="#FFF5B82E" android:strokeWidth="5" android:strokeLineCap="round" />
+        <path android:pathData="M48.0 30.0L48.0 23.0" android:fillColor="#FF000000" android:strokeColor="#FFF5B82E" android:strokeWidth="5" android:strokeLineCap="round" />
+        <path android:pathData="M62.1 35.9L67.1 30.9" android:fillColor="#FF000000" android:strokeColor="#FFF5B82E" android:strokeWidth="5" android:strokeLineCap="round" />
+        <path android:pathData="M62.1 64.1L67.1 69.1" android:fillColor="#FF000000" android:strokeColor="#FFF5B82E" android:strokeWidth="5" android:strokeLineCap="round" />
+        <path android:pathData="M33.9 64.1L28.9 69.1" android:fillColor="#FF000000" android:strokeColor="#FFF5B82E" android:strokeWidth="5" android:strokeLineCap="round" />
+        <path android:pathData="M31.5,50a16.5,16.5 0 1 0 33,0a16.5,16.5 0 1 0 -33,0z" android:fillColor="#FFE09A12" />
+        <path android:pathData="M33.5,50a14.5,14.5 0 1 0 29,0a14.5,14.5 0 1 0 -29,0z" android:fillColor="#FFF5B82E" />
+        <path android:pathData="M42 43a7 7 0 1 1 0 9a8 8 0 0 0 0-9z" android:fillColor="#FFFFD978" />
+        <path android:pathData="M46 92h36a13.5 13.5 0 0 0 1.7-26.9a18 18 0 0 0-34.4-4a14 14 0 0 0-3.3 30.9z" android:fillColor="#FFB9CADD" />
+        <path android:pathData="M46 88.5h36a12.4 12.4 0 0 0 1.6-24.7a17 17 0 0 0-32.4-3.8a13 13 0 0 0-5.2 28.5z" android:fillColor="#FFFFFFFF" />
+        <path android:pathData="M53 64.5a13.5 13.5 0 0 1 23.5-4a11.5 11.5 0 0 0-23.5 4z" android:fillColor="#FFE4EEF8" />
     </group>
-    <!-- sun: a warm rim, a gold face and a soft highlight -->
-    <path android:pathData="M44,29a15,15 0,1 1,0 30a15,15 0,1 1,0 -30z" android:fillColor="#FFE09A12" />
-    <path android:pathData="M44,31a13,13 0,1 1,0 26a13,13 0,1 1,0 -26z" android:fillColor="#FFF5B82E" />
-    <path android:pathData="M39,36a6,6 0,1 1,0 8a7,7 0,0 0,0 -8z" android:fillColor="#FFFFD978" />
-    <!-- cloud shadow, then the cloud, then its top light -->
-    <path android:pathData="M42,81h32a12,12 0,0 0,1.5 -23.9a16,16 0,0 0,-30.6 -3.6a12.5,12.5 0,0 0,-2.9 27.5z" android:fillColor="#FFB9CADD" />
-    <path android:pathData="M42,78h32a11,11 0,0 0,1.4 -21.9a15,15 0,0 0,-28.8 -3.4a11.5,11.5 0,0 0,-4.6 25.3z" android:fillColor="#FFFFFFFF" />
-    <path android:pathData="M48,57a12,12 0,0 1,21 -3.5a10,10 0,0 0,-21 3.5z" android:fillColor="#FFE4EEF8" />
 </vector>

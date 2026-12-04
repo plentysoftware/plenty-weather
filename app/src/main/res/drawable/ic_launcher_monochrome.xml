@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Plenty Weather themed (one-colour) icon. Written by plenty-fdroid/tools/make_icons.py. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group android:translateX="44" android:translateY="44">
-        <path android:pathData="M0,-26L0,-21M-26,0L-21,0M21,0L26,0M-18.4,-18.4L-14.8,-14.8M14.8,-14.8L18.4,-18.4M-18.4,18.4L-14.8,14.8"
-            android:strokeColor="#FF000000" android:strokeWidth="4" android:strokeLineCap="round" />
+    <group android:translateX="16.8" android:translateY="16.8" android:scaleX="0.62" android:scaleY="0.62">
+        <path android:pathData="M32,50a16,16 0 1 0 32,0a16,16 0 1 0 -32,0z" android:fillColor="#FFFFFFFF" />
+        <path android:pathData="M48 22v6M48 72v6M20 50h6M28.2 30.2l4.2 4.2M63.6 34.4l4.2-4.2M28.2 69.8l4.2-4.2" android:fillColor="#FF000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="5" android:strokeLineCap="round" />
+        <path android:pathData="M46 88.5h36a12.4 12.4 0 0 0 1.6-24.7a17 17 0 0 0-32.4-3.8a13 13 0 0 0-5.2 28.5z" android:fillColor="#FFFFFFFF" />
     </group>
-    <path android:pathData="M44,29a15,15 0,1 1,0 30a15,15 0,1 1,0 -30z" android:fillColor="#FF000000" />
-    <path android:pathData="M42,78h32a11,11 0,0 0,1.4 -21.9a15,15 0,0 0,-28.8 -3.4a11.5,11.5 0,0 0,-4.6 25.3z" android:fillColor="#FF000000" />
 </vector>
