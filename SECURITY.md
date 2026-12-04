@@ -31,7 +31,7 @@ can check it against the code.
 - Your Plenty Connect server can read the household's data (that's how its web page shows it). It's encrypted on
   the server's disk, so a copied disk or backup can't be read without its key. See plenty-connect's SECURITY.md.
 
-Home Assistant tokens are kept only in the app's private storage and never go into settings files.
+Plenty Weather never joins Plenty Connect: it only asks the Bureau of Meteorology and Open-Meteo (or your own Open-Meteo server) for the weather, straight from the phone. Your own Open-Meteo key stays in the app's private storage and never goes into settings files.
 
 ## Reporting a problem
 
