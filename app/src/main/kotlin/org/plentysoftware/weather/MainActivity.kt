@@ -1,835 +1,817 @@
 package org.plentysoftware.weather
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
+import android.Manifest
+import android.annotation.SuppressLint
 import android.content.Intent
-import android.content.res.ColorStateList
-import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.Typeface
-import android.graphics.drawable.RippleDrawable
 import android.os.Bundle
 import android.text.TextUtils
-import android.util.TypedValue
+import android.view.GestureDetector
 import android.view.Gravity
-import android.view.HapticFeedbackConstants
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.HorizontalScrollView
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.widget.TextViewCompat
-import com.google.android.material.bottomsheet.BottomSheetDialog
-import org.plentysoftware.theme.PlentyTheme
-import org.plentysoftware.ui.PlentyDialogs
-import org.plentysoftware.ui.PlentyUi
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.setNavigationBarAppearance
 import org.fossify.commons.extensions.setStatusBarAppearance
-import org.fossify.commons.extensions.toast
-import java.text.DateFormat
-import java.util.Date
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyBottomBar
+import org.plentysoftware.ui.PlentyTopBar
+import org.plentysoftware.ui.PlentyUi
+import java.util.TimeZone
+import java.util.concurrent.Executors
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
-abstract class CalcBaseActivity : BaseSimpleActivity() {
+abstract class WeatherBaseActivity : BaseSimpleActivity() {
     override fun getAppIconIDs() = arrayListOf(R.mipmap.ic_launcher)
     override fun getAppLauncherName() = getString(R.string.app_launcher_name)
     override fun getRepositoryName() = null
 }
 
 /**
- * Plenty Weather: the display card, then the keys. In portrait the Scientific button opens three rows of
- * scientific keys above the normal ones; turned on its side, everything shows at once.
+ * Plenty Weather: the place's weather in the coloured top bar, then Today (the long scroll), Hourly, Week, Radar and
+ * Alerts along the bottom. Swipe sideways (or tap the dots) to go between places.
  */
-class MainActivity : CalcBaseActivity() {
-    private val prefs by lazy { CalcPrefs(this) }
-    private val keys = ArrayList<String>()
-    private var answer = 0.0
-    private var shownAnswer = false
-    private var doneSum = ""
-    private var problem: String? = null
-    private var second = false
+class MainActivity : WeatherBaseActivity() {
+    private val prefs by lazy { WeatherPrefs(this) }
+    private val work = Executors.newSingleThreadExecutor()
+    private lateinit var top: PlentyTopBar
+    private lateinit var bottom: PlentyBottomBar
+    private lateinit var content: FrameLayout
+    private var places: List<Place> = emptyList()
+    private var weather: Weather? = null
+    private var tab = TODAY
+    private var loading = false
+    private var refresher: SwipeRefreshLayout? = null
+    private var radar: RadarPanel? = null
+    private var hourlyMetric = "temp"
+    private var openDay = 0
+    private val openWarnings = HashMap<String, String?>()
 
-    private lateinit var exprLine: TextView
-    private lateinit var resultLine: TextView
-    private lateinit var earlierLine: TextView
-    private lateinit var angleChip: TextView
-    private lateinit var displayBox: LinearLayout
-    private var displayHead: View? = null
-    /** How tight the display is: 0 roomy, 1 tight (no Earlier line, smaller), 2 very tight (one line, no DEG chip). -1: not measured yet. */
-    private var fit = -1
-    private var sciPanel: View? = null
-    private var sciPill: TextView? = null
-    private val secondKeys = ArrayList<Pair<TextView, Pair<String, String>>>()
-    private var angleKey: TextView? = null
-
-    private val landscape get() = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+    private val place: Place? get() = places.getOrNull(prefs.selected.coerceIn(0, (places.size - 1).coerceAtLeast(0)))
+    private val zone: TimeZone get() = place?.timezone?.let { TimeZone.getTimeZone(it) } ?: TimeZone.getDefault()
+    private val units by lazy { Units.of(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        keys.addAll(savedInstanceState?.getStringArrayList("keys") ?: prefs.keys)
-        answer = savedInstanceState?.getDouble("answer") ?: prefs.ans
-        shownAnswer = savedInstanceState?.getBoolean("shown") ?: false
-        doneSum = savedInstanceState?.getString("sum") ?: ""
-        // turned on its side mid-sum: "Can't divide by 0" and the 2nd keys stay as they were
-        problem = savedInstanceState?.getString("problem")
-        second = savedInstanceState?.getBoolean("second") ?: false
-        // a sum saved by an older version, or left far too long, is cut back rather than slowing every key
-        while (keys.size > Calc.MAX_KEYS) keys.removeAt(keys.size - 1)
-        build()
+        tab = savedInstanceState?.getString("tab") ?: intent.getStringExtra(EXTRA_TAB) ?: TODAY
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        top = PlentyTopBar(this)
+        content = FrameLayout(this)
+        bottom = PlentyBottomBar(this)
+        root.addView(top, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        root.addView(content, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        root.addView(bottom, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        setContentView(root)
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false)
+        top.addAction(org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(R.string.w_settings)) {
+            startActivity(Intent(this, WeatherSettingsActivity::class.java))
+        }
+        top.setOnClickListener { openPlaces() }
+        bottom.setTabs(
+            listOf(
+                PlentyBottomBar.Tab(TODAY, R.drawable.w_ic_today, getString(R.string.w_today)),
+                PlentyBottomBar.Tab(HOURLY, R.drawable.w_ic_hourly, getString(R.string.w_hourly)),
+                PlentyBottomBar.Tab(WEEK, R.drawable.w_ic_week, getString(R.string.w_week)),
+                PlentyBottomBar.Tab(RADAR, R.drawable.w_ic_radar, getString(R.string.w_radar)),
+                PlentyBottomBar.Tab(ALERTS, R.drawable.w_ic_alerts, getString(R.string.w_alerts)),
+            ),
+            tab,
+        )
+        bottom.onSelect = { id -> tab = id; draw() }
+        bottom.onReselect = { if (it == TODAY) (content.getChildAt(0) as? ViewGroup)?.let { v -> scrollTop(v) } }
+        handleIncoming(intent)
         org.plentysoftware.welcome.PlentyWelcome.maybeShow(this)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        intent.getStringExtra(EXTRA_TAB)?.let { tab = it; bottom.select(it) }
+        intent.getStringExtra(EXTRA_PLACE)?.let { id -> places.indexOfFirst { it.id == id }.takeIf { it >= 0 }?.let { prefs.selected = it } }
+        handleIncoming(intent)
+        load(force = false)
+    }
+
+    /** A place handed over by another app (a geo: link from Plenty Maps, or a shared map link). */
+    private fun handleIncoming(i: Intent?) {
+        val text = when (i?.action) {
+            Intent.ACTION_VIEW -> i.dataString
+            Intent.ACTION_SEND -> i.getStringExtra(Intent.EXTRA_TEXT)
+            else -> null
+        } ?: return
+        val (lat, lon) = Geo.parse(text) ?: return
+        val label = Regex("""\(([^)]{1,60})\)""").find(text)?.groupValues?.get(1)
+        work.execute {
+            val named = label?.let { it to "" } ?: Here.name(this, lat, lon)
+            val p = Places.add(this, Place("", named?.first ?: Geo.describe(lat, lon), named?.second ?: "", lat, lon))
+            runOnUiThread {
+                places = Places.all(this)
+                prefs.selected = places.indexOfFirst { it.id == p.id }.coerceAtLeast(0)
+                load(force = true)
+            }
+        }
+        i.action = null
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putStringArrayList("keys", keys)
-        outState.putDouble("answer", answer)
-        outState.putBoolean("shown", shownAnswer)
-        outState.putString("sum", doneSum)
-        outState.putString("problem", problem)
-        outState.putBoolean("second", second)
+        outState.putString("tab", tab)
     }
 
     override fun onResume() {
         super.onResume()
-        // colours or settings may have changed in Settings
-        build()
+        top.colour()
+        bottom.colour()
         val page = getProperBackgroundColor()
-        window.setStatusBarAppearance(page)
+        window.setStatusBarAppearance(PlentyTheme.shownBarColor(this))
         window.setNavigationBarAppearance(page)
+        content.setBackgroundColor(page)
+        places = Places.all(this)
+        weather = place?.let { WeatherRepo.cached(this, it) }
+        draw()
+        refreshMyLocation()
+        load(force = false)
+        AlertWorker.schedule(this)
     }
 
     override fun onPause() {
         super.onPause()
-        prefs.keys = keys
-        prefs.ans = answer
+        radar?.pause()
     }
 
-    // ---------------------------------------------------------------- colours
+    override fun onDestroy() {
+        super.onDestroy()
+        radar?.destroy()
+        work.shutdown()
+    }
 
-    private val page get() = getProperBackgroundColor()
-    private val card get() = PlentyUi.cardColor(this)
+    // ---------------------------------------------------------------- loading
+
+    private fun load(force: Boolean) {
+        val p = place ?: return
+        if (loading) return
+        if (!force && WeatherRepo.isFresh(this, p) && weather != null) return
+        loading = true
+        refresher?.isRefreshing = true
+        work.execute {
+            val result = runCatching { WeatherRepo.fetch(this, p) }.getOrNull()
+            runOnUiThread {
+                loading = false
+                refresher?.isRefreshing = false
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (result != null) {
+                    val (updated, w) = result
+                    if (updated != p) Places.update(this, updated)
+                    places = Places.all(this)
+                    if (place?.id == p.id) weather = w
+                    WeatherWidget.updateAll(this)
+                }
+                draw()
+            }
+        }
+    }
+
+    private fun refreshMyLocation() {
+        val mine = places.firstOrNull { it.mine } ?: return
+        if (!Here.allowed(this)) return
+        Here.find(this) { loc ->
+            loc ?: return@find
+            if (Geo.km(mine.lat, mine.lon, loc.latitude, loc.longitude) < 2 && mine.name != getString(R.string.w_my_location)) return@find
+            work.execute {
+                val named = Here.name(this, loc.latitude, loc.longitude)
+                val moved = mine.copy(
+                    lat = loc.latitude, lon = loc.longitude,
+                    name = named?.first ?: getString(R.string.w_my_location), area = named?.second ?: "",
+                    geohash = null, timezone = null,
+                )
+                Places.update(this, moved)
+                runOnUiThread {
+                    places = Places.all(this)
+                    if (place?.id == mine.id) load(force = true)
+                }
+            }
+        }
+    }
+
+    private fun switchPlace(by: Int) {
+        if (places.size < 2) return
+        val next = (prefs.selected + by).coerceIn(0, places.size - 1)
+        if (next == prefs.selected) return
+        prefs.selected = next
+        openDay = 0
+        weather = place?.let { WeatherRepo.cached(this, it) }
+        draw()
+        load(force = false)
+    }
+
+    private fun openPlaces() = startActivity(Intent(this, PlacesActivity::class.java))
+
+    // ---------------------------------------------------------------- drawing
+
     private val text get() = getProperTextColor()
-    private val muted get() = PlentyTheme.mix(text, page, 0.38f)
-    private val accent get() = PlentyTheme.buttonColor(this)
-    private val hc get() = PlentyTheme.highContrast(this)
-    private val opBg get() = if (PlentyTheme.isSimple(this)) card else PlentyTheme.mix(card, accent, if (PlentyTheme.isDark(this)) 0.30f else 0.22f)
-    private val opText get() = PlentyTheme.readableAccent(accent, opBg, true)
-    private val sciBg get() = PlentyTheme.mix(page, accent, if (PlentyTheme.isDark(this)) 0.16f else 0.10f)
-    private val clearBg get() = PlentyTheme.mix(card, 0xFFE5534B.toInt(), if (PlentyTheme.isDark(this)) 0.30f else 0.20f)
-    private val clearText get() = PlentyTheme.readableAccent(0xFFC23A2E.toInt(), clearBg, true)
-
+    private val muted get() = PlentyTheme.mix(getProperTextColor(), getProperBackgroundColor(), 0.4f)
+    private val accent get() = PlentyTheme.textAccent(this)
+    private val card get() = PlentyUi.cardColor(this)
     private fun dp(v: Int) = PlentyUi.dp(this, v)
 
-    // ---------------------------------------------------------------- the screen
-
-    private fun build() {
-        fit = -1
-        secondKeys.clear()
-        angleKey = null
-        val root = LinearLayout(this).apply {
-            orientation = if (landscape) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
-            setBackgroundColor(page)
+    private fun draw() {
+        drawTop()
+        if (tab != RADAR) {
+            radar?.pause()
         }
-        val pad = dp(if (landscape) 12 else 16)
-        // Start with a safe guess (status bar + nav bar) so nothing sits under the bars,
-        // then swap in the real insets once the window hands them over.
-        fun bar(name: String): Int {
-            val id = resources.getIdentifier(name, "dimen", "android")
-            return if (id > 0) resources.getDimensionPixelSize(id) else dp(24)
+        content.removeAllViews()
+        refresher = null
+        val p = place
+        if (p == null) {
+            content.addView(scroller(emptyPlaces()))
+            return
         }
-        root.setPadding(pad, bar("status_bar_height") + dp(8), pad, bar("navigation_bar_height") + pad)
-        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
-            val b = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
-            v.setPadding(b.left + pad, b.top + dp(8), b.right + pad, b.bottom + pad)
-            insets
-        }
-        if (landscape) buildLandscape(root) else buildPortrait(root)
-        relabel()
-        setContentView(root)
-        ViewCompat.requestApplyInsets(root)
-        refresh()
-    }
-
-    private fun buildPortrait(root: LinearLayout) {
-        // History, Scientific, Settings
-        val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        top.addView(squareButton(R.drawable.calc_ic_history, getString(R.string.calc_history)) { showHistory() })
-        top.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
-        val pill = TextView(this).apply {
-            text = getString(R.string.calc_scientific)
-            textSize = 15f
-            setTypeface(typeface, Typeface.BOLD)
-            gravity = Gravity.CENTER
-            setPadding(dp(16), 0, dp(16), 0)
-            minHeight = dp(44)
-            isClickable = true
-            isFocusable = true
-            setOnClickListener {
-                prefs.scientific = !prefs.scientific
-                tap(it)
-                showSci()
+        when (tab) {
+            RADAR -> drawRadar(p)
+            else -> {
+                val col = column()
+                when (tab) {
+                    HOURLY -> hourly(col)
+                    WEEK -> week(col)
+                    ALERTS -> alerts(col)
+                    else -> today(col)
+                }
+                content.addView(refreshable(scroller(col)))
             }
         }
-        sciPill = pill
-        top.addView(pill, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)).apply { marginEnd = dp(8) })
-        top.addView(squareButton(org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(R.string.calc_settings)) {
-            startActivity(Intent(this, CalcSettingsActivity::class.java))
-        })
-        root.addView(top, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-
-        root.addView(display(), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f).apply { topMargin = dp(14) })
-
-        // a short phone gets slightly shorter scientific keys, so the sum above them still has room
-        val short = resources.configuration.screenHeightDp < 700
-        val sci = grid(5, sciKeysPortrait(), keyHeight = if (short) 40 else 46, gap = if (short) 6 else 8, sci = true)
-        sciPanel = sci
-        root.addView(sci, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(14) })
-
-        val pad = keypad(rowWeight = true, gap = 12)
-        root.addView(pad, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.45f).apply { topMargin = dp(14) })
-        showSci()
     }
 
-    private fun buildLandscape(root: LinearLayout) {
-        root.addView(display(withTools = true), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 0.82f))
-        val sci = grid(5, sciKeysPortrait() + sciKeysMore(), keyHeight = 0, gap = 8, sci = true, fill = true)
-        root.addView(sci, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.05f).apply { marginStart = dp(12) })
-        root.addView(keypad(rowWeight = true, gap = 8), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f).apply { marginStart = dp(12) })
-    }
-
-    private fun showSci() {
-        val on = prefs.scientific
-        sciPanel?.visibility = if (on) View.VISIBLE else View.GONE
-        sciPill?.apply {
-            background = ripple(if (on) accent else sciBgStrong(), 22)
-            setTextColor(if (on) PlentyTheme.onColor(accent) else opText)
-            contentDescription = getString(if (on) R.string.calc_hide_scientific else R.string.calc_show_scientific)
-            setCompoundDrawablesRelativeWithIntrinsicBounds(if (on) R.drawable.calc_ic_up else R.drawable.calc_ic_down, 0, 0, 0)
-            compoundDrawablePadding = dp(6)
-            TextViewCompat.setCompoundDrawableTintList(this, ColorStateList.valueOf(if (on) PlentyTheme.onColor(accent) else opText))
-        }
-    }
-
-    private fun sciBgStrong() = PlentyTheme.mix(page, accent, if (PlentyTheme.isDark(this)) 0.26f else 0.2f)
-
-    private fun display(withTools: Boolean = false): View {
-        val box = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.BOTTOM or Gravity.END
-            setPadding(dp(22), dp(18), dp(22), dp(20))
-            background = PlentyUi.rounded(this@MainActivity, card, 28, stroke = if (hc || PlentyTheme.isSimple(this@MainActivity)) muted else 0)
-        }
-        val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        angleChip = TextView(this).apply {
-            textSize = 12f
-            setTypeface(typeface, Typeface.BOLD)
-            setPadding(dp(10), dp(4), dp(10), dp(4))
-            background = PlentyUi.rounded(this@MainActivity, opBg, 10)
-            setTextColor(opText)
-        }
-        displayHead = head
-        head.addView(angleChip)
-        head.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
-        if (withTools) {
-            head.addView(squareButton(R.drawable.calc_ic_history, getString(R.string.calc_history), bg = page) { showHistory() })
-            head.addView(squareButton(org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(R.string.calc_settings), bg = page) {
-                startActivity(Intent(this, CalcSettingsActivity::class.java))
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(6) })
-        }
-        box.addView(head, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-        box.addView(View(this), LinearLayout.LayoutParams(1, 0, 1f))
-        earlierLine = TextView(this).apply {
-            textSize = 14f
-            setTextColor(muted)
-            gravity = Gravity.END
-            maxLines = 1
-            ellipsize = TextUtils.TruncateAt.START
-        }
-        box.addView(earlierLine, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-        exprLine = TextView(this).apply {
-            gravity = Gravity.END
-            maxLines = 3
-            ellipsize = TextUtils.TruncateAt.START
-        }
-        box.addView(exprLine, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(4) })
-        resultLine = TextView(this).apply {
-            gravity = Gravity.END
-            maxLines = 1
-            includeFontPadding = false
-        }
-        box.addView(resultLine, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(if (landscape) 56 else 76)).apply { topMargin = dp(6) })
-        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(resultLine, 20, if (landscape) 44 else 64, 2, TypedValue.COMPLEX_UNIT_SP)
-        // hold for Copy (the answer) and Paste (a number or a sum copied from anywhere)
-        box.setOnLongClickListener { v ->
-            tap(v)
-            copyOrPaste(v)
-            true
-        }
-        box.contentDescription = getString(R.string.calc_display)
-        displayBox = box
-        // a short screen (a small phone with the scientific keys open, large text): the display goes compact rather
-        // than cutting the sum off at the top
-        box.addOnLayoutChangeListener { v, _, top, _, bottom, _, oldTop, _, oldBottom ->
-            if (bottom - top == oldBottom - oldTop && fit >= 0) return@addOnLayoutChangeListener
-            val scale = resources.configuration.fontScale.coerceAtLeast(1f)
-            val heightDp = (bottom - top) / resources.displayMetrics.density / scale
-            val f = when {
-                heightDp < 150 -> 2
-                heightDp < 215 -> 1
-                else -> 0
-            }
-            if (f != fit) {
-                fit = f
-                v.post { applyFit(); refresh() }
-            }
-        }
-        return box
-    }
-
-    private fun applyFit() {
-        val f = fit.coerceAtLeast(0)
-        displayBox.setPadding(dp(22), dp(if (f > 0) 12 else 18), dp(22), dp(if (f > 0) 12 else 20))
-        displayHead?.visibility = if (f == 2 && !landscape) View.GONE else View.VISIBLE
-        exprLine.maxLines = 3 - f
-        val height = when (f) {
-            0 -> if (landscape) 56 else 76
-            1 -> 56
-            else -> 44
-        }
-        val biggest = when (f) {
-            0 -> if (landscape) 44 else 64
-            1 -> 44
-            else -> 34
-        }
-        resultLine.layoutParams = resultLine.layoutParams.apply { this.height = dp(height) }
-        TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(resultLine, 16, biggest, 2, TypedValue.COMPLEX_UNIT_SP)
-    }
-
-    private fun squareButton(icon: Int, description: String, bg: Int = card, onClick: () -> Unit) = ImageView(this).apply {
-        setImageResource(icon)
-        imageTintList = ColorStateList.valueOf(PlentyTheme.readableAccent(accent, bg, true))
-        scaleType = ImageView.ScaleType.CENTER
-        contentDescription = description
-        background = ripple(bg, 14)
-        layoutParams = LinearLayout.LayoutParams(dp(44), dp(44))
-        setOnClickListener { tap(it); onClick() }
-    }
-
-    // ---------------------------------------------------------------- keys
-
-    private enum class Kind { NUM, OP, CLEAR, EQ, SCI }
-
-    private class Key(val label: String, val kind: Kind, val spoken: String? = null, val icon: Int = 0, val second: Pair<String, String>? = null, val angle: Boolean = false, val long: (() -> Unit)? = null, val press: () -> Unit)
-
-    private fun keypad(rowWeight: Boolean, gap: Int): View {
-        val k = listOf(
-            Key("AC", Kind.CLEAR, getString(R.string.calc_clear)) { clearAll() },
-            Key("( )", Kind.OP, getString(R.string.calc_brackets)) { bracket() },
-            Key("%", Kind.OP, getString(R.string.calc_percent)) { postfix(Calc.PCT) },
-            Key(Calc.DIV, Kind.OP, getString(R.string.calc_divide)) { operator(Calc.DIV) },
-            num("7"), num("8"), num("9"),
-            Key(Calc.MUL, Kind.OP, getString(R.string.calc_times)) { operator(Calc.MUL) },
-            num("4"), num("5"), num("6"),
-            Key(Calc.SUB, Kind.OP, getString(R.string.calc_minus)) { operator(Calc.SUB) },
-            num("1"), num("2"), num("3"),
-            Key(Calc.ADD, Kind.OP, getString(R.string.calc_plus)) { operator(Calc.ADD) },
-            num("0"),
-            Key(".", Kind.NUM, getString(R.string.calc_point)) { point() },
-            Key("", Kind.NUM, getString(R.string.calc_delete), icon = R.drawable.calc_ic_backspace, long = { clearAll() }) { backspace() },
-            Key("=", Kind.EQ, getString(R.string.calc_equals)) { equals() },
+    private fun drawTop() {
+        val p = place
+        val w = weather?.takeIf { it.placeId == p?.id }
+        top.setTitle(p?.name ?: getString(R.string.w_app_title))
+        top.setSubtitle(
+            when {
+                p == null -> null
+                places.size > 1 -> (if (p.mine) getString(R.string.w_my_location) + " · " else "") + "${prefs.selected + 1} of ${places.size}"
+                p.mine -> getString(R.string.w_my_location)
+                else -> p.area.takeIf { it.isNotBlank() }
+            },
         )
-        return grid(4, k, keyHeight = 0, gap = gap, sci = false, fill = rowWeight)
+        top.slot.removeAllViews()
+        if (p == null) return
+        val on = PlentyTheme.onColor(PlentyTheme.shownBarColor(this))
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val now = w?.now
+        val today = w?.days?.firstOrNull()
+        if (tab == TODAY) {
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.BOTTOM }
+            val big = TextView(this).apply {
+                this.text = units.tempNumber(now?.tempC) + "°"
+                textSize = 76f
+                setTextColor(on)
+                typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                includeFontPadding = false
+                letterSpacing = -0.03f
+            }
+            row.addView(big, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            row.addView(ImageView(this).apply {
+                setImageDrawable(ConditionIcon(now?.code ?: Condition.UNKNOWN, now?.isNight ?: false, onDark = PlentyTheme.luminance(PlentyTheme.shownBarColor(this@MainActivity)) < 0.45))
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }, LinearLayout.LayoutParams(dp(76), dp(76)))
+            box.addView(row)
+            val cond = Words.condition(now?.code ?: today?.code ?: Condition.UNKNOWN, now?.isNight ?: false)
+            val feels = now?.feelsC?.let { " · feels like ${units.temp(it)}" } ?: ""
+            box.addView(PlentyUi.text(this, cond + feels, 1.05f, on, bold = true).apply { setPadding(0, dp(4), 0, 0) })
+            val hl = listOfNotNull(today?.maxC?.let { "High ${units.temp(it)}" }, today?.minC?.let { "Low ${units.temp(it)}" }, w?.let { Words.ago(it.now?.observedAt?.takeIf { o -> o > 0 } ?: it.fetchedAt) })
+            box.addView(PlentyUi.text(this, hl.joinToString(" · "), 0.9f, on).apply { alpha = 0.85f; setPadding(0, dp(2), 0, 0) })
+            box.contentDescription = "${units.temp(now?.tempC)}, $cond$feels. ${hl.joinToString(", ")}"
+            box.isFocusable = true
+        } else {
+            val line = listOfNotNull(units.temp(now?.tempC), Words.condition(now?.code ?: Condition.UNKNOWN, now?.isNight ?: false), w?.let { Words.ago(it.fetchedAt) })
+            box.addView(PlentyUi.text(this, line.joinToString(" · "), 1f, on, bold = true))
+        }
+        if (places.size > 1) box.addView(dots(on))
+        top.slot.addView(box)
+        top.slot.setPadding(0, dp(2), dp(10), 0)
     }
 
-    private fun num(d: String) = Key(d, Kind.NUM) { digit(d) }
-
-    private fun sciKeysPortrait() = listOf(
-        Key("2nd", Kind.SCI, getString(R.string.calc_second)) { second = !second; relabel() },
-        Key(if (prefs.degrees) "Deg" else "Rad", Kind.SCI, getString(R.string.calc_angles), angle = true) {
-            prefs.degrees = !prefs.degrees
-            relabel()
-            refresh()
-        },
-        fn("sin(", "sin⁻¹("), fn("cos(", "cos⁻¹("), fn("tan(", "tan⁻¹("),
-        Key("xʸ", Kind.SCI, getString(R.string.calc_power)) { operator(Calc.POW) },
-        fn("log(", "10ˣ"), fn("ln(", "eˣ"),
-        Key("(", Kind.SCI) { add(Calc.OPEN) },
-        Key(")", Kind.SCI) { add(Calc.CLOSE) },
-        fn("√(", "abs("),
-        Key("x²", Kind.SCI, getString(R.string.calc_squared)) { postfix(Calc.SQUARE) },
-        Key("π", Kind.SCI, getString(R.string.calc_pi)) { constant(Calc.PI_KEY) },
-        Key("e", Kind.SCI, getString(R.string.calc_e)) { constant(Calc.E_KEY) },
-        Key("!", Kind.SCI, getString(R.string.calc_factorial)) { postfix(Calc.FACT) },
-    )
-
-    private fun sciKeysMore() = listOf(
-        Key("1/x", Kind.SCI, getString(R.string.calc_inverse)) { postfix(Calc.INVERSE) },
-        Key("eˣ", Kind.SCI) { function("exp(") },
-        Key("10ˣ", Kind.SCI) { tenTo() },
-        Key("|x|", Kind.SCI, getString(R.string.calc_abs)) { function("abs(") },
-        Key("Ans", Kind.SCI, getString(R.string.calc_ans)) { constant(Calc.ANS) },
-        Key("EE", Kind.SCI, getString(R.string.calc_ee)) { exponent() },
-        Key("sin⁻¹", Kind.SCI) { function("sin⁻¹(") },
-        Key("cos⁻¹", Kind.SCI) { function("cos⁻¹(") },
-        Key("tan⁻¹", Kind.SCI) { function("tan⁻¹(") },
-        Key("Rand", Kind.SCI, getString(R.string.calc_random)) { constant(Calc.RAND) },
-    )
-
-    /** A function key, and what it becomes with 2nd on. */
-    private fun fn(main: String, other: String): Key {
-        val label = main.removeSuffix("(")
-        val otherLabel = other.removeSuffix("(")
-        return Key(label, Kind.SCI, second = label to otherLabel) {
-            val k = if (second) other else main
-            when (k) {
-                "10ˣ" -> tenTo()
-                "eˣ" -> function("exp(")
-                "x²" -> postfix(Calc.SQUARE)
-                else -> function(k)
-            }
-            if (second) { second = false; relabel() }
+    private fun dots(on: Int) = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER
+        setPadding(0, dp(10), 0, 0)
+        places.forEachIndexed { i, p ->
+            val sel = i == prefs.selected
+            addView(View(this@MainActivity).apply {
+                background = PlentyUi.rounded(this@MainActivity, if (sel) on else PlentyTheme.mix(on, PlentyTheme.shownBarColor(this@MainActivity), 0.55f), 3)
+                contentDescription = "${p.name}${if (sel) ", showing" else ""}"
+                setOnClickListener { prefs.selected = i; openDay = 0; weather = WeatherRepo.cached(this@MainActivity, p); draw(); load(false) }
+            }, LinearLayout.LayoutParams(dp(if (sel) 18 else 7), dp(7)).apply { marginStart = dp(3); marginEnd = dp(3) })
         }
     }
 
-    private fun grid(columns: Int, list: List<Key>, keyHeight: Int, gap: Int, sci: Boolean, fill: Boolean = false): View {
-        val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        list.chunked(columns).forEachIndexed { r, rowKeys ->
-            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            rowKeys.forEachIndexed { c, key ->
-                row.addView(keyView(key, sci), LinearLayout.LayoutParams(0, if (fill) ViewGroup.LayoutParams.MATCH_PARENT else dp(keyHeight), 1f).apply {
-                    if (c > 0) marginStart = dp(gap)
-                })
+    private fun column() = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(14), dp(14), dp(14), dp(20))
+    }
+
+    private val gestures by lazy {
+        GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
+            override fun onFling(e1: MotionEvent?, e2: MotionEvent, vx: Float, vy: Float): Boolean {
+                if (e1 == null) return false
+                val dx = e2.x - e1.x
+                val dy = e2.y - e1.y
+                if (abs(dx) > dp(90) && abs(dx) > abs(dy) * 1.6 && abs(vx) > 600 && !PlentyTheme.noSwiping(this@MainActivity)) {
+                    switchPlace(if (dx < 0) 1 else -1)
+                    return true
+                }
+                return false
             }
-            col.addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, if (fill) 0 else ViewGroup.LayoutParams.WRAP_CONTENT, if (fill) 1f else 0f).apply {
-                if (r > 0) topMargin = dp(gap)
-            })
-        }
+        })
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    private fun scroller(child: View) = ScrollView(this).apply {
+        isFillViewport = true
+        addView(child)
+        setOnTouchListener { _, e -> gestures.onTouchEvent(e); false }
+    }
+
+    private fun refreshable(v: View) = SwipeRefreshLayout(this).apply {
+        addView(v)
+        setColorSchemeColors(PlentyTheme.buttonColor(this@MainActivity))
+        setOnRefreshListener { load(force = true) }
+        isRefreshing = loading
+        refresher = this
+    }
+
+    private fun scrollTop(v: ViewGroup) {
+        ((v as? SwipeRefreshLayout)?.getChildAt(0) as? ScrollView ?: v as? ScrollView)?.smoothScrollTo(0, 0)
+    }
+
+    private fun box(radius: Int = 20) = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        background = PlentyUi.rounded(this@MainActivity, card, radius, stroke = if (PlentyTheme.highContrast(this@MainActivity) || PlentyTheme.isSimple(this@MainActivity)) muted else 0)
+        setPadding(dp(14), dp(12), dp(14), dp(12))
+    }
+
+    private fun gap(col: LinearLayout, v: View, top: Int = 12) =
+        col.addView(v, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = if (col.childCount == 0) 0 else dp(top) })
+
+    private fun heading(title: String, action: String? = null, onAction: (() -> Unit)? = null) = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        addView(PlentyUi.text(this@MainActivity, title, 0.95f, text, bold = true), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        if (action != null) addView(PlentyUi.text(this@MainActivity, action, 0.9f, accent, bold = true).apply {
+            minHeight = dp(40); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, 0, 0)
+            setOnClickListener { onAction?.invoke() }
+        })
+    }
+
+    private fun emptyPlaces(): View {
+        val col = column()
+        val b = box()
+        b.addView(PlentyUi.text(this, getString(R.string.w_empty_title), 1.2f, text, bold = true))
+        b.addView(PlentyUi.text(this, getString(R.string.w_empty_text), 0.95f, muted).apply { setPadding(0, dp(6), 0, dp(10)) })
+        b.addView(button(getString(R.string.w_use_my_location)) { startActivity(Intent(this, PlacesActivity::class.java).putExtra(PlacesActivity.EXTRA_MINE, true)) })
+        b.addView(button(getString(R.string.w_search_place), main = false) { openPlaces() }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
+        gap(col, b)
         return col
     }
 
-    private fun keyView(key: Key, sci: Boolean): View {
-        val (bg, fg) = when (key.kind) {
-            Kind.NUM -> card to text
-            Kind.OP -> opBg to opText
-            Kind.CLEAR -> clearBg to clearText
-            Kind.EQ -> accent to PlentyTheme.onColor(accent)
-            Kind.SCI -> sciBg to PlentyTheme.readableAccent(accent, sciBg, true)
-        }
-        val radius = if (sci) 16 else 24
-        val v: View = if (key.icon != 0) {
-            ImageView(this).apply {
-                setImageResource(key.icon)
-                imageTintList = ColorStateList.valueOf(fg)
-                scaleType = ImageView.ScaleType.CENTER
-            }
-        } else {
-            TextView(this).apply {
-                text = key.label
-                gravity = Gravity.CENTER
-                setTextColor(fg)
-                includeFontPadding = false
-                maxLines = 1
-                textSize = when {
-                    sci -> if (key.label.length > 3) 14f else 16f
-                    key.kind == Kind.NUM -> 28f
-                    key.label.length > 1 -> 21f
-                    else -> 27f
-                }
-                if (key.kind != Kind.NUM || sci) setTypeface(typeface, Typeface.BOLD)
-                key.second?.let { secondKeys.add(this to it) }
-                if (key.angle) angleKey = this
+    private fun button(label: String, main: Boolean = true, onClick: () -> Unit) = TextView(this).apply {
+        this.text = label
+        gravity = Gravity.CENTER
+        textSize = 16f
+        typeface = Typeface.DEFAULT_BOLD
+        minHeight = dp(48)
+        val bg = if (main) PlentyTheme.buttonColor(this@MainActivity) else PlentyTheme.mix(card, text, 0.08f)
+        setTextColor(if (main) PlentyTheme.onColor(bg) else this@MainActivity.text)
+        background = PlentyUi.rounded(this@MainActivity, bg, 16)
+        setOnClickListener { onClick() }
+    }
+
+    // ---------------------------------------------------------------- Today
+
+    private fun today(col: LinearLayout) {
+        val w = weather ?: return loadingNote(col)
+        w.warnings.take(3).forEach { gap(col, warningBanner(it)) }
+        w.days.firstOrNull()?.let { d ->
+            val words = d.text ?: d.short
+            if (!words.isNullOrBlank()) {
+                val b = box()
+                b.addView(PlentyUi.text(this, "Today: $words", 0.95f, text).apply { setLineSpacing(0f, 1.15f) })
+                if (d.fireDanger != null && Tiles.FIRE !in prefs.tiles) b.addView(PlentyUi.text(this, "Fire danger: ${d.fireDanger}", 0.85f, muted).apply { setPadding(0, dp(6), 0, 0) })
+                gap(col, b)
             }
         }
-        v.background = ripple(bg, radius)
-        if (PlentyTheme.isSimple(this) || hc) v.background = ripple(bg, radius, stroke = muted)
-        v.isClickable = true
-        v.isFocusable = true
-        v.contentDescription = key.spoken ?: key.label
-        ViewCompat.setAccessibilityDelegate(v, object : androidx.core.view.AccessibilityDelegateCompat() {
-            override fun onInitializeAccessibilityNodeInfo(host: View, info: androidx.core.view.accessibility.AccessibilityNodeInfoCompat) {
-                super.onInitializeAccessibilityNodeInfo(host, info)
-                info.className = "android.widget.Button"
-            }
+        nextHour(w)?.let { gap(col, it) }
+        gap(col, next24(w))
+        gap(col, next7(w))
+        gap(col, tiles(w))
+        problemsNote(w)?.let { gap(col, it) }
+        gap(col, PlentyUi.text(this, w.credits.joinToString("\n"), 0.8f, muted).apply { gravity = Gravity.CENTER; setLineSpacing(0f, 1.2f) }, 16)
+    }
+
+    private fun loadingNote(col: LinearLayout) {
+        gap(col, PlentyUi.text(this, getString(if (loading) R.string.w_loading else R.string.w_no_weather), 1f, muted).apply {
+            gravity = Gravity.CENTER; setPadding(0, dp(40), 0, dp(40))
         })
-        v.setOnClickListener {
-            tap(it)
-            problem = null
-            key.press()
-            refresh()
+    }
+
+    private fun problemsNote(w: Weather): View? {
+        if (w.problems.isEmpty()) return null
+        return PlentyUi.text(this, "Couldn't reach ${w.problems.joinToString(", ")} just now. Showing the last weather from there. Pull down to try again.", 0.85f, muted).apply {
+            setPadding(dp(4), 0, dp(4), 0)
         }
-        key.long?.let { l -> v.setOnLongClickListener { tap(it); l(); refresh(); true } }
+    }
+
+    private fun warningBanner(wr: Warning): View {
+        val major = wr.level == "major" || wr.kind == "cyclone"
+        val bg = if (major) 0xFFFFD9CF.toInt() else 0xFFFFE7A3.toInt()
+        val fg = if (major) 0xFF6B1606.toInt() else 0xFF4A3500.toInt()
+        return LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = PlentyUi.rounded(this@MainActivity, bg, 18)
+            setPadding(dp(14), dp(12), dp(14), dp(12))
+            addView(PlentyUi.text(this@MainActivity, wr.short, 1f, fg, bold = true))
+            val until = wr.expires?.let { "until " + Words.time(this@MainActivity, it, zone) } ?: ""
+            addView(PlentyUi.text(this@MainActivity, listOf(wr.title.takeIf { it != wr.short }, until).filter { !it.isNullOrBlank() }.joinToString(" · "), 0.88f, fg))
+            setOnClickListener { tab = ALERTS; bottom.select(ALERTS); draw() }
+            contentDescription = "Warning: ${wr.title}. Opens Alerts."
+        }
+    }
+
+    private fun nextHour(w: Weather): View? {
+        val q = w.nextHour.filter { it.at >= System.currentTimeMillis() - 15 * 60_000 }.take(5)
+        if (q.isEmpty()) return null
+        val b = box()
+        val first = q.firstOrNull { it.rainMm >= 0.1 }
+        val title = when {
+            first == null -> "No rain in the next hour"
+            first.at <= System.currentTimeMillis() + 5 * 60_000 -> "Raining now"
+            else -> "Rain from about ${Words.time(this, first.at, zone)}"
+        }
+        b.addView(heading(getString(R.string.w_next_hour), title, null))
+        val max = (q.maxOf { it.rainMm }).coerceAtLeast(1.0)
+        val bars = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.BOTTOM }
+        q.forEach { r ->
+            val h = (dp(44) * (r.rainMm / max)).toInt().coerceAtLeast(dp(3))
+            bars.addView(View(this).apply { background = PlentyUi.rounded(this@MainActivity, PlentyTheme.buttonColor(this@MainActivity), 4) },
+                LinearLayout.LayoutParams(0, h, 1f).apply { marginStart = dp(3); marginEnd = dp(3) })
+        }
+        b.addView(bars, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48)).apply { topMargin = dp(6) })
+        val labels = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        listOf("Now", "+30 min", "+60 min").forEachIndexed { i, s ->
+            labels.addView(PlentyUi.text(this, s, 0.75f, muted).apply { gravity = when (i) { 0 -> Gravity.START; 1 -> Gravity.CENTER; else -> Gravity.END } }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        }
+        b.addView(labels)
+        b.contentDescription = "$title. " + q.joinToString(", ") { "${Words.time(this, it.at, zone)} ${units.rain(it.rainMm)}" }
+        return b
+    }
+
+    private fun next24(w: Weather): View {
+        val b = box()
+        b.addView(heading(getString(R.string.w_next_24), getString(R.string.w_hourly)) { tab = HOURLY; bottom.select(HOURLY); draw() })
+        val scroll = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false }
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        w.hours.take(24).forEachIndexed { i, h ->
+            val cell = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL
+                setPadding(dp(6), dp(6), dp(6), dp(2))
+                contentDescription = "${if (i == 0) "Now" else Words.hour(this@MainActivity, h.at, zone)}: ${units.temp(h.tempC)}, ${Words.condition(h.code, h.isNight)}, ${h.rainChance ?: 0}% rain"
+            }
+            cell.addView(PlentyUi.text(this, if (i == 0) "Now" else Words.hour(this, h.at, zone), 0.8f, muted))
+            cell.addView(ImageView(this).apply { setImageDrawable(ConditionIcon(h.code, h.isNight, PlentyTheme.isDark(this@MainActivity))) }, LinearLayout.LayoutParams(dp(30), dp(30)).apply { topMargin = dp(4); bottomMargin = dp(4) })
+            cell.addView(PlentyUi.text(this, units.temp(h.tempC), 1.05f, text, bold = true))
+            cell.addView(PlentyUi.text(this, (h.rainChance ?: 0).let { if (it >= 5) "$it%" else " " }, 0.8f, accent, bold = true))
+            row.addView(cell, LinearLayout.LayoutParams(dp(58), ViewGroup.LayoutParams.WRAP_CONTENT))
+        }
+        scroll.addView(row)
+        b.addView(scroll)
+        return b
+    }
+
+    private fun next7(w: Weather): View {
+        val b = box()
+        b.addView(heading(getString(R.string.w_next_7), getString(R.string.w_14_days)) { tab = WEEK; bottom.select(WEEK); draw() })
+        val days = w.days.take(7)
+        val lo = days.mapNotNull { it.minC }.minOrNull() ?: 0.0
+        val hi = days.mapNotNull { it.maxC }.maxOrNull() ?: 1.0
+        days.forEachIndexed { i, d -> b.addView(dayRow(d, i == 0, lo, hi)) }
+        return b
+    }
+
+    private fun dayRow(d: Day, first: Boolean, lo: Double, hi: Double): View {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = dp(44)
+            contentDescription = "${if (first) "Today" else Words.weekday(d.date, zone, long = true)}: ${Words.condition(d.code)}, low ${units.temp(d.minC)}, high ${units.temp(d.maxC)}, ${d.rainChance ?: 0}% chance of rain"
+        }
+        row.addView(PlentyUi.text(this, if (first) "Today" else Words.weekday(d.date, zone), 0.95f, text, bold = true), LinearLayout.LayoutParams(dp(64), ViewGroup.LayoutParams.WRAP_CONTENT))
+        row.addView(ImageView(this).apply { setImageDrawable(ConditionIcon(d.code, false, PlentyTheme.isDark(this@MainActivity))) }, LinearLayout.LayoutParams(dp(26), dp(26)))
+        row.addView(PlentyUi.text(this, (d.rainChance ?: 0).let { if (it >= 5) "$it%" else "" }, 0.85f, accent, bold = true).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(dp(44), ViewGroup.LayoutParams.WRAP_CONTENT))
+        row.addView(PlentyUi.text(this, units.temp(d.minC), 0.9f, muted).apply { gravity = Gravity.END }, LinearLayout.LayoutParams(dp(36), ViewGroup.LayoutParams.WRAP_CONTENT))
+        row.addView(RangeBar(this, lo, hi, d.minC, d.maxC), LinearLayout.LayoutParams(0, dp(6), 1f).apply { marginStart = dp(8); marginEnd = dp(8) })
+        row.addView(PlentyUi.text(this, units.temp(d.maxC), 0.95f, text, bold = true), LinearLayout.LayoutParams(dp(36), ViewGroup.LayoutParams.WRAP_CONTENT))
+        return row
+    }
+
+    private fun tiles(w: Weather): View {
+        val grid = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val made = prefs.tiles.mapNotNull { tile(it, w) }
+        made.chunked(2).forEachIndexed { r, pair ->
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            pair.forEachIndexed { i, v ->
+                row.addView(v, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f).apply { if (i == 1) marginStart = dp(10) })
+            }
+            if (pair.size == 1) row.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f).apply { marginStart = dp(10) })
+            grid.addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { if (r > 0) topMargin = dp(10) })
+        }
+        return grid
+    }
+
+    /** One detail tile, or null when no source has that for this place (it's left out, not shown empty). */
+    private fun tile(id: String, w: Weather): View? {
+        val n = w.now
+        val d = w.days.firstOrNull()
+        val (title, value, sub, fill) = when (id) {
+            Tiles.WIND -> {
+                if (n?.windKmh == null) return null
+                Quad("Wind", "${units.wind(n.windKmh)} ${n.windPoint ?: n.windFrom?.let(Geo::compass) ?: ""}".trim(),
+                    n.gustKmh?.let { "Gusts ${units.wind(it)}" } ?: "", (n.windKmh / 80).toFloat())
+            }
+            Tiles.RAIN -> {
+                if (d == null) return null
+                Quad("Rain", units.rainRange(d.rainMinMm, d.rainMaxMm).ifBlank { "None" },
+                    listOfNotNull(d.rainChance?.let { "$it% chance today" }, n?.rainSince9amMm?.let { "${units.rain(it)} since 9 am" }).joinToString(" · "),
+                    ((d.rainChance ?: 0) / 100f))
+            }
+            Tiles.AIR -> {
+                val a = w.air ?: return null
+                val i = a.index ?: return null
+                Quad("Air quality", "$i · ${Words.air(i)}", a.pm25?.let { "PM2.5 ${it.roundToInt()} µg/m³" } ?: "", (i / 200f))
+            }
+            Tiles.HUMIDITY -> {
+                val h = n?.humidity ?: return null
+                Quad("Humidity", "$h%", n.dewPointC?.let { "Dew point ${units.temp(it)}" } ?: "", h / 100f)
+            }
+            Tiles.UV -> {
+                val uv = d?.uvMax ?: return null
+                val protect = if (d.sunProtectFrom != null && d.sunProtectTo != null) "Protect ${Words.time(this, d.sunProtectFrom, zone)}–${Words.time(this, d.sunProtectTo, zone)}" else ""
+                Quad("UV index", "${uv.roundToInt()} · ${Words.uv(uv)}", protect, (uv / 12).toFloat())
+            }
+            Tiles.VISIBILITY -> {
+                val v = n?.visibilityKm ?: return null
+                Quad("Visibility", units.distance(v), if (v >= 10) "Clear" else if (v >= 4) "Some haze" else "Poor", (v / 10).toFloat())
+            }
+            Tiles.PRESSURE -> {
+                val p = n?.pressureHpa ?: return null
+                Quad("Pressure", units.pressure(p), "", ((p - 980) / 60).toFloat())
+            }
+            Tiles.FEELS -> {
+                val f = n?.feelsC ?: return null
+                val diff = f - (n.tempC ?: f)
+                Quad("Feels like", units.temp(f), when {
+                    diff > 2 -> "Humidity makes it warmer"
+                    diff < -2 -> "Wind makes it cooler"
+                    else -> "About the same as it is"
+                }, ((f + 5) / 50).toFloat())
+            }
+            Tiles.SUN -> {
+                val rise = d?.sunrise
+                val set = d?.sunset
+                if (rise == null || set == null) return null
+                val hours = (set - rise) / 3_600_000.0
+                Quad("Sunrise and sunset", Words.time(this, set, zone), "Sunrise ${Words.time(this, rise, zone)} · ${hours.toInt()} h ${((hours % 1) * 60).roundToInt()} min of light",
+                    ((System.currentTimeMillis() - rise).toFloat() / (set - rise)).coerceIn(0f, 1f))
+            }
+            Tiles.MOON -> {
+                val age = Words.moonAge(System.currentTimeMillis())
+                Quad("Moon", Words.moonName(age), "${Words.moonLit(age)}% lit", Words.moonLit(age) / 100f)
+            }
+            Tiles.FIRE -> {
+                val f = d?.fireDanger ?: return null
+                Quad("Fire danger", f, "From BOM", when (f.lowercase()) {
+                    "catastrophic" -> 1f; "extreme" -> 0.85f; "high" -> 0.55f; "moderate" -> 0.3f; else -> 0.1f
+                })
+            }
+            Tiles.POLLEN -> {
+                val a = w.air ?: return null
+                val g = a.pollenGrass
+                val t = a.pollenTree
+                if (g == null && t == null) return null
+                Quad("Pollen", Words.pollen(listOfNotNull(g, t, a.pollenWeed).maxOrNull()), "Grass ${Words.pollen(g)} · trees ${Words.pollen(t)}", ((listOfNotNull(g, t).maxOrNull() ?: 0.0) / 200).toFloat())
+            }
+            else -> return null
+        }
+        val b = box(18)
+        b.minimumHeight = dp(104)
+        b.addView(PlentyUi.text(this, title, 0.8f, muted, bold = true))
+        b.addView(PlentyUi.text(this, value, 1.25f, text, bold = true).apply { setPadding(0, dp(2), 0, dp(6)); maxLines = 2; ellipsize = TextUtils.TruncateAt.END })
+        b.addView(Meter(this, fill.coerceIn(0f, 1f)), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(5)))
+        if (sub.isNotBlank()) b.addView(PlentyUi.text(this, sub, 0.8f, muted).apply { setPadding(0, dp(6), 0, 0) })
+        b.contentDescription = "$title: $value. $sub"
+        b.isFocusable = true
+        return b
+    }
+
+    private data class Quad(val a: String, val b: String, val c: String, val d: Float)
+
+    // ---------------------------------------------------------------- Hourly
+
+    private fun hourly(col: LinearLayout) {
+        val w = weather ?: return loadingNote(col)
+        val b = box()
+        val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        listOf("temp" to "Temp and rain", "wind" to "Wind", "uv" to "UV", "humidity" to "Humidity", "feels" to "Feels like").forEach { (id, label) ->
+            val on = id == hourlyMetric
+            chips.addView(PlentyUi.text(this, label, 0.85f, if (on) PlentyTheme.onColor(PlentyTheme.buttonColor(this)) else text, bold = on).apply {
+                minHeight = dp(36); gravity = Gravity.CENTER; setPadding(dp(12), 0, dp(12), 0)
+                background = PlentyUi.rounded(this@MainActivity, if (on) PlentyTheme.buttonColor(this@MainActivity) else PlentyTheme.mix(card, text, 0.07f), 18)
+                setOnClickListener { hourlyMetric = id; draw() }
+                contentDescription = "$label chart" + if (on) ", showing" else ""
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(6) })
+        }
+        b.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(chips) })
+        b.addView(HourlyChart(this, w.hours.take(24), hourlyMetric, units, zone), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(150)).apply { topMargin = dp(10) })
+        gap(col, b)
+        val list = box()
+        w.hours.forEachIndexed { i, h ->
+            if (i > 0) list.addView(View(this).apply { setBackgroundColor(text); alpha = 0.08f }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1))
+            val r = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; minimumHeight = dp(48)
+                contentDescription = "${Words.hour(this@MainActivity, h.at, zone)}: ${units.temp(h.tempC)}, ${Words.condition(h.code, h.isNight)}, ${h.rainChance ?: 0}% rain, wind ${units.wind(h.windKmh)}"
+            }
+            r.addView(PlentyUi.text(this, if (i == 0) "Now" else Words.hour(this, h.at, zone), 0.9f, text, bold = true), LinearLayout.LayoutParams(dp(58), ViewGroup.LayoutParams.WRAP_CONTENT))
+            r.addView(ImageView(this).apply { setImageDrawable(ConditionIcon(h.code, h.isNight, PlentyTheme.isDark(this@MainActivity))) }, LinearLayout.LayoutParams(dp(26), dp(26)))
+            r.addView(PlentyUi.text(this, units.temp(h.tempC), 1f, text, bold = true).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(dp(48), ViewGroup.LayoutParams.WRAP_CONTENT))
+            r.addView(PlentyUi.text(this, "${h.rainChance ?: 0}%" + (h.rainMm?.takeIf { it >= 0.1 }?.let { " · ${units.rain(it)}" } ?: ""), 0.85f, accent, bold = true), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            r.addView(PlentyUi.text(this, listOfNotNull(h.windKmh?.let { units.wind(it) + " " + (h.windFrom?.let(Geo::compass) ?: "") }, h.uv?.takeIf { it >= 1 }?.let { "UV ${it.roundToInt()}" }, h.humidity?.let { "$it%" }).joinToString(" · ").trim(), 0.8f, muted).apply { gravity = Gravity.END })
+            list.addView(r)
+        }
+        gap(col, list)
+    }
+
+    // ---------------------------------------------------------------- Week
+
+    private fun week(col: LinearLayout) {
+        val w = weather ?: return loadingNote(col)
+        val lo = w.days.mapNotNull { it.minC }.minOrNull() ?: 0.0
+        val hi = w.days.mapNotNull { it.maxC }.maxOrNull() ?: 1.0
+        w.days.forEachIndexed { i, d ->
+            val b = box()
+            val row = dayRow(d, i == 0, lo, hi)
+            b.addView(row)
+            if (i == openDay) b.addView(dayDetail(d))
+            b.setOnClickListener { openDay = if (openDay == i) -1 else i; draw() }
+            gap(col, b, 8)
+        }
+        if (w.days.any { it.source == "Models" }) gap(col, PlentyUi.text(this, getString(R.string.w_week_note), 0.8f, muted).apply { gravity = Gravity.CENTER }, 14)
+    }
+
+    private fun dayDetail(d: Day): View {
+        val v = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(8), 0, dp(4)) }
+        (d.text ?: d.short)?.let { v.addView(PlentyUi.text(this, it, 0.92f, text).apply { setLineSpacing(0f, 1.15f) }) }
+        val facts = listOfNotNull(
+            units.rainRange(d.rainMinMm, d.rainMaxMm).takeIf { it.isNotBlank() }?.let { "Rain" to it },
+            d.rainChance?.let { "Chance" to "$it%" },
+            d.windKmh?.let { "Wind" to (units.wind(it) + " " + (d.windFrom?.let(Geo::compass) ?: "")).trim() },
+            d.uvMax?.let { "UV" to "${it.roundToInt()} · ${Words.uv(it)}" },
+            if (d.humidityMin != null && d.humidityMax != null) "Humidity" to "${d.humidityMin}–${d.humidityMax}%" else null,
+            if (d.sunrise != null && d.sunset != null) "Sun" to "${Words.time(this, d.sunrise, zone)} – ${Words.time(this, d.sunset, zone)}" else null,
+            d.fireDanger?.let { "Fire danger" to it },
+        )
+        facts.chunked(3).forEach { three ->
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            three.forEach { (k, value) ->
+                val c = LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL
+                    background = PlentyUi.rounded(this@MainActivity, PlentyTheme.mix(card, text, 0.05f), 12)
+                    setPadding(dp(10), dp(8), dp(10), dp(8))
+                    addView(PlentyUi.text(this@MainActivity, k, 0.75f, muted, bold = true))
+                    addView(PlentyUi.text(this@MainActivity, value, 0.9f, text, bold = true))
+                }
+                row.addView(c, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f).apply { marginEnd = dp(6) })
+            }
+            repeat(3 - three.size) { row.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f).apply { marginEnd = dp(6) }) }
+            v.addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
+        }
+        v.addView(PlentyUi.text(this, if (d.source == "BOM") "BOM forecast" else "Weather models (${OpenMeteo.models.firstOrNull { it.first == prefs.model }?.second ?: "Open-Meteo"})", 0.75f, muted).apply { setPadding(0, dp(8), 0, 0) })
         return v
     }
 
-    private fun ripple(color: Int, radius: Int, stroke: Int = 0): RippleDrawable {
-        val r = PlentyTheme.mix(color, if (PlentyTheme.luminance(color) > 0.5) Color.BLACK else Color.WHITE, 0.18f)
-        return RippleDrawable(ColorStateList.valueOf(r), PlentyUi.rounded(this, color, radius, stroke = stroke), null)
-    }
+    // ---------------------------------------------------------------- Radar
 
-    private fun relabel() {
-        secondKeys.forEach { (v, labels) -> v.text = if (second) labels.second else labels.first }
-        angleKey?.text = if (prefs.degrees) "Deg" else "Rad"
-    }
-
-    private fun tap(v: View) {
-        if (prefs.vibrate) v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
-    }
-
-    // ---------------------------------------------------------------- what the keys do
-
-    /** After an answer: a digit starts a new sum; an operator carries on from the answer. */
-    private fun startFresh(fromAnswer: Boolean) {
-        if (!shownAnswer) return
-        keys.clear()
-        if (fromAnswer) keys.addAll(Calc.keysFor(answer))
-        shownAnswer = false
-    }
-
-    /** Room for [n] more keys (a sum stops at [Calc.MAX_KEYS]). */
-    private fun room(n: Int = 1) = keys.size + n <= Calc.MAX_KEYS
-
-    private fun add(k: String) {
-        startFresh(fromAnswer = k == Calc.CLOSE)
-        if (room()) keys.add(k)
-    }
-
-    private fun digit(d: String) {
-        startFresh(false)
-        // 0 then 5 is 5, not 05
-        if (currentNumber() == "0" && keys.lastOrNull() == "0") keys.removeAt(keys.size - 1)
-        if (room()) keys.add(d)
-    }
-
-    private fun point() {
-        startFresh(false)
-        if (currentNumber().contains('.') || currentNumber().contains('E') || !room(2)) return
-        if (currentNumber().isEmpty()) keys.add("0")
-        keys.add(".")
-    }
-
-    private fun exponent() {
-        startFresh(true)
-        val n = currentNumber()
-        if (n.isEmpty() || n.contains('E') || !room()) return
-        keys.add(Calc.EXP)
-    }
-
-    /** The digits being typed (back to the last operator). */
-    private fun currentNumber(): String {
-        val sb = StringBuilder()
-        for (k in keys.asReversed()) {
-            if (k.length == 1 && (k[0].isDigit() || k == ".")) sb.insert(0, k)
-            else if (k == Calc.EXP) sb.insert(0, 'E')
-            else if (k == Calc.SUB && sb.startsWith("E").not() && keys.getOrNull(keys.size - sb.length - 2) == Calc.EXP) sb.insert(0, k)
-            else break
-        }
-        return sb.toString()
-    }
-
-    private fun operator(op: String) {
-        startFresh(true)
-        if (!room(2)) return
-        val last = keys.lastOrNull()
-        when {
-            last == null -> {
-                if (op == Calc.SUB) keys.add(op) else { keys.addAll(Calc.keysFor(answer.takeIf { it != 0.0 } ?: 0.0)); keys.add(op) }
-            }
-            last in Calc.OPERATORS -> {
-                // × then − is "times minus" (a negative number); otherwise the new operator replaces the old one
-                if (op == Calc.SUB && last != Calc.SUB && last != Calc.ADD) keys.add(op)
-                else {
-                    keys.removeAt(keys.size - 1)
-                    if (keys.lastOrNull() in Calc.OPERATORS) keys.removeAt(keys.size - 1)
-                    if (keys.isNotEmpty() || op == Calc.SUB) keys.add(op)
-                }
-            }
-            last.endsWith("(") || last == Calc.EXP -> if (op == Calc.SUB) keys.add(op)
-            last == "." -> { keys.add("0"); keys.add(op) }
-            else -> keys.add(op)
-        }
-    }
-
-    private fun postfix(p: String) {
-        startFresh(true)
-        val last = keys.lastOrNull() ?: return
-        if (last in Calc.OPERATORS || last.endsWith("(") || last == Calc.EXP || !room()) return
-        keys.add(p)
-    }
-
-    private fun function(f: String) {
-        startFresh(false)
-        if (room()) keys.add(f)
-    }
-
-    private fun tenTo() {
-        startFresh(false)
-        if (room(4)) keys.addAll(listOf("1", "0", Calc.POW, Calc.OPEN))
-    }
-
-    private fun constant(c: String) {
-        startFresh(false)
-        if (room()) keys.add(c)
-    }
-
-    private fun bracket() {
-        startFresh(true)
-        val open = keys.count { it.endsWith("(") }
-        val close = keys.count { it == Calc.CLOSE }
-        val last = keys.lastOrNull()
-        val endsValue = last != null && last !in Calc.OPERATORS && !last.endsWith("(") && last != Calc.EXP
-        if (room()) keys.add(if (open > close && endsValue) Calc.CLOSE else Calc.OPEN)
-    }
-
-    private fun backspace() {
-        if (shownAnswer) {
-            clearAll()
+    private fun drawRadar(p: Place) {
+        if (prefs.srcRadar != WeatherPrefs.BOM || !p.inAustralia) {
+            val col = column()
+            val b = box()
+            b.addView(PlentyUi.text(this, getString(R.string.w_radar_off_title), 1.1f, text, bold = true))
+            b.addView(PlentyUi.text(this, getString(if (!p.inAustralia) R.string.w_radar_outside else R.string.w_radar_off), 0.95f, muted).apply { setPadding(0, dp(6), 0, 0) })
+            gap(col, b)
+            content.addView(scroller(col))
             return
         }
-        if (keys.isNotEmpty()) keys.removeAt(keys.size - 1)
+        val r = radar ?: RadarPanel(this).also { radar = it }
+        (r.view.parent as? ViewGroup)?.removeView(r.view)
+        content.addView(r.view, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        r.show(p, zone)
+        r.resume()
     }
 
-    private fun clearAll() {
-        keys.clear()
-        shownAnswer = false
-        doneSum = ""
-        problem = null
-    }
+    // ---------------------------------------------------------------- Alerts
 
-    private fun equals() {
-        if (shownAnswer || keys.isEmpty()) return
-        try {
-            val v = Calc.evaluate(keys, prefs.degrees, answer)
-            val sum = Calc.show(keys, prefs.grouping)
-            CalcHistory.add(this, CalcHistory.Entry(sum, ArrayList(keys), v, System.currentTimeMillis()))
-            answer = v
-            doneSum = sum
-            shownAnswer = true
-            keys.clear()
-            keys.addAll(Calc.keysFor(v))
-            announce(Calc.format(v, prefs.placesOrNull, prefs.grouping))
-        } catch (e: Calc.Problem) {
-            problem = whyText(e.why)
-            announce(problem!!)
-        }
-    }
-
-    private fun whyText(why: Calc.Why) = getString(when (why) {
-        Calc.Why.DIVIDE_BY_ZERO -> R.string.calc_divide_by_zero
-        Calc.Why.NOT_A_NUMBER -> R.string.calc_not_a_number
-        Calc.Why.TOO_BIG -> R.string.calc_too_big
-        Calc.Why.INCOMPLETE -> R.string.calc_incomplete
-    })
-
-    private fun announce(s: String) {
-        resultLine.announceForAccessibility(s)
-    }
-
-    // ---------------------------------------------------------------- showing it
-
-    private fun currentNumberText(): String = if (shownAnswer) Calc.format(answer, prefs.placesOrNull, false).replace("−", "-") else
-        try {
-            Calc.format(Calc.evaluate(keys, prefs.degrees, answer), prefs.placesOrNull, false).replace("−", "-")
-        } catch (_: Exception) {
-            ""
-        }
-
-    private fun refresh() {
-        angleChip.text = if (prefs.degrees) "DEG" else "RAD"
-        angleChip.contentDescription = getString(if (prefs.degrees) R.string.calc_in_degrees else R.string.calc_in_radians)
-        angleChip.visibility = if (landscape || prefs.scientific || keys.any { it.endsWith("(") && it.length > 1 }) View.VISIBLE else View.INVISIBLE
-        val last = CalcHistory.all(this).firstOrNull()
-        earlierLine.text = if (!shownAnswer && last != null) getString(R.string.calc_earlier, last.sum, Calc.format(last.answer, prefs.placesOrNull, prefs.grouping)) else ""
-        earlierLine.visibility = if (earlierLine.text.isNullOrEmpty() || fit > 0) View.GONE else View.VISIBLE
-        // the biggest the sum's text can be: smaller when the display is short
-        val cap = when (fit) {
-            1 -> 26f
-            2 -> 22f
-            else -> 32f
-        }
-        val grouping = prefs.grouping
-        when {
-            shownAnswer -> {
-                exprLine.text = "$doneSum ="
-                exprLine.setTextColor(muted)
-                exprLine.textSize = minOf(22f, cap)
-                resultLine.text = Calc.format(answer, prefs.placesOrNull, grouping)
-                resultLine.setTextColor(text)
-                resultLine.setTypeface(Typeface.DEFAULT, Typeface.NORMAL)
-            }
-            problem != null -> {
-                exprLine.text = Calc.show(keys, grouping)
-                exprLine.setTextColor(text)
-                exprLine.textSize = minOf(28f, cap)
-                resultLine.text = problem
-                resultLine.setTextColor(clearText)
-            }
-            else -> {
-                exprLine.text = Calc.show(keys, grouping).ifEmpty { "0" }
-                exprLine.setTextColor(if (keys.isEmpty()) muted else text)
-                exprLine.textSize = minOf(if (keys.size > 24) 24f else 32f, cap)
-                val preview = if (Calc.looksFinished(keys)) try {
-                    "= " + Calc.format(Calc.evaluate(keys, prefs.degrees, answer), prefs.placesOrNull, grouping)
-                } catch (_: Calc.Problem) {
-                    ""
-                } else ""
-                resultLine.text = preview
-                resultLine.setTextColor(muted)
-            }
-        }
-        exprLine.contentDescription = exprLine.text.toString().replace("−", getString(R.string.calc_minus)).replace("×", getString(R.string.calc_times)).replace("÷", getString(R.string.calc_divide))
-    }
-
-    /** Hold the display: Copy the answer, or Paste a number or sum copied from anywhere. */
-    private fun copyOrPaste(anchor: View) {
-        val answerText = if (shownAnswer || problem == null) currentNumberText() else ""
-        val menu = android.widget.PopupMenu(this, anchor, Gravity.END)
-        menu.menu.add(0, 1, 0, getString(R.string.calc_copy)).isEnabled = answerText.isNotEmpty()
-        menu.menu.add(0, 2, 1, getString(R.string.calc_paste)).isEnabled = clipboard()?.hasPrimaryClip() == true
-        menu.setOnMenuItemClickListener {
-            if (it.itemId == 1) copy(answerText) else paste()
-            true
-        }
-        menu.show()
-    }
-
-    private fun clipboard() = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-
-    /**
-     * Pastes what's copied: on its own it starts a new sum, after an operator or a bracket it goes on the end (so
-     * "100 × " then Paste works out 100 times the pasted number). Anything that isn't a sum is turned away.
-     */
-    private fun paste() {
-        val text = try {
-            clipboard()?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this)
-        } catch (_: Exception) {
-            null
-        }
-        when (val r = Calc.fromText(text)) {
-            is Calc.Pasted.TooLong -> toast(R.string.calc_paste_too_long)
-            is Calc.Pasted.NotASum -> toast(R.string.calc_paste_not_a_sum)
-            is Calc.Pasted.Keys -> {
-                val last = keys.lastOrNull()
-                val carryOn = !shownAnswer && last != null && (last in Calc.OPERATORS || last.endsWith("(") || last == Calc.OPEN)
-                if (!carryOn) {
-                    keys.clear()
-                    shownAnswer = false
-                }
-                if (!room(r.keys.size)) {
-                    toast(R.string.calc_paste_too_long)
-                    return
-                }
-                keys.addAll(r.keys)
-                problem = null
-                refresh()
-            }
-        }
-    }
-
-    private fun copy(s: String) {
-        if (s.isEmpty()) return
-        try {
-            clipboard()?.setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), s))
-        } catch (_: Exception) {
-            return
-        }
-        toast(getString(R.string.calc_copied, s))
-    }
-
-    // ---------------------------------------------------------------- history
-
-    private fun showHistory() {
-        val sheet = BottomSheetDialog(this)
-        val list = CalcHistory.all(this)
-        val box = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(10), dp(20), dp(20))
-            background = PlentyUi.rounded(this@MainActivity, page, 28, bottom = false)
-        }
-        box.addView(View(this).apply { background = PlentyUi.rounded(this@MainActivity, muted, 3) }, LinearLayout.LayoutParams(dp(40), dp(5)).apply { gravity = Gravity.CENTER_HORIZONTAL; bottomMargin = dp(12) })
-        val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        head.addView(PlentyUi.text(this, getString(R.string.calc_history), 1.3f, bold = true), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        if (list.isNotEmpty()) {
-            head.addView(TextView(this).apply {
-                text = getString(R.string.calc_clear_history)
-                setTextColor(PlentyTheme.textAccent(this@MainActivity))
-                setTypeface(typeface, Typeface.BOLD)
-                minHeight = dp(44)
-                gravity = Gravity.CENTER
-                setPadding(dp(12), 0, dp(12), 0)
-                setOnClickListener {
-                    PlentyDialogs.show(this@MainActivity, getString(R.string.calc_clear_history), getString(R.string.calc_clear_history_sure), getString(R.string.calc_clear), {
-                        CalcHistory.clear(this@MainActivity)
-                        sheet.dismiss()
-                        refresh()
-                    }, getString(android.R.string.cancel))
-                }
-            })
-        }
-        box.addView(head)
-        if (list.isEmpty()) {
-            box.addView(PlentyUi.text(this, getString(R.string.calc_history_empty), 0.95f, muted).apply { setPadding(0, dp(24), 0, dp(32)); gravity = Gravity.CENTER })
+    private fun alerts(col: LinearLayout) {
+        val w = weather
+        val p = place ?: return
+        if (prefs.srcWarnings != WeatherPrefs.BOM || !p.inAustralia) {
+            val b = box()
+            b.addView(PlentyUi.text(this, getString(R.string.w_no_warnings_source), 0.95f, muted))
+            gap(col, b)
+        } else if (w == null) {
+            return loadingNote(col)
+        } else if (w.warnings.isEmpty()) {
+            val b = box()
+            b.addView(PlentyUi.text(this, getString(R.string.w_no_warnings), 1.05f, text, bold = true))
+            b.addView(PlentyUi.text(this, getString(R.string.w_no_warnings_text), 0.9f, muted).apply { setPadding(0, dp(4), 0, 0) })
+            gap(col, b)
         } else {
-            val rows = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-            val when_ = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
-            list.forEach { e ->
-                val row = LinearLayout(this).apply {
-                    orientation = LinearLayout.VERTICAL
-                    gravity = Gravity.END
-                    setPadding(dp(16), dp(12), dp(16), dp(12))
-                    background = ripple(card, 18)
-                    isClickable = true
-                    setOnClickListener {
-                        useAnswer(e.answer)
-                        sheet.dismiss()
-                    }
-                    setOnLongClickListener {
-                        copy(Calc.format(e.answer, prefs.placesOrNull, false).replace("−", "-"))
-                        true
-                    }
-                }
-                row.addView(PlentyUi.text(this, when_.format(Date(e.at)), 0.75f, muted).apply { gravity = Gravity.START }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-                row.addView(PlentyUi.text(this, e.sum, 0.95f, muted).apply { gravity = Gravity.END })
-                row.addView(PlentyUi.text(this, "= " + Calc.format(e.answer, prefs.placesOrNull, prefs.grouping), 1.25f, text, bold = true).apply { gravity = Gravity.END })
-                row.contentDescription = getString(R.string.calc_history_row, e.sum, Calc.format(e.answer, prefs.placesOrNull, prefs.grouping))
-                rows.addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
-            }
-            box.addView(ScrollView(this).apply { addView(rows) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-            box.addView(PlentyUi.text(this, getString(R.string.calc_history_tip), 0.8f, muted).apply { gravity = Gravity.CENTER; setPadding(0, dp(12), 0, 0) })
+            gap(col, PlentyUi.text(this, "${w.warnings.size} active for ${p.name} · from BOM", 0.9f, muted).apply { setPadding(dp(4), 0, 0, 0) })
+            w.warnings.forEach { wr -> gap(col, warningCard(wr)) }
         }
-        // the last line stays above the gesture bar or taskbar
-        ViewCompat.setOnApplyWindowInsetsListener(box) { v, insets ->
-            v.setPadding(v.paddingLeft, v.paddingTop, v.paddingRight, dp(20) + insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom)
-            insets
-        }
-        sheet.setContentView(box)
-        (box.parent as? View)?.setBackgroundColor(Color.TRANSPARENT)
-        // open all the way (sideways or on a tablet it would only peek, under the taskbar), and not wider than a
-        // phone on a big screen
-        sheet.behavior.apply {
-            skipCollapsed = true
-            state = com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_EXPANDED
-            maxWidth = dp(640)
-        }
-        sheet.show()
+        val n = box()
+        n.addView(heading(getString(R.string.w_notify_title), getString(R.string.w_change)) {
+            startActivity(Intent(this, WeatherSettingsActivity::class.java).putExtra(WeatherSettingsActivity.EXTRA_PAGE, WeatherSettingsActivity.NOTIFY))
+        })
+        n.addView(PlentyUi.text(this, listOfNotNull(
+            if (prefs.notifyWarnings) "Warnings for your places" else null,
+            if (prefs.notifyWarnings && prefs.urgentThroughDnd) "emergencies get through Do Not Disturb" else null,
+            if (prefs.notifyRain) "rain starting soon" else null,
+            if (prefs.dailyAt >= 0) "the day's forecast each morning" else null,
+        ).joinToString(", ").ifBlank { "Nothing: notifications are off" }.replaceFirstChar { it.uppercase() }, 0.9f, muted))
+        gap(col, n, 16)
     }
 
-    /** A past answer goes into the sum: on its own, or after an operator. */
-    private fun useAnswer(v: Double) {
-        val last = keys.lastOrNull()
-        if (shownAnswer || keys.isEmpty() || !(last in Calc.OPERATORS || last?.endsWith("(") == true)) {
-            keys.clear()
-            shownAnswer = false
+    private fun warningCard(wr: Warning): View {
+        val major = wr.level == "major" || wr.kind == "cyclone"
+        val b = box()
+        val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        val tagBg = if (major) 0xFFD9361F.toInt() else 0xFFF5B82E.toInt()
+        head.addView(PlentyUi.text(this, Words.warningKind(wr.kind).uppercase(), 0.72f, if (major) Color.WHITE else 0xFF3A2A00.toInt(), bold = true).apply {
+            background = PlentyUi.rounded(this@MainActivity, tagBg, 8); setPadding(dp(8), dp(3), dp(8), dp(3))
+        })
+        head.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
+        wr.phase?.let { head.addView(PlentyUi.text(this, it.replaceFirstChar { c -> c.uppercase() }, 0.75f, muted)) }
+        b.addView(head)
+        b.addView(PlentyUi.text(this, wr.title, 1.05f, text, bold = true).apply { setPadding(0, dp(8), 0, dp(2)) })
+        b.addView(PlentyUi.text(this, listOfNotNull(wr.issued?.let { "Issued ${Words.weekday(it, zone)} ${Words.time(this, it, zone)}" }, wr.expires?.let { "until ${Words.weekday(it, zone)} ${Words.time(this, it, zone)}" }).joinToString(" · "), 0.82f, muted))
+        val body = PlentyUi.text(this, "", 0.9f, text).apply { setPadding(0, dp(10), 0, 0); setLineSpacing(0f, 1.15f); visibility = View.GONE }
+        b.addView(body)
+        val more = PlentyUi.text(this, getString(R.string.w_read_warning), 0.9f, accent, bold = true).apply { minHeight = dp(40); gravity = Gravity.CENTER_VERTICAL }
+        b.addView(more)
+        fun showText(t: String?) {
+            body.text = t ?: getString(R.string.w_warning_text_failed)
+            body.visibility = View.VISIBLE
+            more.text = getString(R.string.w_hide_warning)
         }
-        val add = Calc.keysFor(v)
-        if (room(add.size)) keys.addAll(add)
-        problem = null
-        refresh()
+        if (openWarnings.containsKey(wr.id)) showText(openWarnings[wr.id])
+        val toggle = View.OnClickListener {
+            if (body.visibility == View.VISIBLE) {
+                body.visibility = View.GONE; more.text = getString(R.string.w_read_warning); openWarnings.remove(wr.id)
+            } else if (openWarnings.containsKey(wr.id)) showText(openWarnings[wr.id]) else {
+                more.text = getString(R.string.w_loading)
+                work.execute {
+                    val t = runCatching { WeatherRepo.warningText(wr.id) }.getOrNull()
+                    runOnUiThread { openWarnings[wr.id] = t; showText(t) }
+                }
+            }
+        }
+        more.setOnClickListener(toggle)
+        b.setOnClickListener(toggle)
+        ViewCompat.setAccessibilityHeading(head, false)
+        return b
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (permissions.contains(Manifest.permission.ACCESS_COARSE_LOCATION)) refreshMyLocation()
+    }
+
+    companion object {
+        const val TODAY = "today"
+        const val HOURLY = "hourly"
+        const val WEEK = "week"
+        const val RADAR = "radar"
+        const val ALERTS = "alerts"
+        const val EXTRA_TAB = "tab"
+        const val EXTRA_PLACE = "place"
     }
 }

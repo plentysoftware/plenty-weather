@@ -2,13 +2,20 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <uses-permission android:name="android.permission.VIBRATE" />
-    <!-- a calculator never goes online -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- "My location": the rough location only (about a suburb), only while the app is open -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- emergency warnings may sound through Do Not Disturb, if you allow it -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
     <uses-permission android:name="android.permission.USE_FINGERPRINT" tools:node="remove" />
+    <!-- osmdroid asks for these by default; the map tiles are kept in the app's own cache instead -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove" />
 
     <application
-        android:name=".CalcApp"
+        android:name=".WeatherApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/plenty_data_extraction_rules"
         android:fullBackupContent="@xml/plenty_backup_rules"
@@ -28,14 +35,32 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.APP_CALCULATOR" />
+            </intent-filter>
+            <!-- a place from another app: Plenty Maps' Share, or any geo: link -->
+            <intent-filter android:label="@string/app_home_name">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="geo" />
+            </intent-filter>
+            <intent-filter android:label="@string/app_home_name">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
 
         <activity
-            android:name=".CalcSettingsActivity"
+            android:name=".PlacesActivity"
+            android:exported="false"
+            android:label="@string/w_places"
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".WeatherSettingsActivity"
             android:exported="true"
-            android:label="@string/calc_settings"
+            android:label="@string/w_settings"
             android:parentActivityName=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
@@ -43,10 +68,20 @@
             </intent-filter>
         </activity>
 
-        <!-- The calculator never joins Plenty Connect (it has no internet), so it doesn't offer to open plentyconnect://
-             join links from a server's QR code, and the Plenty Connect app can't hand it a code to join with. The join
-             screen itself stays, closed to other apps: a Connect QR code scanned inside the app still opens it (and
-             says it can't connect) rather than crashing. -->
+        <receiver
+            android:name=".WeatherWidget"
+            android:exported="false"
+            android:label="@string/app_home_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/weather_widget_info" />
+        </receiver>
+
+        <!-- Weather is standalone: it never joins Plenty Connect, so it doesn't offer to open plentyconnect:// join
+             links, and the Plenty Connect app can't hand it a code. The join screen stays, closed to other apps. -->
         <activity
             android:name="org.plentysoftware.connect.ConnectJoinActivity"
             android:exported="false"

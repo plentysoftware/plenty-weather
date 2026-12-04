@@ -86,5 +86,10 @@ dependencies {
     implementation(libs.androidx.documentfile)
     implementation(libs.androidx.recyclerview)
     implementation(libs.androidx.work)
+    // the rain radar map (Apache-2.0)
+    implementation("org.osmdroid:osmdroid-android:6.1.20")
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
     testImplementation(libs.junit)
+    // the real org.json for tests (Android's is only a stub off the phone)
+    testImplementation("org.json:json:20240303")
 }
