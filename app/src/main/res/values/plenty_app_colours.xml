@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="calculator_icon_background">#FFB3471D</color>
+    <color name="plenty_default_bar">#FFB3471D</color>
+    <color name="plenty_default_accent">#FFFF8A4C</color>
+</resources>

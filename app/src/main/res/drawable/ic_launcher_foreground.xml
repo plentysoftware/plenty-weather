@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plenty Weather app icon. Written by plenty-fdroid/tools/make_icons.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="16.8" android:translateY="16.8" android:scaleX="0.62" android:scaleY="0.62">
+        <path android:pathData="M40,16h40a14,14 0 0 1 14,14v60a14,14 0 0 1 -14,14h-40a14,14 0 0 1 -14,-14v-60a14,14 0 0 1 14,-14z" android:fillColor="#FFFFF4E6" />
+        <path android:pathData="M40,25h40a6,6 0 0 1 6,6v8a6,6 0 0 1 -6,6h-40a6,6 0 0 1 -6,-6v-8a6,6 0 0 1 6,-6z" android:fillColor="#FF3A2A1F" />
+        <path android:pathData="M71 35h9" android:fillColor="#FF000000" android:strokeColor="#FFFFC23D" android:strokeWidth="5" android:strokeLineCap="round" />
+        <path android:pathData="M38,52h6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4h-6a4,4 0 0 1 -4,-4v-4a4,4 0 0 1 4,-4z" android:fillColor="#FFF2D3BE" />
+        <path android:pathData="M57,52h6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4h-6a4,4 0 0 1 -4,-4v-4a4,4 0 0 1 4,-4z" android:fillColor="#FFF2D3BE" />
+        <path android:pathData="M76,52h6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4h-6a4,4 0 0 1 -4,-4v-4a4,4 0 0 1 4,-4z" android:fillColor="#FFFF8A4C" />
+        <path android:pathData="M38,69h6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4h-6a4,4 0 0 1 -4,-4v-4a4,4 0 0 1 4,-4z" android:fillColor="#FFF2D3BE" />
+        <path android:pathData="M57,69h6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4h-6a4,4 0 0 1 -4,-4v-4a4,4 0 0 1 4,-4z" android:fillColor="#FFF2D3BE" />
+        <path android:pathData="M76,69h6a4,4 0 0 1 4,4v4a4,4 0 0 1 -4,4h-6a4,4 0 0 1 -4,-4v-4a4,4 0 0 1 4,-4z" android:fillColor="#FFFF8A4C" />
+        <path android:pathData="M38,86h25a4,4 0 0 1 4,4v2a4,4 0 0 1 -4,4h-25a4,4 0 0 1 -4,-4v-2a4,4 0 0 1 4,-4z" android:fillColor="#FFF2D3BE" />
+        <path android:pathData="M76,86h6a4,4 0 0 1 4,4v2a4,4 0 0 1 -4,4h-6a4,4 0 0 1 -4,-4v-2a4,4 0 0 1 4,-4z" android:fillColor="#FF3A2A1F" />
+    </group>
+</vector>

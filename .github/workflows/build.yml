@@ -1,0 +1,61 @@
+name: Build
+# Builds the debug app and runs its tests on every push. The result (pass or fail, with the end of the build log) is
+# also saved to the ci-logs branch, so it can be read with plain git as well as on the Actions page.
+on:
+  push:
+    branches: ['**']
+    tags-ignore: ['**']
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+      - name: Build Plenty Weather and run its tests
+        id: build
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon :app:assembleFossDebug :app:testFossDebugUnitTest 2>&1 | tee build.log
+      - name: Signing key present
+        if: always()
+        env:
+          HAS_KEY: ${{ secrets.PLENTY_KEYSTORE_B64 != '' }}
+          HAS_PW: ${{ secrets.PLENTY_KEYSTORE_PASSWORD != '' }}
+          HAS_ALIAS: ${{ secrets.PLENTY_KEY_ALIAS != '' }}
+        run: echo "key=$HAS_KEY password=$HAS_PW alias=$HAS_ALIAS" > secrets.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: success()
+        with:
+          name: plenty-weather-debug
+          path: app/build/outputs/apk/foss/debug/*.apk
+      - name: Save the result to the ci-logs branch
+        if: always() && github.event_name == 'push'
+        env:
+          RESULT: ${{ steps.build.outcome }}
+        run: |
+          sha="${GITHUB_SHA::8}"
+          mkdir -p /tmp/ci && cd /tmp/ci
+          git init -q && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin ci-logs && git checkout -q ci-logs || git checkout -q --orphan ci-logs
+          {
+            echo "result=$RESULT branch=${GITHUB_REF_NAME} commit=$sha $(cat "$GITHUB_WORKSPACE/secrets.txt" 2>/dev/null)"
+            echo
+            grep -E "^e: |error:|FAILED|BUILD (SUCCESSFUL|FAILED)|tests completed|Exception" "$GITHUB_WORKSPACE/build.log" | head -150 || true
+            echo
+            echo "---- last 120 lines ----"
+            tail -120 "$GITHUB_WORKSPACE/build.log" 2>/dev/null || true
+          } > "$sha.log"
+          cp "$sha.log" latest.log
+          ls -1t *.log | tail -n +40 | xargs -r rm -f
+          git add -A && git -c user.name="Plenty Software" -c user.email="support@plentysoftware.org" commit -q -m "Build $sha: $RESULT"
+          git push -q origin ci-logs
