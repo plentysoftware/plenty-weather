@@ -1,23 +1,25 @@
-result=failure branch=dev commit=cea0b6df key=false password=false alias=false
+result=success branch=dev commit=81645985 key=false password=false alias=false
 
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/MainActivity.kt:125:10 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'Intent?'.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/MainActivity.kt:395:98 Argument type mismatch: actual type is 'CharSequence!', but 'Int' was expected.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/MainActivity.kt:447:55 Unresolved reference 'select' on receiver of type 'Int'.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/MainActivity.kt:638:144 Argument type mismatch: actual type is 'CharSequence!', but 'Int' was expected.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/MainActivity.kt:803:5 'onRequestPermissionsResult' overrides nothing. Potential signatures for overriding:
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/MainActivity.kt:804:55 Argument type mismatch: actual type is 'Array<CapturedType(out String)>', but 'Array<String>' was expected.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/PlacesActivity.kt:265:5 'onRequestPermissionsResult' overrides nothing. Potential signatures for overriding:
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/PlacesActivity.kt:266:55 Argument type mismatch: actual type is 'Array<CapturedType(out String)>', but 'Array<String>' was expected.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherRepo.kt:80:69 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherRepo.kt:81:76 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherRepo.kt:82:77 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherRepo.kt:83:79 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherRepo.kt:85:18 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherRepo.kt:86:56 Cannot infer type for type parameter 'T'. Specify it explicitly.
-> Task :app:compileFossDebugKotlin FAILED
-BUILD FAILED in 5m 15s
+BUILD SUCCESSFUL in 4m 12s
 
 ---- last 120 lines ----
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartIntentSenderForResult} object for the
+      {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartIntentSenderForResult} object for the
+      {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
       {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
       passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
       which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
@@ -117,48 +119,30 @@ BUILD FAILED in 5m 15s
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
+> Task :app:mergeLibDexFossDebug
 
 > Task :app:compileFossDebugKotlin
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/MainActivity.kt:125:10 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'Intent?'.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/MainActivity.kt:395:98 Argument type mismatch: actual type is 'CharSequence!', but 'Int' was expected.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/MainActivity.kt:447:55 Unresolved reference 'select' on receiver of type 'Int'.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/MainActivity.kt:638:144 Argument type mismatch: actual type is 'CharSequence!', but 'Int' was expected.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/MainActivity.kt:803:5 'onRequestPermissionsResult' overrides nothing. Potential signatures for overriding:
-fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray): Unit
-fun onRequestPermissionsResult(p0: Int, p1: Array<(out) String!>, p2: IntArray, p3: Int): Unit
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/MainActivity.kt:804:55 Argument type mismatch: actual type is 'Array<CapturedType(out String)>', but 'Array<String>' was expected.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/PlacesActivity.kt:265:5 'onRequestPermissionsResult' overrides nothing. Potential signatures for overriding:
-fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray): Unit
-fun onRequestPermissionsResult(p0: Int, p1: Array<(out) String!>, p2: IntArray, p3: Int): Unit
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/PlacesActivity.kt:266:55 Argument type mismatch: actual type is 'Array<CapturedType(out String)>', but 'Array<String>' was expected.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherRepo.kt:80:69 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherRepo.kt:81:76 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherRepo.kt:82:77 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherRepo.kt:83:79 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherRepo.kt:85:18 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherRepo.kt:86:56 Cannot infer type for type parameter 'T'. Specify it explicitly.
 
-> Task :app:compileFossDebugKotlin FAILED
-> Task :app:mergeLibDexFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796408102611.json
+> Task :app:compileFossDebugJavaWithJavac
+> Task :app:compressFossDebugJavaRes
+> Task :app:mergeFossDebugJavaResource
+> Task :app:dexBuilderFossDebug
+> Task :app:bundleFossDebugClassesToCompileJar
+> Task :app:bundleFossDebugClassesToRuntimeJar
+> Task :app:mergeProjectDexFossDebug
+> Task :app:packageFossDebug
+> Task :app:createFossDebugApkListingFileRedirect
+> Task :app:assembleFossDebug
+
+> Task :app:compileFossDebugUnitTestKotlin
+
+> Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressFossDebugUnitTestJavaRes
+> Task :app:extractFossDebugUnitTestJavaRes
+> Task :app:testFossDebugUnitTest
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796409129155.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/build/reports/problems/problems-report.html
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:compileFossDebugKotlin' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: UNSAFE_CALL
-       Kotlin compiler error
-         Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'Intent?'.
-         Location: /home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/MainActivity.kt:125
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -166,5 +150,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 5m 15s
-57 actionable tasks: 57 executed
+BUILD SUCCESSFUL in 4m 12s
+70 actionable tasks: 70 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
