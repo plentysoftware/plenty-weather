@@ -69,7 +69,7 @@ object WeatherRepo {
             Bom.nearest(p.lat, p.lon)?.let { f -> p = p.copy(geohash = f.geohash) }
             if (p.geohash == null) p = p.copy(geohash = Geo.geohash(p.lat, p.lon, 7))
         }
-        fun <T> tryGet(what: String, keep: String?, get: () -> String): String? = try {
+        fun tryGet(what: String, keep: String?, get: () -> String): String? = try {
             get().also { s -> JSONObject(s) } // only keep answers that are real JSON
         } catch (e: Exception) {
             problems.add(what)
