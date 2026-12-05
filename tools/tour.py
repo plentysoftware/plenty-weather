@@ -206,7 +206,7 @@ crash("Other places")
 # places: search, links from every map app, short links, Plenty Maps, pick on a map, coordinates
 places(); shot("Places")
 expect("Enter coordinates or paste a map link", "Places")
-adb("shell", "input", "tap", "540", "426"); time.sleep(1)
+tap("Search a town, suburb or postcode", exact=True)
 adb("shell", "input", "text", "Magnetic")
 time.sleep(10); shot("Places: search Magnetic (BOM blocked in CI, Open-Meteo's places)")
 crash("Search")

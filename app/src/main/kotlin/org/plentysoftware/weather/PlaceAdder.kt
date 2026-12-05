@@ -166,10 +166,10 @@ object PlaceAdder {
             activity.runOnUiThread {
                 if (progress.cancelled || activity.isFinishing) return@runOnUiThread
                 progress.close()
-                val p = Places.add(
-                    activity,
-                    Place("", label ?: named?.first ?: Geo.describe(lat, lon), if (label != null) named?.first.orEmpty() else named?.second.orEmpty(), lat, lon, geohash = named?.third),
-                )
+                val name = label ?: named?.first ?: Geo.describe(lat, lon)
+                // under a name from the link: the place it's in, unless that's the same name again
+                val area = if (label != null && !named?.first.equals(label, ignoreCase = true)) named?.first.orEmpty() else named?.second.orEmpty()
+                val p = Places.add(activity, Place("", name, area, lat, lon, geohash = named?.third))
                 added(p)
             }
         }.apply { isDaemon = true }.start()

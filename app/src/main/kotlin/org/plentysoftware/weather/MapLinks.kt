@@ -225,9 +225,17 @@ object MapLinks {
         return null
     }
 
-    /** A name in a shared place ("geo:...(Home)" or text before the link), if there is one. */
+    /**
+     * A name in a shared place, if there is one: "geo:...(Home)", Google's /place/Palm+Island/, Apple's q= or name=,
+     * or the words shared before the link ("Hinchinbrook https://...").
+     */
     fun label(text: String): String? {
-        Regex("""\(([^)]{1,60})\)""").find(decode(text))?.groupValues?.get(1)?.trim()?.takeIf { it.isNotEmpty() }?.let { return it }
+        val t = decode(text)
+        Regex("""\(([^)]{1,60})\)""").find(t)?.groupValues?.get(1)?.trim()?.takeIf { it.isNotEmpty() }?.let { return it }
+        Regex("""/maps/place/([^/@?]{2,60})""").find(text)?.groupValues?.get(1)
+            ?.let { decode(it.replace("+", " ")).trim() }?.takeIf { it.isNotEmpty() && parse(it) == null }?.let { return it }
+        Regex("""maps\.apple\.com/[^\s]*[?&](?:q|name)=([^&#\s]{2,80})""").find(text)?.groupValues?.get(1)
+            ?.let { decode(it.replace("+", " ")).trim() }?.takeIf { it.isNotEmpty() && parse(it) == null && !it.equals("Dropped Pin", true) }?.let { return it }
         val before = text.substringBefore("http").trim().lines().firstOrNull()?.trim()
         return before?.takeIf { it.length in 2..60 && parse(it) == null }
     }

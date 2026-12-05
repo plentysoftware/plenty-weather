@@ -26,6 +26,7 @@ import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.MapEventsOverlay
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.showPlenty
 import org.plentysoftware.ui.steps
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
@@ -287,9 +288,8 @@ class PlacesActivity : WeatherBaseActivity() {
                 }
             }
             .setNegativeButton(android.R.string.cancel, null)
-            .create()
+            .showPlenty(this)
         d.setOnDismissListener { map.onDetach() }
-        d.show()
     }
 
     /**
