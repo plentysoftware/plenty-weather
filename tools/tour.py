@@ -112,6 +112,15 @@ def back():
     time.sleep(1)
 
 
+def places():
+    """Places opens from the place's name at the top of the main screen (it isn't open to adb)."""
+    adb("shell", "am", "start", "-W", "-n", f"{PKG}/{A}.MainActivity")
+    time.sleep(2)
+    adb("shell", "input", "tap", "300", "260")
+    time.sleep(2)
+    crash("Places")
+
+
 def clip(text):
     # the emulator's clipboard, through the shell (Android 10+ needs the app in front, so paste by typing instead)
     adb("shell", "input", "text", text.replace(" ", "%s").replace("&", "\\&").replace("?", "\\?").replace("(", "\\(").replace(")", "\\)"))
@@ -178,7 +187,7 @@ for km in ("64", "256", "512"):
         shot(f"Radar: {km} km")
 tap("128", exact=True); time.sleep(10)
 tap("Pause the radar loop", note=False); shot("Radar: paused")
-adb("shell", "input", "swipe", "300", "900", "300", "900", "50"); adb("shell", "input", "tap", "540", "1000"); adb("shell", "input", "tap", "540", "1000")
+adb("shell", "input tap 400 1100 & sleep 0.08; input tap 400 1100")
 shot("Radar: double-tap zoom")
 tap("Change", exact=True); shot("Radar: which radar (nearest first)")
 tap("Bowen", note=False); time.sleep(15); shot("Radar: Bowen picked")
@@ -187,20 +196,21 @@ crash("Radar controls")
 
 # other places: swipe, and a place outside Australia
 tap("Today", exact=True)
-adb("shell", "input", "swipe", "900", "1300", "150", "1300", "200"); time.sleep(6); shot("Swiped to the next place")
-adb("shell", "input", "swipe", "900", "1300", "150", "1300", "200"); time.sleep(10); shot("Next place")
+adb("shell", "input", "swipe", "900", "1900", "150", "1900", "200"); time.sleep(6); shot("Swiped to the next place")
+adb("shell", "input", "swipe", "900", "1900", "150", "1900", "200"); time.sleep(10); shot("Next place (London)")
 tap("Radar", exact=True); time.sleep(3); shot("Radar outside Australia")
 tap("Alerts", exact=True); shot("Alerts outside Australia")
 tap("Today", exact=True)
 crash("Other places")
 
-# places: search, links from every map app, short links, Plenty Maps, coordinates
-start("PlacesActivity", name="Places")
-tap("Search", note=False)
+# places: search, links from every map app, short links, Plenty Maps, pick on a map, coordinates
+places(); shot("Places")
+expect("Enter coordinates or paste a map link", "Places")
+adb("shell", "input", "tap", "540", "426"); time.sleep(1)
 adb("shell", "input", "text", "Magnetic")
 time.sleep(10); shot("Places: search Magnetic (BOM blocked in CI, Open-Meteo's places)")
+crash("Search")
 back(); back()
-start("PlacesActivity", name="Places again")
 links = [
     ("Google", "https://www.google.com/maps/place/Palm+Island/@-18.73,146.58,13z"),
     ("Apple", "https://maps.apple.com/?ll=-20.7,147.3&q=Charters"),
@@ -209,16 +219,19 @@ links = [
     ("coordinates", "-19.4,146.9"),
 ]
 for name, link in links:
+    places()
     if not tap("Enter coordinates or paste a map link", exact=True):
         break
-    shot(f"Paste a place ({name})") if name == "Google" else None
+    if name == "Google":
+        shot("Paste a place")
     clip(link)
     time.sleep(1)
+    shot(f"Pasted: {name}")
     tap("Add", exact=True)
     time.sleep(8)
     crash(f"Paste {name}")
     shot(f"Added from {name}")
-    start("PlacesActivity", name=f"Places after {name}")
+places()
 if tap("Enter coordinates or paste a map link", exact=True):
     clip("https://maps.app.goo.gl/AbCdEf123")
     tap("Add", exact=True); time.sleep(2)
@@ -226,16 +239,25 @@ if tap("Enter coordinates or paste a map link", exact=True):
     expect("Look it up", "the short-link question")
     tap("Cancel", exact=True)
 crash("Short link")
+places()
 if tap("Import from Plenty Maps", exact=True):
-    shot("Import from Plenty Maps: steps or get it")
+    shot("Import from Plenty Maps (not installed here: get it)")
     back()
+places()
+if tap("Pick on a map", exact=True):
+    time.sleep(6); shot("Pick on a map")
+    adb("shell", "input", "tap", "540", "1100"); time.sleep(1); shot("Pick on a map: tapped")
+    tap("Cancel", exact=True)
+crash("Pick on a map")
 # a place shared from another app (Android's share to Weather)
 adb("shell", "am", "start", "-W", "-a", "android.intent.action.SEND", "-t", "text/plain", "--es", "android.intent.extra.TEXT", "'Hinchinbrook https://maps.apple.com/?ll=-18.38,146.24'", "-n", f"{PKG}/{A}.MainActivity")
 time.sleep(10); crash("Shared place"); shot("Shared from another app: Hinchinbrook")
 adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", "'geo:0,0?q=-19.25,146.81(Townsville CBD)'", "-n", f"{PKG}/{A}.MainActivity")
 time.sleep(10); crash("geo link"); shot("geo: link from Plenty Maps: Townsville CBD")
-start("PlacesActivity", name="Places: everything added")
+places(); shot("Places: everything added")
 scroll_down(); shot("Places, lower")
+tap("Move Cairns up", note=False); shot("Places: Cairns moved up")
+back()
 
 # settings, every page Weather has
 adb("shell", "am", "start", "-W", "-n", f"{PKG}/{A}.WeatherSettingsActivity")
@@ -244,15 +266,16 @@ expect("Plenty Connect", "the top of Settings")
 scroll_down(); shot("Settings, lower"); scroll_down(); shot("Settings, bottom")
 adb("shell", "am", "start", "-W", "-n", f"{PKG}/{A}.WeatherSettingsActivity"); time.sleep(2)
 pages = [
-    ("Plenty Connect", []),
+    ("Not connected", ["Join a server"]),
     ("Weather sources", ["Forecast and outlook", "How Open-Meteo is reached"]),
-    ("Units", ["Temperature"]),
+    ("Weather units", ["Temperature"]),
     ("Today screen", []),
     ("Widgets", ["Update widgets"]),
     ("Notification settings", ["Check every"]),
     ("Permissions", ["Location (rough)", "Notifications", "Through Do Not Disturb", "Unrestricted battery use", "Internet"]),
     ("Your data", []),
-    ("Privacy", []),
+    ("Privacy and security", []),
+    ("Advanced", []),
     ("About", []),
 ]
 for page, opens in pages:
