@@ -45,12 +45,13 @@ Plenty Weather puts the Bureau of Meteorology's forecasts, live radar and warnin
 
 - **Today**: One long page: the next hours, rain in the next two hours, the week ahead, and tiles for wind, rain, air quality, humidity, UV, visibility, pressure, sunrise and sunset, the moon and more.
 - **Hourly and week**: A chart of the next two days, and every day of the week with its rain, wind, UV and fire danger.
-- **Live radar from BOM**: The Bureau's own radar on a map you can move and zoom, played back over the last hour.
+- **Live radar from BOM**: The Bureau's own radar pictures from the radar nearest you (or any radar you pick), at 64, 128, 256 or 512 km, on BOM's own map with towns and range rings, played back over the last hour. Pinch to zoom.
 - **Warnings**: Storm, cyclone, flood, fire and heat warnings for your places, with a notification when one is issued, and urgent ones able to come through Do Not Disturb.
-- **Your places**: Where you are, a search, a point on the map, a place from Plenty Maps or a pasted link or coordinates. Swipe between them.
+- **Your places**: Where you are, a search, a point on the map, a place shared from Plenty Maps or any map app (Google Maps, Apple Maps, OpenStreetMap, Waze, HERE, Bing, OsmAnd, Organic Maps, CoMaps), or coordinates. Swipe between them.
 - **Your choice of source**: The Bureau first in Australia, then Open-Meteo: the free service, your own key, or your own Open-Meteo server. Pick the forecast model too.
-- **Like the family**: The same look, settings, recycle bin and Export everything as the other Plenty apps, plus a home screen widget.
-- **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
+- **Widgets**: Each widget shows the place you pick, now only or with the next five days, on the app colour, dark, light or see-through, and keeps itself up to date.
+- **Like the family**: The same look, settings, recycle bin and Export everything as the other Plenty apps, a Permissions page that shows what Weather may use, and a connection check that shows which weather service is slow or out.
+- **Plenty Connect**: your places and settings (never the weather itself) synced and backed up with your household's own server, over an encrypted link, so a new phone gets them back. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
@@ -279,9 +280,46 @@ Yes: report bugs, suggest ideas, or send a pull request. Every app builds with A
 
 Still stuck? [Open an issue](https://github.com/plentysoftware/plenty-weather/issues/new) or email [support@plentysoftware.org](mailto:support@plentysoftware.org).
 
+### Plenty Weather
+
+<details>
+<summary><b>The weather takes a long time to load, or doesn't load</b></summary>
+
+Weather asks every service at the same time and shows each part as it arrives, so the first weather usually shows within a few seconds. If it doesn't, open **Settings › Connection check**: it asks each service (BOM's forecasts, Open-Meteo, BOM's radar pictures) and shows how long each took and what went wrong, in plain words. Tap **Copy results** and send them with **Send feedback** if you'd like us to look.
+
+</details>
+
+<details>
+<summary><b>Where does the radar come from? Why does it look like BOM's old radar?</b></summary>
+
+It's BOM's own radar pictures, the ones BOM publishes for everyone: each radar's 64, 128, 256 and 512 km views, a new picture every 5 to 10 minutes, on BOM's own background, towns and range rings. BOM's new website draws its radar with a mapping company's service that needs BOM's private key, so apps like this can't use it. Tap **Change** on the Radar tab to pick another nearby radar.
+
+</details>
+
+<details>
+<summary><b>Which map links can I paste or share?</b></summary>
+
+Coordinates (like `-19.31, 146.73` or `19.31 S 146.73 E`), `geo:` links, and links from Google Maps, Apple Maps, OpenStreetMap, Waze, HERE WeGo, Bing Maps, OsmAnd, Organic Maps, CoMaps and Plenty Maps. These are read on your phone. Short links (like `maps.app.goo.gl` or `maps.apple` links) hide the spot, so Weather asks before opening the link once to see where it points.
+
+</details>
+
+<details>
+<summary><b>What does Weather keep on Plenty Connect?</b></summary>
+
+Your places (in order) and your settings: Weather's own (sources, units, tiles, notifications, radar range) and the family look (Make it yours, Accessibility, Language). Never the weather, your location, your Open-Meteo key or your own server's address. Only you can see them. It needs Plenty Connect 0.17 or newer.
+
+</details>
+
+<details>
+<summary><b>How do I set up a widget?</b></summary>
+
+**Settings › Widgets › Add a widget**, or touch and hold your home screen, tap **Widgets** and find Weather. Pick its place, look and background as it's added; change them later in **Settings › Widgets**. Widgets update themselves every hour by default.
+
+</details>
+
 ## Credits
 
-Built on [Bureau of Meteorology](https://www.bom.gov.au/), [Open-Meteo](https://open-meteo.com/), [Socket Weather (how the BOM data is read)](https://github.com/chris-horner/SocketWeather), [osmdroid](https://github.com/osmdroid/osmdroid), [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and [Fossify Commons](https://github.com/FossifyOrg/Commons). Thank you to everyone who made them.
+Built on [Bureau of Meteorology](https://www.bom.gov.au/), [Open-Meteo](https://open-meteo.com/), [Socket Weather (how the BOM data is read)](https://github.com/chris-horner/SocketWeather), [osmdroid](https://github.com/osmdroid/osmdroid), [OkHttp](https://github.com/square/okhttp), [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and [Fossify Commons](https://github.com/FossifyOrg/Commons). Thank you to everyone who made them.
 
 | Also uses | Licence |
 |---|---|

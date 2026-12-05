@@ -85,7 +85,7 @@
     <string name="w_src_now">Current conditions</string>
     <string name="w_src_now_info">BOM: what the nearest BOM weather station measured, updated every few minutes (Australia only). Open-Meteo: the models\' estimate for the exact spot.</string>
     <string name="w_src_radar">Rain radar</string>
-    <string name="w_src_radar_info">BOM\'s rain radar pictures for the last hour, the same as BOM\'s website shows. Australia only.</string>
+    <string name="w_src_radar_info">BOM\'s own radar pictures for the last hour, from the radar nearest each place (or one you pick on the Radar tab), at 64, 128, 256 or 512 km. They come from BOM\'s public radar server, which only offers them unencrypted: nothing about you is sent, only which radar. Australia only.</string>
     <string name="w_src_warnings">Warnings</string>
     <string name="w_src_warnings_info">BOM\'s warnings for each place: cyclones, severe storms, floods, fire weather, heat, wind and marine. Australia only.</string>
     <string name="w_src_air">Air quality and pollen</string>
@@ -140,9 +140,9 @@
     <string name="w_source_code">Source code</string>
     <string name="w_privacy_policy">Privacy policy</string>
     <string name="w_section_thanks">Thanks to</string>
-    <string name="w_credits">Forecasts, observations, warnings and radar: Bureau of Meteorology (bom.gov.au), for personal use. Models, air quality and place search: Open-Meteo (open-meteo.com, CC BY 4.0). Map: OpenStreetMap contributors, shown with osmdroid (Apache-2.0). How to read BOM\'s data and radar: Socket Weather by Chris Horner (Apache-2.0).</string>
+    <string name="w_credits">Forecasts, observations, warnings and radar pictures: Bureau of Meteorology (bom.gov.au), for personal use. Models, air quality and place search: Open-Meteo (open-meteo.com, CC BY 4.0). The map for picking a place: OpenStreetMap contributors, shown with osmdroid (Apache-2.0). How to read BOM\'s data: Socket Weather by Chris Horner (Apache-2.0). Requests: OkHttp by Square (Apache-2.0).</string>
     <string name="w_privacy_title">Your weather stays yours</string>
-    <string name="w_privacy">No account, no ads, no tracking. Weather asks BOM and Open-Meteo about the places you add, straight from your phone, and nothing goes through Plenty. Your places and settings stay on your phone.</string>
+    <string name="w_privacy">No account, no ads, no tracking. Weather asks BOM and Open-Meteo about the places you add, straight from your phone, and nothing goes through Plenty. Your places and settings stay on your phone, and on your own Plenty Connect server if you join one (only you can see them there). The weather itself is never sent anywhere.</string>
     <string name="w_import_not_weather">That isn\'t a Weather file</string>
 
     <plurals name="w_n_places">
