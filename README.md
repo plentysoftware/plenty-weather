@@ -33,6 +33,10 @@
 </p>
 
 
+<p align="center">
+  <img src="https://apps.plentysoftware.org/weather/shots/1.webp" width="200" alt="Plenty Weather: live radar from the Bureau of Meteorology, Townsville">
+</p>
+
 Plenty Weather puts the Bureau of Meteorology's forecasts, live radar and warnings in one calm, private app, with Open-Meteo filling in the rest and covering everywhere outside Australia. No account, no ads and no tracking: your places stay on your phone.
 
 > **Testing.** Plenty Weather is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
