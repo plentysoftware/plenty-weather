@@ -1,0 +1,54 @@
+name: Probe
+on:
+  push:
+    branches: [probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe weather services
+        run: |
+          mkdir -p /tmp/out && cd /tmp/out
+          t() { echo "== $1"; curl -s -o "$2" -w "status=%{http_code} time=%{time_total}s size=%{size_download}\n" -m 40 -A "PlentyWeather/0.1.0 (+https://apps.plentysoftware.org/weather/)" "$1"; }
+          {
+          t "https://zenodo.org/records/15694133/files/radar_site_list.csv?download=1" radar_site_list.csv
+          t "https://api.weather.bom.gov.au/v1/locations?search=-19.3100,146.7300" bom_search.json
+          t "https://api.weather.bom.gov.au/v1/locations/rk864u/observations" bom_obs.json
+          t "https://api.weather.bom.gov.au/v1/locations/rk864u/forecasts/daily" bom_daily.json
+          t "https://api.weather.bom.gov.au/v1/locations/rk864u/forecasts/hourly" bom_hourly.json
+          t "https://api.weather.bom.gov.au/v1/locations/rk864u/warnings" bom_warn.json
+          t "https://api.weather.bom.gov.au/v1/rainradarlayer/capabilities" bom_radarcap.json
+          t "https://api.weather.bom.gov.au/v1/radar/capabilities" bom_radarcap2.json
+          t "https://radar-tiles.service.bom.gov.au/tiles/$(date -u -d '-30 min' +%Y%m%d%H)00/6/57/35.png" oldtile.png
+          t "https://api.open-meteo.com/v1/forecast?latitude=-19.31&longitude=146.73&current=temperature_2m&hourly=temperature_2m&daily=temperature_2m_max&minutely_15=precipitation&forecast_days=14&forecast_hours=48&timezone=auto&timeformat=unixtime" om.json
+          t "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=-19.31&longitude=146.73&current=us_aqi&timezone=auto" air.json
+          t "https://tile.openstreetmap.org/5/29/17.png" osm.png
+          t "https://tiles.openfreemap.org/styles/liberty" ofm.json
+          t "https://a.basemaps.cartocdn.com/rastertiles/voyager/5/29/17.png" carto.png
+          echo "== ftp radar listing"
+          curl -s -m 60 --list-only ftp://ftp.bom.gov.au/anon/gen/radar/ > radar_list.txt; echo "exit=$? lines=$(wc -l < radar_list.txt)"
+          grep -E "^IDR73" radar_list.txt | tail -12
+          grep -E "^IDR" radar_list.txt | sed -E 's/\.T\..*//; s/\..*//' | sort -u | tr '\n' ' ' | head -c 3000; echo
+          echo "== ftp transparencies"
+          curl -s -m 60 --list-only ftp://ftp.bom.gov.au/anon/gen/radar_transparencies/ > trans_list.txt; echo "exit=$? lines=$(wc -l < trans_list.txt)"
+          grep -E "IDR73|legend|coordinates" trans_list.txt | head -30
+          curl -s -m 60 --list-only ftp://ftp.bom.gov.au/anon/gen/radar_transparencies/coordinates/ > coord_list.txt; echo "coord lines=$(wc -l < coord_list.txt)"; head -20 coord_list.txt
+          f=$(head -1 coord_list.txt); [ -n "$f" ] && curl -s -m 30 "ftp://ftp.bom.gov.au/anon/gen/radar_transparencies/coordinates/$f" -o "coord_$f" && head -c 1500 "coord_$f"; echo
+          last=$(grep -E "^IDR733\.T\." radar_list.txt | sort | tail -1); echo "latest 733: $last"
+          [ -n "$last" ] && curl -s -m 30 "ftp://ftp.bom.gov.au/anon/gen/radar/$last" -o IDR733_latest.png
+          for l in background topography locations range catchments waterways rail roads; do curl -s -m 30 "ftp://ftp.bom.gov.au/anon/gen/radar_transparencies/IDR733.$l.png" -o "IDR733.$l.png"; echo "$l: $(stat -c %s IDR733.$l.png 2>/dev/null)"; done
+          curl -s -m 30 "ftp://ftp.bom.gov.au/anon/gen/radar_transparencies/IDR.legend.0.png" -o legend0.png; echo "legend: $(stat -c %s legend0.png)"
+          curl -s -m 30 "ftp://ftp.bom.gov.au/anon/home/adfd/spatial/IDR00007.dbf" -o IDR00007.dbf; echo "dbf: $(stat -c %s IDR00007.dbf)"
+          echo "== https web radar"
+          t "https://reg.bom.gov.au/radar/$last" reg.png
+          t "https://www.bom.gov.au/radar/$last" www.png
+          } 2>&1 | tee report.txt
+      - name: Save
+        if: always()
+        run: |
+          cd /tmp/out
+          git init -q && git checkout -q --orphan probe-results
+          git add -A && git -c user.name="Plenty Software" -c user.email="support@plentysoftware.org" commit -qm "Probe results"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" probe-results
