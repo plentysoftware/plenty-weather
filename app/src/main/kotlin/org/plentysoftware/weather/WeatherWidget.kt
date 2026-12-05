@@ -49,9 +49,9 @@ class WeatherWidget : AppWidgetProvider() {
     }
 
     companion object {
-        fun ids(c: Context): IntArray {
-            val m = AppWidgetManager.getInstance(c) ?: return IntArray(0)
-            return runCatching { m.getAppWidgetIds(ComponentName(c, WeatherWidget::class.java)) }.getOrNull() ?: IntArray(0)
+        fun ids(c: Context): List<Int> {
+            val m = AppWidgetManager.getInstance(c) ?: return emptyList()
+            return runCatching { m.getAppWidgetIds(ComponentName(c, WeatherWidget::class.java)) }.getOrNull()?.toList().orEmpty()
         }
 
         fun updateAll(c: Context) {

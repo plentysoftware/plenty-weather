@@ -1,0 +1,23 @@
+name: Screens
+# Goes through first open, every tab, and every settings page and button on an Android emulator, on a phone and on
+# every other screen in the shared workflow (large text, small phone, tablet, sideways, dim dark). The workflow is
+# plenty-apps' (shared by every Plenty app). Screenshots and a report for each go to the ci-results branch: "screens"
+# for the phone, "screens-<variant>" for the rest. Runs on every push to main, or start it by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+concurrency:
+  group: screens-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  screens:
+    uses: plentysoftware/plenty-apps/.github/workflows/screens.yml@main
+    with:
+      build: ':app:assembleFossDebug'
+      apk: 'app/build/outputs/apk/foss/debug'
+      dir: '.'
+      seed: 'tools/screens_seed.sh'
+      variants: '["normal", "large-text", "small-phone", "tablet", "sideways", "dim-dark"]'
