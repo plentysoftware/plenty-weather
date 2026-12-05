@@ -16,7 +16,7 @@
     <string name="w_my_location">My location</string>
     <string name="w_my_location_detail">My location · follows the phone</string>
     <string name="w_loading">Getting the weather…</string>
-    <string name="w_no_weather">No weather yet. Pull down to try again.</string>
+    <string name="w_no_weather">None of the weather services answered. Check the phone is online, then try again.</string>
     <string name="w_next_hour">Rain in the next hour</string>
     <string name="w_next_24">Next 24 hours</string>
     <string name="w_next_7">Next 7 days</string>
@@ -49,9 +49,9 @@
     <string name="w_from_plenty_maps">Import from Plenty Maps</string>
     <string name="w_from_plenty_maps_how">In Plenty Maps, open a saved place, tap Share and pick Weather. It\'s added here straight away. Any map app that shares a place or a location link works the same way.</string>
     <string name="w_open_plenty_maps">Open Plenty Maps</string>
-    <string name="w_no_plenty_maps">Plenty Maps isn\'t on this phone</string>
+    <string name="w_no_plenty_maps">Plenty Maps isn\'t on this phone. It\'s free from the Plenty Apps website, or paste a link from any map app instead.</string>
     <string name="w_paste_place">Enter coordinates or paste a map link</string>
-    <string name="w_paste_text">Coordinates like -19.31, 146.73, or a link from OpenStreetMap, Google Maps or a geo: link.</string>
+    <string name="w_paste_text">Coordinates like -19.31, 146.73, or a link from any map app.</string>
     <string name="w_paste_hint">-19.31, 146.73 or a map link</string>
     <string name="w_paste_none">There\'s no place in that. Try coordinates like -19.31, 146.73.</string>
     <string name="w_tap_map_first">Tap the map where you want the weather first</string>
@@ -114,7 +114,7 @@
     <string name="w_tile_pollen_info">Pollen counts from Open-Meteo, which only has them for Europe at the moment. Outside Europe the tile stays hidden.</string>
     <string name="w_widgets">Widgets</string>
     <string name="w_widgets_desc">The weather on your home screen.</string>
-    <string name="w_widgets_how">Touch and hold an empty space on your home screen, tap Widgets, find Weather and drag it out. It shows your first place, and uses the colours from Make it yours.</string>
+    <string name="w_widgets_how">Touch and hold an empty space on your home screen, tap Widgets, find Weather and drag it out. You pick its place and look as it\'s added.</string>
     <string name="w_widget_empty">Open Weather to add a place</string>
     <string name="w_notification_settings">Notification settings</string>
     <string name="w_notify_desc">What Weather tells you about, and how often it checks.</string>
@@ -153,4 +153,123 @@
         <item quantity="one">Added 1 place</item>
         <item quantity="other">Added %d places</item>
     </plurals>
+    <!-- 0.2.0 -->
+    <string name="w_updating">Updating…</string>
+    <string name="w_loading_progress">%1$d of %2$d weather services answered</string>
+    <string name="w_no_weather_title">No weather yet</string>
+    <string name="w_no_weather_why">What went wrong: %s.</string>
+    <string name="w_try_again">Try again</string>
+    <string name="w_ok">OK</string>
+    <string name="w_done">Done</string>
+    <string name="w_shared_none">There\'s no place in what was shared. Try sharing a location or a map link.</string>
+    <string name="w_step_of">Step %1$d of %2$d: %3$s</string>
+    <string name="w_naming">Finding the nearest BOM place…</string>
+    <string name="w_adding">Adding it…</string>
+    <string name="w_location_off_title">Location is off</string>
+    <string name="w_location_off">The phone\'s location is turned off, so Weather can\'t tell where you are. Turn it on in Android\'s settings, or search for your suburb instead.</string>
+    <string name="w_open_location_settings">Open location settings</string>
+
+    <string name="w_connection_check">Connection check</string>
+    <string name="w_check_intro">Asks each service Weather uses, for %s, and shows how long each one took.</string>
+    <string name="w_check_all_good">Everything answered quickly. If the weather still won\'t load, tap Copy results and send them with Send feedback.</string>
+    <string name="w_check_slow">Everything answered, but some slowly. Slow answers usually come from the network you\'re on: try Wi-Fi or mobile data instead to compare.</string>
+    <string name="w_check_some_failed">Some services didn\'t answer. If only one is out, the others still show. If they all failed, check the phone is online. Tap Copy results to send them with Send feedback.</string>
+    <string name="w_copy_results">Copy results</string>
+    <string name="w_copied">Copied</string>
+
+    <string name="w_paste_info">ⓘ Most links have the spot right in them and are read on your phone. Short links (like maps.app.goo.gl or maps.apple links) hide it: Weather asks you before opening one.</string>
+    <string name="w_lookup_title">Look up this short link?</string>
+    <string name="w_lookup_text">Short links hide the spot they point to. To find it, Weather needs to open the link once, which sends one request to %s. Nothing about you is sent, only the link.</string>
+    <string name="w_lookup_yes">Look it up</string>
+    <string name="w_lookup_yes_info">Opens the link once to see where it points (%s already made it)</string>
+    <string name="w_lookup_other">Paste a different link</string>
+    <string name="w_lookup_other_info">In your map app, use Share › Copy coordinates, or a full link instead of a short one</string>
+    <string name="w_lookup_opening">Asking %s where the link points…</string>
+    <string name="w_lookup_failed_title">Couldn\'t find the spot</string>
+    <string name="w_lookup_failed">The link didn\'t say where it points. In your map app, try copying the coordinates instead (most apps show them when you drop a pin), or search for the place by name.</string>
+
+    <string name="w_from_plenty_maps_intro">Plenty Maps sends a saved place to Weather in three taps:</string>
+    <string name="w_from_plenty_maps_1">In Plenty Maps, open Saved and tap the place.</string>
+    <string name="w_from_plenty_maps_2">Tap Share.</string>
+    <string name="w_from_plenty_maps_3">Pick Weather. The place is added and shown straight away.</string>
+    <string name="w_from_plenty_maps_note">Any map app that can share a place works the same way.</string>
+    <string name="w_get_plenty_maps">Get Plenty Maps</string>
+
+    <string name="w_radar_title">Live radar from BOM</string>
+    <string name="w_radar_change">Change</string>
+    <string name="w_radar_change_desc">Change which radar is shown</string>
+    <string name="w_radar_credit">Radar pictures © Bureau of Meteorology</string>
+    <string name="w_radar_loading">Getting the radar pictures…</string>
+    <string name="w_radar_loading_n">Getting the radar pictures: %1$d of %2$d</string>
+    <string name="w_radar_failed">Couldn\'t get BOM\'s radar pictures: %s.</string>
+    <string name="w_radar_no_pictures">%s has no recent pictures. The radar may be down for maintenance: tap Change to pick a nearby radar.</string>
+    <string name="w_radar_none_near">There\'s no BOM radar near this place.</string>
+    <string name="w_radar_pick_title">Which radar?</string>
+    <string name="w_radar_pick_text">The radars nearest %s, closest first.</string>
+    <string name="w_radar_nearest">Always the nearest</string>
+    <string name="w_widget_setup">Set up the widget</string>
+    <string name="w_connection_check_info">Asks each weather service and shows how long it took, to find out why the weather is slow or missing</string>
+
+    <string name="w_permissions">Permissions</string>
+    <string name="w_permissions_desc">What Weather is allowed to use on this phone. Tap one to turn it on or off.</string>
+    <string name="w_permissions_note">Weather works without any of these: search for your places instead of using your location, and check Alerts yourself instead of getting notifications.</string>
+    <string name="w_perm_summary">%1$d of %2$d on</string>
+    <string name="w_perm_on">On</string>
+    <string name="w_perm_off">Off</string>
+    <string name="w_perm_location">Location (rough)</string>
+    <string name="w_perm_location_info">For My location: the weather where you are. Only your rough location (about a suburb), only while Weather is open. It never leaves your phone except as the place the weather is asked about.</string>
+    <string name="w_perm_notifications">Notifications</string>
+    <string name="w_perm_notifications_info">For BOM warnings, rain starting soon and the morning forecast (pick which in Notification settings).</string>
+    <string name="w_perm_dnd">Through Do Not Disturb</string>
+    <string name="w_perm_dnd_info">Lets emergency warnings (cyclones, the most serious storms) sound even when Do Not Disturb is on. Only if you turn on "Emergencies get through Do Not Disturb" in Notification settings.</string>
+    <string name="w_perm_battery">Unrestricted battery use</string>
+    <string name="w_perm_battery_info">Lets Android run Weather\'s warning checks and widget updates on time. Without it, Android may hold them back to save battery, so a warning can come late.</string>
+    <string name="w_perm_internet">Internet</string>
+    <string name="w_perm_internet_info">To ask BOM and Open-Meteo for the weather, and your Plenty Connect server for your places if you use one. Android gives every app this one: it can\'t be turned off.</string>
+    <string name="w_perm_turn_on">To turn on %s, Android\'s page for it opens next: switch it on there, then come back.</string>
+    <string name="w_perm_turn_off">To turn off %s, Android\'s page for it opens next (apps can\'t take a permission away themselves): switch it off there, then come back.</string>
+    <string name="w_perm_open_android">Open Android\'s page</string>
+    <string name="w_perm_all">All of Weather\'s permissions in Android</string>
+    <string name="w_perm_all_info">Android\'s own page for Weather: permissions, storage, battery and notifications.</string>
+
+    <string name="w_sync_places">Your places</string>
+    <string name="w_sync_settings">Settings and colours</string>
+    <string name="w_sync_off">Not connected</string>
+    <string name="w_sync_on">Connected</string>
+    <string name="w_sync_on_last">Connected · synced %s</string>
+    <string name="w_sync_problem">Connected · couldn\'t sync last time</string>
+    <string name="w_sync_needs_server">Your Plenty Connect server needs an update before Weather can sync (Plenty Connect 0.17 or newer). Your places and settings stay on this phone until then.</string>
+
+    <string name="w_section_your_widgets">Your widgets</string>
+    <string name="w_section_widget_updates">Keeping them up to date</string>
+    <string name="w_widgets_none">No Weather widgets on your home screen yet. Add one below, or touch and hold an empty space on your home screen, tap Widgets and find Weather.</string>
+    <string name="w_widgets_none_short">None yet</string>
+    <plurals name="w_n_widgets">
+        <item quantity="one">1 widget</item>
+        <item quantity="other">%d widgets</item>
+    </plurals>
+    <string name="w_widget_n">Widget %d</string>
+    <string name="w_widget_add">Add a widget</string>
+    <string name="w_widget_add_info">Puts a Weather widget on your home screen (your home screen app asks where). You pick its place and look as it\'s added.</string>
+    <string name="w_widget_every">Update widgets</string>
+    <string name="w_widget_every_info">How often widgets get new weather by themselves, with any network. Android may wait a little longer to save battery.</string>
+    <string name="w_widget_update_now">Update widgets now</string>
+    <string name="w_widget_updating">Updating the widgets…</string>
+    <string name="w_widgets_note">Tap a widget to open Weather at its place. Widgets use the colours from Make it yours unless you pick another background.</string>
+    <string name="w_widget_setup_desc">What this widget shows. Changes show on your home screen straight away.</string>
+    <string name="w_widget_place">Place</string>
+    <string name="w_widget_place_info">Your first place follows the order in Places. My location follows the phone (updated while Weather is open).</string>
+    <string name="w_widget_first_place">Your first place</string>
+    <string name="w_widget_style">Look</string>
+    <string name="w_widget_compact">Now only</string>
+    <string name="w_widget_forecast">Now and the next 5 days</string>
+    <string name="w_widget_background">Background</string>
+    <string name="w_widget_background_info">The app colour follows Make it yours. See-through lets your wallpaper show.</string>
+    <string name="w_widget_bg_app">App colour</string>
+    <string name="w_widget_bg_dark">Dark</string>
+    <string name="w_widget_bg_light">Light</string>
+    <string name="w_widget_bg_clear">See-through</string>
+    <string name="w_widget_updated">Show when it was updated</string>
+    <string name="w_widget_updated_info">Adds "5 min ago" to the widget\'s second line.</string>
+    <string name="w_widget_waiting">Getting the weather…</string>
 </resources>

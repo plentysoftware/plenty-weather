@@ -20,7 +20,10 @@ data class Weather(
     val credits: List<String>,
     /** Parts that couldn't be fetched this time (shown as a small note, older values kept where there are any). */
     val problems: List<String> = emptyList(),
-)
+) {
+    /** Nothing to show yet: no conditions, no hours, no days (every source failed, or none has answered yet). */
+    val isEmpty: Boolean get() = now == null && hours.isEmpty() && days.isEmpty()
+}
 
 data class Now(
     val tempC: Double?,

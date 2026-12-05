@@ -40,32 +40,29 @@ object Geo {
     /** Mainland Australia, Tasmania and the near islands BOM forecasts for (a box, generous at the edges). */
     fun inAustralia(lat: Double, lon: Double) = lat in -44.5..-9.0 && lon in 112.0..154.5
 
-    /**
-     * A place from text someone pasted: "-19.31, 146.73", a geo: link, or a map link (OpenStreetMap, Google Maps,
-     * Apple Maps, Plenty Maps, Organic Maps / CoMaps "ge0" links are not decoded). Null if no place is in it.
-     */
-    fun parse(text: String): Pair<Double, Double>? {
-        val t = text.trim()
-        val patterns = listOf(
-            // geo:-19.3,146.7 and geo:0,0?q=-19.3,146.7(Name)
-            Regex("""geo:0,0\?q=(-?\d{1,2}(?:\.\d+)?),\s*(-?\d{1,3}(?:\.\d+)?)"""),
-            Regex("""geo:(-?\d{1,2}(?:\.\d+)?),\s*(-?\d{1,3}(?:\.\d+)?)"""),
-            // Google Maps: @-19.3,146.7,15z  ?q=-19.3,146.7  ll=  query=
-            Regex("""@(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)"""),
-            Regex("""[?&](?:q|ll|query|center|daddr|sll)=(-?\d{1,2}\.\d+)(?:,|%2C)\s*(-?\d{1,3}\.\d+)"""),
-            // OpenStreetMap: #map=15/-19.3/146.7 and ?mlat=..&mlon=..
-            Regex("""map=\d+/(-?\d{1,2}\.\d+)/(-?\d{1,3}\.\d+)"""),
-            Regex("""mlat=(-?\d{1,2}\.\d+)&mlon=(-?\d{1,3}\.\d+)"""),
-            // plain "-19.31, 146.73" (also with a space only)
-            Regex("""^(-?\d{1,2}(?:\.\d+)?)\s*[, ]\s*(-?\d{1,3}(?:\.\d+)?)$"""),
-        )
-        for (p in patterns) {
-            val m = p.find(t) ?: continue
-            val lat = m.groupValues[1].toDoubleOrNull() ?: continue
-            val lon = m.groupValues[2].toDoubleOrNull() ?: continue
-            if (valid(lat, lon)) return lat to lon
+    /** A place from text someone pasted: coordinates, a geo: link or a map link from any common map app ([MapLinks]). */
+    fun parse(text: String): Pair<Double, Double>? = MapLinks.parse(text)
+
+    /** The middle of a geohash (BOM's place ids, Waze short links). */
+    fun decodeGeohash(g: String): Pair<Double, Double> {
+        var latR = -90.0 to 90.0
+        var lonR = -180.0 to 180.0
+        var even = true
+        g.lowercase().forEach { ch ->
+            val v = BASE32.indexOf(ch).coerceAtLeast(0)
+            for (b in 4 downTo 0) {
+                val bit = (v shr b) and 1
+                if (even) {
+                    val m = (lonR.first + lonR.second) / 2
+                    lonR = if (bit == 1) m to lonR.second else lonR.first to m
+                } else {
+                    val m = (latR.first + latR.second) / 2
+                    latR = if (bit == 1) m to latR.second else latR.first to m
+                }
+                even = !even
+            }
         }
-        return null
+        return (latR.first + latR.second) / 2 to (lonR.first + lonR.second) / 2
     }
 
     fun valid(lat: Double, lon: Double) = abs(lat) <= 90 && abs(lon) <= 180 && !(lat == 0.0 && lon == 0.0)

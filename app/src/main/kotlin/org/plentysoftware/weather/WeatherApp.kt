@@ -10,13 +10,22 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** Plenty Weather's application. Weather is standalone: it never joins Plenty Connect, and asks only weather services. */
+/**
+ * Plenty Weather's application. The weather comes straight from the weather services; Plenty Connect (0.2.0) keeps
+ * your places and settings, never the weather ([WeatherSync]).
+ */
 class WeatherApp : org.fossify.commons.FossifyApp() {
     override fun onCreate() {
         super.onCreate()
         Net.userAgent = "PlentyWeather/${BuildConfig.VERSION_NAME} (+https://apps.plentysoftware.org/weather/)"
         org.plentysoftware.share.PlentyData.app = WeatherData
-        org.plentysoftware.welcome.PlentyWelcome.offerJoin = false
+        org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf(
+            WeatherSync.KIND_PLACES to getString(R.string.w_sync_places),
+            WeatherSync.KIND_SETTINGS to getString(R.string.w_sync_settings),
+        )
+        org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> WeatherSync.maybeSync(c, force, done) }
+        org.plentysoftware.connect.Connect.onLeft = { c -> WeatherSync.forget(c) }
+        WeatherSync.watch(this)
         org.plentysoftware.welcome.PlentyWelcome.privacyNote = getString(R.string.w_privacy_title) to getString(R.string.w_privacy)
         PlentyBin.restorers[Places.BIN_KIND] = { c, e -> Places.restore(c, e.data) }
         Notify.channels(this)

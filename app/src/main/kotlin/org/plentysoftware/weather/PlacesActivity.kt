@@ -26,6 +26,7 @@ import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.MapEventsOverlay
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.steps
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
 import java.util.concurrent.Executors
@@ -170,20 +171,28 @@ class PlacesActivity : WeatherBaseActivity() {
         work.execute {
             Thread.sleep(350)
             if (id != searchId) return@execute
-            val found = ArrayList<Place>()
-            // BOM's places first (they come with BOM's own forecast areas), then the world's
-            runCatching { Bom.search(q) }.getOrNull()?.take(8)?.forEach { f ->
-                found.add(Place("", f.name, listOfNotNull(f.state, f.postcode).joinToString(" "), 0.0, 0.0, geohash = f.geohash))
-            }
-            runCatching { OpenMeteo.search(q) }.getOrNull()?.forEach { found.add(it) }
-            val located = found.mapNotNull { p ->
-                if (p.lat != 0.0 || p.lon != 0.0) p else locateBom(p)
-            }.distinctBy { it.name.lowercase() + "|" + (it.lat * 20).toInt() + "|" + (it.lon * 20).toInt() }
-            runOnUiThread {
-                if (id != searchId) return@runOnUiThread
-                searching = false
-                results = located
-                draw()
+            // BOM's places and the world's, asked at the same time; then each BOM place's point, all at once
+            val pool = java.util.concurrent.Executors.newFixedThreadPool(6)
+            try {
+                val bom = pool.submit<List<Place>> {
+                    runCatching { Bom.search(q) }.getOrNull()?.take(8)?.map { f ->
+                        Place("", f.name, listOfNotNull(f.state, f.postcode).joinToString(" "), 0.0, 0.0, geohash = f.geohash)
+                    }.orEmpty()
+                }
+                val world = pool.submit<List<Place>> { runCatching { OpenMeteo.search(q) }.getOrNull().orEmpty() }
+                val bomPlaces = runCatching { bom.get(Net.CALL_SECONDS + 2, java.util.concurrent.TimeUnit.SECONDS) }.getOrNull().orEmpty()
+                val located = bomPlaces.map { p -> pool.submit<Place?> { locateBom(p) } }
+                    .mapNotNull { runCatching { it.get(Net.CALL_SECONDS + 2, java.util.concurrent.TimeUnit.SECONDS) }.getOrNull() }
+                val all = (located + runCatching { world.get(Net.CALL_SECONDS + 2, java.util.concurrent.TimeUnit.SECONDS) }.getOrNull().orEmpty())
+                    .distinctBy { it.name.lowercase() + "|" + (it.lat * 20).toInt() + "|" + (it.lon * 20).toInt() }
+                runOnUiThread {
+                    if (id != searchId) return@runOnUiThread
+                    searching = false
+                    results = all
+                    draw()
+                }
+            } finally {
+                pool.shutdownNow()
             }
         }
     }
@@ -198,28 +207,7 @@ class PlacesActivity : WeatherBaseActivity() {
         decode(p.geohash!!).let { (lat, lon) -> p.copy(lat = lat, lon = lon) }
     }
 
-    /** The middle of a geohash. */
-    private fun decode(g: String): Pair<Double, Double> {
-        val base = "0123456789bcdefghjkmnpqrstuvwxyz"
-        var latR = -90.0 to 90.0
-        var lonR = -180.0 to 180.0
-        var even = true
-        g.forEach { ch ->
-            val v = base.indexOf(ch).coerceAtLeast(0)
-            for (b in 4 downTo 0) {
-                val bit = (v shr b) and 1
-                if (even) {
-                    val m = (lonR.first + lonR.second) / 2
-                    lonR = if (bit == 1) m to lonR.second else lonR.first to m
-                } else {
-                    val m = (latR.first + latR.second) / 2
-                    latR = if (bit == 1) m to latR.second else latR.first to m
-                }
-                even = !even
-            }
-        }
-        return (latR.first + latR.second) / 2 to (lonR.first + lonR.second) / 2
-    }
+    private fun decode(g: String): Pair<Double, Double> = Geo.decodeGeohash(g)
 
     private fun add(p: Place) {
         val added = Places.add(this, p)
@@ -246,20 +234,16 @@ class PlacesActivity : WeatherBaseActivity() {
             }, getString(android.R.string.cancel))
             return
         }
-        toast(R.string.w_finding)
-        Here.find(this) { loc ->
-            if (loc == null) {
-                toast(R.string.w_location_failed); return@find
-            }
-            work.execute {
-                val named = Here.name(this, loc.latitude, loc.longitude)
-                val p = Places.add(this, Place(Places.MINE, named?.first ?: getString(R.string.w_my_location), named?.second ?: "", loc.latitude, loc.longitude, mine = true))
-                runOnUiThread {
-                    WeatherPrefs(this).selected = Places.all(this).indexOfFirst { it.id == p.id }.coerceAtLeast(0)
-                    finish()
-                }
-            }
-        }
+        PlaceAdder.myLocation(this) { p -> chosen(p) }
+    }
+
+    /** A place was added (or was already here): show it. */
+    private fun chosen(p: Place) {
+        top.clearSearch()
+        query = ""
+        WeatherPrefs(this).selected = Places.all(this).indexOfFirst { it.id == p.id }.coerceAtLeast(0)
+        toast(getString(R.string.w_added, p.name))
+        finish()
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
@@ -298,8 +282,8 @@ class PlacesActivity : WeatherBaseActivity() {
             .setPositiveButton(R.string.w_add) { _, _ ->
                 val p = picked ?: return@setPositiveButton toast(R.string.w_tap_map_first)
                 work.execute {
-                    val named = Here.name(this, p.latitude, p.longitude)
-                    runOnUiThread { add(Place("", named?.first ?: Geo.describe(p.latitude, p.longitude), named?.second ?: "", p.latitude, p.longitude)) }
+                    val named = PlaceAdder.timed(6_000) { Here.named(this, p.latitude, p.longitude) }
+                    runOnUiThread { add(Place("", named?.first ?: Geo.describe(p.latitude, p.longitude), named?.second ?: "", p.latitude, p.longitude, geohash = named?.third)) }
                 }
             }
             .setNegativeButton(android.R.string.cancel, null)
@@ -308,37 +292,32 @@ class PlacesActivity : WeatherBaseActivity() {
         d.show()
     }
 
+    /**
+     * Plenty Maps shares a saved place with Weather (Share › Weather): here's how, step by step, with a button that
+     * opens Plenty Maps straight to its saved places.
+     */
     private fun fromPlentyMaps() {
-        PlentyDialogs.show(this, getString(R.string.w_from_plenty_maps), getString(R.string.w_from_plenty_maps_how), getString(R.string.w_open_plenty_maps), {
-            val i = packageManager.getLaunchIntentForPackage("org.plentysoftware.maps")
-            if (i != null) startActivity(i) else toast(R.string.w_no_plenty_maps)
-        }, getString(android.R.string.cancel))
+        val maps = PLENTY_MAPS.firstNotNullOfOrNull { packageManager.getLaunchIntentForPackage(it) }
+        if (maps == null) {
+            PlentyDialogs.show(this, getString(R.string.w_from_plenty_maps), getString(R.string.w_no_plenty_maps), getString(R.string.w_get_plenty_maps), {
+                runCatching { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://apps.plentysoftware.org/maps/"))) }
+            }, getString(android.R.string.cancel))
+            return
+        }
+        PlentyDialogs.steps(
+            this, getString(R.string.w_from_plenty_maps), getString(R.string.w_from_plenty_maps_intro),
+            listOf(getString(R.string.w_from_plenty_maps_1), getString(R.string.w_from_plenty_maps_2), getString(R.string.w_from_plenty_maps_3)),
+            getString(R.string.w_from_plenty_maps_note),
+            getString(R.string.w_open_plenty_maps), { startActivity(maps.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) },
+            getString(android.R.string.cancel),
+        )
     }
 
-    private fun pastePlace() {
-        val field = EditText(this).apply {
-            hint = getString(R.string.w_paste_hint)
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI
-            val clip = (getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager)?.primaryClip?.getItemAt(0)?.text?.toString()
-            if (clip != null && Geo.parse(clip) != null) setText(clip)
-        }
-        val holder = FrameLayout(this).apply { setPadding(dp(20), dp(8), dp(20), 0); addView(field) }
-        AlertDialog.Builder(this)
-            .setTitle(R.string.w_paste_place)
-            .setMessage(R.string.w_paste_text)
-            .setView(holder)
-            .setPositiveButton(R.string.w_add) { _, _ ->
-                val point = Geo.parse(field.text.toString()) ?: return@setPositiveButton toast(R.string.w_paste_none)
-                work.execute {
-                    val named = Here.name(this, point.first, point.second)
-                    runOnUiThread { add(Place("", named?.first ?: Geo.describe(point.first, point.second), named?.second ?: "", point.first, point.second)) }
-                }
-            }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
-    }
+    private fun pastePlace() = PlaceAdder.paste(this) { p -> chosen(p) }
 
     companion object {
         const val EXTRA_MINE = "mine"
+        /** Plenty Maps' app ids (the release and a debug build). */
+        val PLENTY_MAPS = listOf("org.plentysoftware.maps", "org.plentysoftware.maps.debug")
     }
 }

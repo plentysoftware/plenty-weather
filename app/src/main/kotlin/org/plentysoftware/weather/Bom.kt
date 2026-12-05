@@ -23,10 +23,14 @@ object Bom {
 
     /** The BOM place nearest a point: BOM's search takes "lat,lon"; if it ever doesn't, the point's own geohash. */
     fun nearest(lat: Double, lon: Double): Found? = try {
-        search(String.format(java.util.Locale.US, "%.4f,%.4f", lat, lon)).firstOrNull()
+        nearestOrThrow(lat, lon)
     } catch (_: Exception) {
         null
     }
+
+    /** [nearest], but a failed request throws (so the reason can be shown). */
+    fun nearestOrThrow(lat: Double, lon: Double): Found? =
+        search(String.format(java.util.Locale.US, "%.4f,%.4f", lat, lon)).firstOrNull()
 
     /** BOM wants 6-character geohashes for forecasts and observations (7 for searches). */
     private fun six(geohash: String) = geohash.take(6)

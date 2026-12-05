@@ -36,7 +36,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- a place from another app: Plenty Maps' Share, or any geo: link -->
+            <!-- a place from another app: Plenty Maps' Share, any geo: link, or a map link shared as text -->
             <intent-filter android:label="@string/app_home_name">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -56,6 +56,16 @@
             android:label="@string/w_places"
             android:parentActivityName=".MainActivity"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- set up a widget as it's added: which place, and how much it shows -->
+        <activity
+            android:name=".WidgetSetupActivity"
+            android:exported="true"
+            android:label="@string/w_widget_setup">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
 
         <activity
             android:name=".WeatherSettingsActivity"
@@ -79,18 +89,6 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/weather_widget_info" />
         </receiver>
-
-        <!-- Weather is standalone: it never joins Plenty Connect, so it doesn't offer to open plentyconnect:// join
-             links, and the Plenty Connect app can't hand it a code. The join screen stays, closed to other apps. -->
-        <activity
-            android:name="org.plentysoftware.connect.ConnectJoinActivity"
-            android:exported="false"
-            tools:replace="android:exported">
-            <intent-filter tools:node="removeAll" />
-        </activity>
-        <activity
-            android:name="org.plentysoftware.connect.ConnectAutoJoinActivity"
-            tools:node="remove" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

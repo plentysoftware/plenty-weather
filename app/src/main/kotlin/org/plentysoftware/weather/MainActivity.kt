@@ -25,6 +25,7 @@ import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.setNavigationBarAppearance
 import org.fossify.commons.extensions.setStatusBarAppearance
+import org.fossify.commons.extensions.toast
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyBottomBar
 import org.plentysoftware.ui.PlentyTopBar
@@ -67,6 +68,8 @@ class MainActivity : WeatherBaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         tab = savedInstanceState?.getString("tab") ?: intent.getStringExtra(EXTRA_TAB) ?: TODAY
+        // opened from a widget: show that widget's place
+        if (savedInstanceState == null) intent.getStringExtra(EXTRA_PLACE)?.let { id -> Places.all(this).indexOfFirst { it.id == id }.takeIf { it >= 0 }?.let { prefs.selected = it } }
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         topBar = PlentyTopBar(this)
         content = FrameLayout(this)
@@ -104,25 +107,22 @@ class MainActivity : WeatherBaseActivity() {
         load(force = false)
     }
 
-    /** A place handed over by another app (a geo: link from Plenty Maps, or a shared map link). */
+    /** A place handed over by another app: a geo: link (Plenty Maps' Share), or any map app's shared link or text. */
     private fun handleIncoming(i: Intent?) {
         val incoming = when (i?.action) {
             Intent.ACTION_VIEW -> i.dataString
-            Intent.ACTION_SEND -> i.getStringExtra(Intent.EXTRA_TEXT)
+            Intent.ACTION_SEND -> listOfNotNull(i.getStringExtra(Intent.EXTRA_SUBJECT), i.getStringExtra(Intent.EXTRA_TEXT)).joinToString("\n").ifBlank { null }
             else -> null
         } ?: return
-        val (lat, lon) = Geo.parse(incoming) ?: return
-        val label = Regex("""\(([^)]{1,60})\)""").find(incoming)?.groupValues?.get(1)
-        work.execute {
-            val named = label?.let { it to "" } ?: Here.name(this, lat, lon)
-            val p = Places.add(this, Place("", named?.first ?: Geo.describe(lat, lon), named?.second ?: "", lat, lon))
-            runOnUiThread {
-                places = Places.all(this)
-                prefs.selected = places.indexOfFirst { it.id == p.id }.coerceAtLeast(0)
-                load(force = true)
-            }
-        }
         i?.action = null
+        PlaceAdder.fromText(this, incoming, added = { p ->
+            places = Places.all(this)
+            prefs.selected = places.indexOfFirst { it.id == p.id }.coerceAtLeast(0)
+            weather = WeatherRepo.cached(this, p)
+            toast(getString(R.string.w_added, p.name))
+            draw()
+            load(force = true)
+        }, none = { toast(R.string.w_shared_none) })
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -159,14 +159,37 @@ class MainActivity : WeatherBaseActivity() {
 
     // ---------------------------------------------------------------- loading
 
+    /** Sources answered so far in the load running now (for the first-load progress). */
+    private var loadDone = 0
+    private var loadTotal = 0
+    private var autoRetried = false
+
     private fun load(force: Boolean) {
         val p = place ?: return
         if (loading) return
         if (!force && WeatherRepo.isFresh(this, p) && weather != null) return
         loading = true
-        refresher?.isRefreshing = true
-        work.execute {
-            val result = runCatching { WeatherRepo.fetch(this, p) }.getOrNull()
+        loadDone = 0
+        loadTotal = expectedSources(p)
+        // with weather already on screen, only the small "Updating" line shows: no spinner over it
+        refresher?.isRefreshing = force && weather != null
+        drawTop()
+        if (weather == null) draw()
+        Thread {
+            val result = runCatching {
+                WeatherRepo.fetch(this, p) { _, partial ->
+                    runOnUiThread {
+                        if (isFinishing || isDestroyed) return@runOnUiThread
+                        loadDone++
+                        // fill in as answers arrive, but don't redraw a screen that's already showing weather
+                        // on every answer (it would jump while being read): only the first time
+                        if (place?.id == p.id && (weather == null || weather?.isEmpty == true) && !partial.isEmpty) {
+                            weather = partial
+                            draw()
+                        } else if (weather == null) draw() else drawTop()
+                    }
+                }
+            }.getOrNull()
             runOnUiThread {
                 loading = false
                 refresher?.isRefreshing = false
@@ -175,35 +198,67 @@ class MainActivity : WeatherBaseActivity() {
                     val (updated, w) = result
                     if (updated != p) Places.update(this, updated)
                     places = Places.all(this)
-                    if (place?.id == p.id) weather = w
+                    if (place?.id == p.id && !(w.isEmpty && weather?.isEmpty == false)) weather = w
                     WeatherWidget.updateAll(this)
                 }
                 draw()
+                if (pendingReload) {
+                    pendingReload = false
+                    load(force = true)
+                    return@runOnUiThread
+                }
+                // nothing came at all on a first load: try once more by itself in 20 seconds
+                if ((weather == null || weather?.isEmpty == true) && !autoRetried) {
+                    autoRetried = true
+                    content.postDelayed({ if (!isFinishing && !isDestroyed) load(force = true) }, 20_000)
+                }
             }
-        }
+        }.apply { name = "weather-load"; isDaemon = true }.start()
     }
 
+    /** How many sources a load asks (for the progress bar). */
+    private fun expectedSources(p: Place): Int {
+        var n = 1 + if (prefs.srcAir == WeatherPrefs.OM) 1 else 0
+        if (p.inAustralia) {
+            if (prefs.srcNow == WeatherPrefs.BOM) n++
+            if (prefs.srcForecast == WeatherPrefs.BOM) n += 2
+            if (prefs.srcWarnings == WeatherPrefs.BOM) n++
+        }
+        return n
+    }
+
+    /**
+     * My location follows the phone: once per open, if it moved more than 2 km (or was never named), the place moves
+     * and the weather is fetched for where it is now.
+     */
     private fun refreshMyLocation() {
         val mine = places.firstOrNull { it.mine } ?: return
         if (!Here.allowed(this)) return
         Here.find(this) { loc ->
             loc ?: return@find
             if (Geo.km(mine.lat, mine.lon, loc.latitude, loc.longitude) < 2 && mine.name != getString(R.string.w_my_location)) return@find
-            work.execute {
-                val named = Here.name(this, loc.latitude, loc.longitude)
+            Thread {
+                val named = PlaceAdder.timed(6_000) { Here.named(this, loc.latitude, loc.longitude) }
                 val moved = mine.copy(
                     lat = loc.latitude, lon = loc.longitude,
                     name = named?.first ?: getString(R.string.w_my_location), area = named?.second ?: "",
-                    geohash = null, timezone = null,
+                    geohash = named?.third, timezone = null,
                 )
                 Places.update(this, moved)
                 runOnUiThread {
+                    if (isFinishing || isDestroyed) return@runOnUiThread
                     places = Places.all(this)
-                    if (place?.id == mine.id) load(force = true)
+                    if (place?.id == mine.id) {
+                        drawTop()
+                        if (loading) pendingReload = true else load(force = true)
+                    }
                 }
-            }
+            }.apply { isDaemon = true }.start()
         }
     }
+
+    /** My location moved while weather was loading for the old spot: load again when that's done. */
+    private var pendingReload = false
 
     private fun switchPlace(by: Int) {
         if (places.size < 2) return
@@ -290,17 +345,24 @@ class MainActivity : WeatherBaseActivity() {
             val cond = Words.condition(now?.code ?: today?.code ?: Condition.UNKNOWN, now?.isNight ?: false)
             val feels = now?.feelsC?.let { " · feels like ${units.temp(it)}" } ?: ""
             box.addView(PlentyUi.text(this, cond + feels, 1.05f, on, bold = true).apply { setPadding(0, dp(4), 0, 0) })
-            val hl = listOfNotNull(today?.maxC?.let { "High ${units.temp(it)}" }, today?.minC?.let { "Low ${units.temp(it)}" }, w?.let { Words.ago(it.now?.observedAt?.takeIf { o -> o > 0 } ?: it.fetchedAt) })
+            val hl = listOfNotNull(today?.maxC?.let { "High ${units.temp(it)}" }, today?.minC?.let { "Low ${units.temp(it)}" }, updatedWords(w))
             box.addView(PlentyUi.text(this, hl.joinToString(" · "), 0.9f, on).apply { alpha = 0.85f; setPadding(0, dp(2), 0, 0) })
             box.contentDescription = "${units.temp(now?.tempC)}, $cond$feels. ${hl.joinToString(", ")}"
             box.isFocusable = true
         } else {
-            val line = listOfNotNull(units.temp(now?.tempC), Words.condition(now?.code ?: Condition.UNKNOWN, now?.isNight ?: false), w?.let { Words.ago(it.fetchedAt) })
+            val line = listOfNotNull(units.temp(now?.tempC), Words.condition(now?.code ?: Condition.UNKNOWN, now?.isNight ?: false), updatedWords(w))
             box.addView(PlentyUi.text(this, line.joinToString(" · "), 1f, on, bold = true))
         }
         if (places.size > 1) box.addView(dots(on))
         topBar.slot.addView(box)
         topBar.slot.setPadding(0, dp(2), dp(10), 0)
+    }
+
+    /** "Updated 5 min ago", or "Updating…" while new weather is on its way. */
+    private fun updatedWords(w: Weather?): String? = when {
+        loading && w != null && !w.isEmpty -> getString(R.string.w_updating)
+        w == null || w.fetchedAt <= 0 -> null
+        else -> Words.ago(w.now?.observedAt?.takeIf { o -> o > 0 } ?: w.fetchedAt)
     }
 
     private fun dots(on: Int) = LinearLayout(this).apply {
@@ -401,7 +463,7 @@ class MainActivity : WeatherBaseActivity() {
     // ---------------------------------------------------------------- Today
 
     private fun today(col: LinearLayout) {
-        val w = weather ?: return loadingNote(col)
+        val w = weather?.takeIf { !it.isEmpty } ?: return loadingNote(col)
         w.warnings.take(3).forEach { gap(col, warningBanner(it)) }
         w.days.firstOrNull()?.let { d ->
             val words = d.text ?: d.short
@@ -421,15 +483,34 @@ class MainActivity : WeatherBaseActivity() {
     }
 
     private fun loadingNote(col: LinearLayout) {
-        gap(col, PlentyUi.text(this, getString(if (loading) R.string.w_loading else R.string.w_no_weather), 1f, muted).apply {
-            gravity = Gravity.CENTER; setPadding(0, dp(40), 0, dp(40))
-        })
+        val b = box()
+        if (loading) {
+            b.addView(PlentyUi.text(this, getString(R.string.w_loading), 1.1f, ink, bold = true))
+            b.addView(android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+                isIndeterminate = loadDone == 0
+                max = loadTotal.coerceAtLeast(1)
+                progress = loadDone
+                progressTintList = android.content.res.ColorStateList.valueOf(PlentyTheme.buttonColor(this@MainActivity))
+                contentDescription = getString(R.string.w_loading_progress, loadDone, loadTotal)
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
+            b.addView(PlentyUi.text(this, getString(R.string.w_loading_progress, loadDone, loadTotal), 0.85f, muted).apply { setPadding(0, dp(6), 0, 0) })
+        } else {
+            b.addView(PlentyUi.text(this, getString(R.string.w_no_weather_title), 1.1f, ink, bold = true))
+            val failed = WeatherRepo.lastAttempts.filter { !it.ok }
+            val why = failed.map { it.why }.distinct().firstOrNull()
+            b.addView(PlentyUi.text(this, getString(R.string.w_no_weather) + (why?.let { "\n\n" + getString(R.string.w_no_weather_why, it) } ?: ""), 0.95f, muted).apply { setPadding(0, dp(6), 0, dp(10)) })
+            b.addView(button(getString(R.string.w_try_again)) { load(force = true) })
+            b.addView(button(getString(R.string.w_connection_check), main = false) { ConnectionCheck.show(this, place) },
+                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
+        }
+        gap(col, b)
     }
 
     private fun problemsNote(w: Weather): View? {
         if (w.problems.isEmpty()) return null
-        return PlentyUi.text(this, "Couldn't reach ${w.problems.joinToString(", ")} just now. Showing the last weather from there. Pull down to try again.", 0.85f, muted).apply {
+        return PlentyUi.text(this, "Couldn't reach ${w.problems.joinToString(", ")} just now. Showing the last weather from there. Pull down to try again, or tap here for a connection check.", 0.85f, muted).apply {
             setPadding(dp(4), 0, dp(4), 0)
+            setOnClickListener { ConnectionCheck.show(this@MainActivity, place) }
         }
     }
 
@@ -628,7 +709,7 @@ class MainActivity : WeatherBaseActivity() {
     // ---------------------------------------------------------------- Hourly
 
     private fun hourly(col: LinearLayout) {
-        val w = weather ?: return loadingNote(col)
+        val w = weather?.takeIf { !it.isEmpty } ?: return loadingNote(col)
         val b = box()
         val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         listOf("temp" to "Temp and rain", "wind" to "Wind", "uv" to "UV", "humidity" to "Humidity", "feels" to "Feels like").forEach { (id, label) ->
@@ -663,7 +744,7 @@ class MainActivity : WeatherBaseActivity() {
     // ---------------------------------------------------------------- Week
 
     private fun week(col: LinearLayout) {
-        val w = weather ?: return loadingNote(col)
+        val w = weather?.takeIf { !it.isEmpty } ?: return loadingNote(col)
         val lo = w.days.mapNotNull { it.minC }.minOrNull() ?: 0.0
         val hi = w.days.mapNotNull { it.maxC }.maxOrNull() ?: 1.0
         w.days.forEachIndexed { i, d ->

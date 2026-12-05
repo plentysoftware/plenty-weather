@@ -101,11 +101,20 @@ object Places {
         }
     }
 
-    fun save(c: Context, list: List<Place>) = synchronized(this) {
-        val tmp = File(c.filesDir, "$FILE.tmp")
-        tmp.writeText(JSONArray(list.map(::toJson)).toString())
-        tmp.renameTo(file(c))
+    fun save(c: Context, list: List<Place>) {
+        val changed = synchronized(this) {
+            val before = signature(all(c))
+            val tmp = File(c.filesDir, "$FILE.tmp")
+            tmp.writeText(JSONArray(list.map(::toJson)).toString())
+            tmp.renameTo(file(c))
+            before != signature(list)
+        }
+        // only a real change to your places is synced (not a time zone or BOM place learned along the way)
+        if (changed) WeatherSync.placesChanged(c)
     }
+
+    /** What makes your places yours: which, in what order, named what, where (My location isn't synced). */
+    private fun signature(list: List<Place>) = list.filter { !it.mine }.joinToString("|") { "${it.id};${it.name};${it.area};${it.lat};${it.lon}" }
 
     fun add(c: Context, p: Place): Place {
         val list = all(c)
