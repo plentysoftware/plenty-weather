@@ -9,9 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Probe weather services
+        shell: bash {0}
         run: |
           mkdir -p /tmp/out && cd /tmp/out
-          t() { echo "== $1"; curl -s -o "$2" -w "status=%{http_code} time=%{time_total}s size=%{size_download}\n" -m 40 -A "PlentyWeather/0.1.0 (+https://apps.plentysoftware.org/weather/)" "$1"; }
+          t() { echo "== $1"; curl -s -o "$2" -w "status=%{http_code} time=%{time_total}s size=%{size_download}\n" -m 40 -A "PlentyWeather/0.1.0 (+https://apps.plentysoftware.org/weather/)" "$1" || echo "curl-exit=$?"; }
           {
           t "https://zenodo.org/records/15694133/files/radar_site_list.csv?download=1" radar_site_list.csv
           t "https://api.weather.bom.gov.au/v1/locations?search=-19.3100,146.7300" bom_search.json
