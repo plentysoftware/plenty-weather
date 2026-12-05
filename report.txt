@@ -1,0 +1,16 @@
+connect+login 0.9
+coord nlst 276 0.98
+maps done
+nlst IDR1063.T.* 23 ['IDR1063.T.202612051339.png', 'IDR1063.T.202612051344.png', 'IDR1063.T.202612051349.png'] 0.92
+nlst IDR193.T.* 23 ['IDR193.T.202612051339.png', 'IDR193.T.202612051344.png', 'IDR193.T.202612051349.png'] 0.92
+full nlst 10150 1.57
+frame IDR1063.T.202612051349.png 2311 0.82
+background 2015
+topography 8573
+locations 5108
+range 1677
+-rw-r--r--    1 1050     1050          338 Jan 16  2025 IDE.trans.map.mask.png
+-rw-r--r--    1 1050     1050        21849 Jan 16  2025 IDE00035.background.jpg
+-rw-r--r--    1 1050     1050        55495 Jan 16  2025 IDE00035.background.png
+-rw-r--r--    1 1050     1050        18899 Jan 16  2025 IDE00035.locations.png
+-rw-r--r--    1 1050     1050         9795 Jan 16  2025 IDE00035.optimal-coverage.png
