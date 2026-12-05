@@ -319,12 +319,152 @@ class CombineTest {
     }
 }
 
-class RadarTimesTest {
-    @Test fun lastHourEveryTenMinutes() {
-        val t = RadarTimes.timestamps(ZonedDateTime.of(2026, 12, 5, 4, 17, 30, 0, ZoneOffset.UTC))
-        assertEquals(7, t.size)
-        assertEquals("202612050400", t.last().first)
-        assertEquals("202612050300", t.first().first)
+class MapLinksTest {
+    private fun near(expected: Pair<Double, Double>, got: Pair<Double, Double>?, within: Double = 0.001) {
+        assertNotNull("no place found", got)
+        assertEquals(expected.first, got!!.first, within)
+        assertEquals(expected.second, got.second, within)
+    }
+
+    @Test fun coordinates() {
+        near(-19.31 to 146.73, MapLinks.parse("-19.31, 146.73"))
+        near(-19.31 to 146.73, MapLinks.parse("-19.31 146.73"))
+        near(-19.31 to 146.73, MapLinks.parse("19.31 S, 146.73 E"))
+        near(-19.31 to 146.73, MapLinks.parse("19.31°S 146.73°E"))
+        near(51.5 to -0.12, MapLinks.parse("51.5 N 0.12 W"))
+        assertNull(MapLinks.parse("Bohle Plains"))
+        assertNull(MapLinks.parse("0, 0"))
+        assertNull(MapLinks.parse("123, 456"))
+    }
+
+    @Test fun geoLinks() {
+        near(-19.31 to 146.73, MapLinks.parse("geo:-19.31,146.73?z=12"))
+        near(-19.31 to 146.73, MapLinks.parse("geo:0,0?q=-19.31,146.73(Home)"))
+        near(-19.31 to 146.73, MapLinks.parse("geo:0,0?q=-19.31%2C146.73(Bohle+Plains)"))
+        assertEquals("Home", MapLinks.label("geo:0,0?q=-19.31,146.73(Home)"))
+    }
+
+    @Test fun google() {
+        near(-27.47 to 153.02, MapLinks.parse("https://www.google.com/maps/place/Brisbane/@-27.47,153.02,12z"))
+        // the pin's own point wins over where the map was looking
+        near(-27.4698 to 153.0251, MapLinks.parse("https://www.google.com/maps/place/Brisbane/@-27.3,152.9,10z/data=!3m1!4b1!4m6!3m5!1s0x0:0x0!8m2!3d-27.4698!4d153.0251"))
+        near(-33.8688 to 151.2093, MapLinks.parse("https://maps.google.com/?q=-33.8688,151.2093"))
+        near(-33.8688 to 151.2093, MapLinks.parse("https://www.google.com/maps/search/?api=1&query=-33.8688%2C151.2093"))
+        near(-33.8688 to 151.2093, MapLinks.parse("https://www.google.com/maps/dir//-33.8688,151.2093"))
+        near(-33.8688 to 151.2093, MapLinks.parse("https://www.google.com/maps/search/-33.8688,+151.2093"))
+    }
+
+    @Test fun apple() {
+        near(-19.31 to 146.73, MapLinks.parse("https://maps.apple.com/?ll=-19.31,146.73&q=Dropped%20Pin"))
+        near(-19.31 to 146.73, MapLinks.parse("https://maps.apple.com/place?coordinate=-19.31,146.73&name=Home"))
+        near(-19.31 to 146.73, MapLinks.parse("https://maps.apple.com/?address=Bohle%20Plains&sll=-19.31,146.73"))
+        near(-19.31 to 146.73, MapLinks.parse("http://maps.apple.com/?daddr=-19.31,146.73"))
+    }
+
+    @Test fun openStreetMap() {
+        near(-27.4698 to 153.0251, MapLinks.parse("https://www.openstreetmap.org/#map=12/-27.4698/153.0251"))
+        near(-19.31 to 146.73, MapLinks.parse("https://www.openstreetmap.org/?mlat=-19.31&mlon=146.73#map=15/-19.31/146.73"))
+        // short links carry the spot in the code (to about the zoom's accuracy)
+        near(-19.31 to 146.73, MapLinks.parse("https://osm.org/go/vJBiaz0D"), within = 0.01)
+        near(-27.4698 to 153.0251, MapLinks.parse("https://osm.org/go/ueD2VmL?m="), within = 0.05)
+    }
+
+    @Test fun otherApps() {
+        // Waze
+        near(-19.31 to 146.73, MapLinks.parse("https://waze.com/ul?ll=-19.31%2C146.73&navigate=yes"))
+        near(-19.31 to 146.73, MapLinks.parse("https://www.waze.com/live-map/directions?to=ll.-19.31%2C146.73"))
+        near(-19.31 to 146.73, MapLinks.parse("https://waze.com/ul/hrk864utx0"), within = 0.001)
+        // Bing, HERE, OsmAnd
+        near(-19.31 to 146.73, MapLinks.parse("https://www.bing.com/maps?cp=-19.31~146.73&lvl=11"))
+        near(-19.31 to 146.73, MapLinks.parse("https://share.here.com/l/-19.31,146.73,Home"))
+        near(-19.31 to 146.73, MapLinks.parse("https://wego.here.com/?map=-19.31,146.73,15,normal"))
+        near(-19.31 to 146.73, MapLinks.parse("https://osmand.net/map?pin=-19.31,146.73#15/-19.31/146.73"))
+        near(-19.31 to 146.73, MapLinks.parse("https://osmand.net/go.html?lat=-19.31&lon=146.73&z=15"))
+        // Organic Maps and CoMaps
+        near(-19.31 to 146.73, MapLinks.parse("ge0://ofGCRlz4Dx/Home"), within = 0.001)
+        near(-33.8688 to 151.2093, MapLinks.parse("https://omaps.app/odO_iNNuqB/Sydney"), within = 0.001)
+        near(-33.8688 to 151.2093, MapLinks.parse("Sydney https://comaps.at/odO_iNNuqB/Sydney"), within = 0.001)
+    }
+
+    @Test fun shortLinksNeedALook() {
+        assertEquals("Google", MapLinks.needsLookup("https://maps.app.goo.gl/AbCdEf123"))
+        assertEquals("Google", MapLinks.needsLookup("Bohle Plains\nhttps://maps.app.goo.gl/AbCdEf123"))
+        assertEquals("Apple", MapLinks.needsLookup("https://maps.apple/p/AbCdEf"))
+        assertNull(MapLinks.needsLookup("https://maps.apple.com/?ll=-19.31,146.73"))
+        assertNull(MapLinks.needsLookup("hello"))
+        assertEquals("https://maps.app.goo.gl/AbCdEf123", MapLinks.firstLink("Bohle Plains https://maps.app.goo.gl/AbCdEf123"))
+        assertEquals("Bohle Plains", MapLinks.label("Bohle Plains\nhttps://maps.app.goo.gl/AbCdEf123"))
+    }
+
+    @Test fun pages() {
+        near(-19.31 to 146.73, MapLinks.fromPage("""<meta property="place:location:latitude" content="-19.31"><meta property="place:location:longitude" content="146.73">"""))
+        near(-19.31 to 146.73, MapLinks.fromPage("""<a href="https://maps.google.com/maps/api/staticmap?center=-19.31%2C146.73&amp;zoom=15">"""))
+        assertNull(MapLinks.fromPage("""<script>var a = foo@2,3;</script>"""))
+    }
+}
+
+class RadarFeedTest {
+    private val radars = RadarFeed.parse(java.io.File("src/main/assets/bom_radars.tsv").readText())
+
+    @Test fun radarsFromBom() {
+        assertTrue(radars.size > 50)
+        val tsv = radars.first { it.id == "106" }
+        assertEquals("Townsville", tsv.name)
+        assertEquals(listOf(64, 128, 256, 512), tsv.views.map { it.km })
+        assertEquals("IDR1063", tsv.product(3))
+        // the old Hervey Range radar is gone (BOM has no pictures from it)
+        assertTrue(radars.none { it.id == "73" })
+        val cairns = radars.first { it.id == "19" }
+        assertEquals("IDR193", cairns.product(3))
+    }
+
+    @Test fun framesFromAListing() {
+        val now = java.time.ZonedDateTime.of(2026, 12, 5, 13, 52, 0, 0, ZoneOffset.UTC).toInstant().toEpochMilli()
+        val stamp = java.time.format.DateTimeFormatter.ofPattern("yyyyMMddHHmm")
+        val start = java.time.ZonedDateTime.of(2026, 12, 5, 11, 54, 0, 0, ZoneOffset.UTC)
+        // two hours of pictures every 5 minutes, newest 13:49, plus other views and other files
+        val names = (0..23).map { i -> "IDR1063.T." + start.plusMinutes(5L * i).format(stamp) + ".png" } +
+            listOf("IDR1064.T.202612051349.png", "IDR1063.gif", "junk")
+        val f = RadarFeed.frames(names, "IDR1063", now)
+        assertEquals(12, f.size)
+        assertEquals("IDR1063.T.202612051349.png", f.last().name)
+        assertTrue(f.all { it.name.startsWith("IDR1063.T.") })
+        assertTrue(f.zipWithNext().all { (a, b) -> a.at < b.at })
+        // nothing in the last hour: the newest there is, so the screen isn't empty
+        assertEquals(1, RadarFeed.frames(names, "IDR1063", now + 24 * 3600_000L).size)
+        assertTrue(RadarFeed.frames(names, "IDR999", now).isEmpty())
+    }
+
+    @Test fun whereAPlaceIsOnThePicture() {
+        val tsv = radars.first { it.id == "106" }
+        val v = tsv.view(128)!!
+        // the radar itself is in the middle
+        val mid = RadarFeed.position(tsv, v, tsv.lat, tsv.lon)!!
+        assertEquals(0.5, mid.first, 0.01)
+        assertEquals(0.5, mid.second, 0.01)
+        // Bohle Plains is a little north (up) and east (right) of the radar
+        val home = RadarFeed.position(tsv, v, -19.31, 146.69)!!
+        assertTrue(home.first > 0.5 && home.first < 0.6)
+        assertTrue(home.second < 0.5 && home.second > 0.4)
+        // Brisbane is far off the 128 km picture
+        assertNull(RadarFeed.position(tsv, v, -27.47, 153.02))
+        // the corners are the corners
+        val tl = RadarFeed.position(tsv, v, v.corners[1].first, v.corners[1].second)!!
+        assertEquals(0.0, tl.first, 0.01)
+        assertEquals(0.0, tl.second, 0.01)
+    }
+
+    @Test fun pictureTimes() {
+        assertEquals(java.time.ZonedDateTime.of(2026, 12, 5, 13, 49, 0, 0, ZoneOffset.UTC).toInstant().toEpochMilli(), RadarFeed.timeOf("IDR1063.T.202612051349.png"))
+        assertNull(RadarFeed.timeOf("IDR1063.background.png"))
+    }
+}
+
+class NetTest {
+    @Test fun reasonsInPlainWords() {
+        assertTrue(Net.why(Net.HttpError(403, "x")).contains("403"))
+        assertTrue(Net.why(java.net.UnknownHostException()).contains("internet"))
+        assertTrue(Net.why(java.net.SocketTimeoutException()).contains("too long"))
     }
 }
 

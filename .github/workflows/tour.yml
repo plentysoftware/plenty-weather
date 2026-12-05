@@ -1,0 +1,51 @@
+name: Tour
+# Weather's own screens the shared screen check doesn't reach: the live radar, adding places every way, the
+# connection check, every settings sub-page, a widget's setup (tools/tour.py). Runs on every push to dev and main,
+# or by hand. Screenshots and the report go to the ci-results branch (folder "tour").
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev, main]
+concurrency:
+  group: tour-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  tour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+      - name: Build
+        run: ./gradlew --no-daemon :app:assembleFossDebug
+      - name: Let the emulator use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Tour
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: python3 tools/tour.py "$(ls app/build/outputs/apk/foss/debug/*.apk | head -1)" out/shots 2>&1 | tee build.log
+      - name: Save the screenshots and report
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          [ -f out/shots/report.md ] && mv out/shots/report.md report.md
+          touch build.log
+          bash plenty-apps/tools/publish_ci_result.sh tour "${{ job.status }}" build.log report.md out/shots

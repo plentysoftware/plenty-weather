@@ -1,0 +1,15 @@
+name: Screens (release build)
+# The same screen check on a release build (R8 on, signed with a throwaway key), to catch anything R8 strips.
+# Run it by hand before a release. Results go to the ci-results branch (folder "screens-release").
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  screens:
+    uses: plentysoftware/plenty-apps/.github/workflows/screens.yml@main
+    with:
+      name: 'screens-release'
+      release: true
+      seed: 'tools/screens_seed.sh'
+      variants: '["normal"]'

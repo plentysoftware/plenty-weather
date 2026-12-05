@@ -38,8 +38,8 @@ object MapLinks {
         Regex("""ll\.$NUM_LAT$SEP$NUM_LON"""),
         // OpenStreetMap: mlat=..&mlon=..
         Regex("""mlat=$NUM_LAT&(?:amp;)?mlon=$NUM_LON"""),
-        // q, ll, query, center, daddr, destination, sll, saddr, cp (Bing: cp=lat~lon), map= (HERE: map=lat,lon,zoom)
-        Regex("""[?&#](?:q|ll|query|center|daddr|destination|sll|saddr|map)=(?:loc:)?$NUM_LAT$SEP$NUM_LON"""),
+        // q, ll, query, center, daddr, destination, sll, saddr, pin (OsmAnd), map= (HERE: map=lat,lon,zoom)
+        Regex("""[?&#](?:q|ll|query|center|daddr|destination|sll|saddr|map|pin)=(?:loc:)?$NUM_LAT$SEP$NUM_LON"""),
         Regex("""[?&]cp=$NUM_LAT~$NUM_LON"""),
         // OpenStreetMap and many others: #map=15/-19.3/146.7
         Regex("""map=\d{1,2}(?:\.\d+)?/$NUM_LAT/$NUM_LON"""),
