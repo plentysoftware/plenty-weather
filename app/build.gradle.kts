@@ -88,6 +88,8 @@ dependencies {
     implementation(libs.androidx.work)
     // the rain radar map (Apache-2.0)
     implementation("org.osmdroid:osmdroid-android:6.1.20")
+    // weather requests: tries IPv6 and IPv4 side by side, with a hard time limit per request (Apache-2.0)
+    implementation("com.squareup.okhttp3:okhttp:5.1.0")
     implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
     testImplementation(libs.junit)
     // the real org.json for tests (Android's is only a stub off the phone)

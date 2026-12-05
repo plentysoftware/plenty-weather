@@ -53,52 +53,130 @@ object WeatherRepo {
         file(c, id).delete()
     }
 
+    /** Fetch this place's weather again next time, but keep showing what's kept until then. */
+    fun markStale(c: Context, id: String) {
+        val r = raw(c, id) ?: return
+        runCatching { file(c, id).writeText(Raw(r.bomObs, r.bomDaily, r.bomHourly, r.bomWarnings, r.om, r.air, 1).toJson().toString()) }
+    }
+
     fun isFresh(c: Context, place: Place) = (raw(c, place.id)?.fetchedAt ?: 0) > System.currentTimeMillis() - FRESH_MS
 
+    /** When the weather for [place] last came in, or 0. */
+    fun fetchedAt(c: Context, place: Place) = raw(c, place.id)?.fetchedAt ?: 0
+
+    /** Every weather request runs on these, side by side (one place's six at once, and a second place's too). */
+    private val pool = java.util.concurrent.Executors.newFixedThreadPool(8) { r -> Thread(r, "weather").apply { isDaemon = true } }
+
+    /** How the last fetch went, per source: for the connection check and the note on screen. */
+    class Attempt(val what: String, val ok: Boolean, val ms: Long, val why: String?)
+
+    @Volatile
+    var lastAttempts: List<Attempt> = emptyList()
+        private set
+
     /**
-     * Fetches everything for [place] (away from the main thread), keeps it, and returns it put together. A source that
-     * fails keeps its last answer. Also fills in the place's BOM geohash the first time (returned with the weather).
+     * Fetches everything for [place] (call away from the main thread), keeps it, and returns it put together.
+     *
+     * 0.2.0: every source is asked at the same time, and [progress] gets the weather put together so far each time
+     * one answers, so the screen fills in as the answers arrive instead of waiting for the slowest. A source that
+     * fails keeps its last answer. If nothing at all came back and nothing was kept, nothing is saved, so the next
+     * open tries again straight away (0.1.0 saved an empty answer as "fresh" and didn't try again for 10 minutes).
      */
-    fun fetch(c: Context, place: Place): Pair<Place, Weather> {
+    fun fetch(c: Context, place: Place, progress: ((Place, Weather) -> Unit)? = null): Pair<Place, Weather> {
         val prefs = WeatherPrefs(c)
         val old = raw(c, place.id)
-        val problems = ArrayList<String>()
         var p = place
         val useBom = p.inAustralia && (prefs.srcForecast == WeatherPrefs.BOM || prefs.srcNow == WeatherPrefs.BOM || prefs.srcWarnings == WeatherPrefs.BOM)
-        if (useBom && p.geohash == null) {
-            Bom.nearest(p.lat, p.lon)?.let { f -> p = p.copy(geohash = f.geohash) }
-            if (p.geohash == null) p = p.copy(geohash = Geo.geohash(p.lat, p.lon, 7))
+        val got = java.util.concurrent.ConcurrentHashMap<String, String>()
+        val attempts = java.util.Collections.synchronizedList(ArrayList<Attempt>())
+        val problems = java.util.Collections.synchronizedList(ArrayList<String>())
+        val lock = Any()
+
+        fun partial(): Weather = combine(
+            p,
+            Raw(
+                got[BOM_OBS] ?: old?.bomObs, got[BOM_DAILY] ?: old?.bomDaily, got[BOM_HOURLY] ?: old?.bomHourly,
+                got[BOM_WARN] ?: old?.bomWarnings, got[OM] ?: old?.om, got[AIR] ?: old?.air,
+                if (got.isEmpty()) old?.fetchedAt ?: 0 else System.currentTimeMillis(), ArrayList(problems),
+            ),
+            prefs,
+        )
+
+        fun ask(key: String, what: String, get: () -> String): java.util.concurrent.Future<*> = pool.submit {
+            val t = System.currentTimeMillis()
+            try {
+                val s = get()
+                JSONObject(s) // only keep answers that are real JSON
+                got[key] = s
+                attempts.add(Attempt(what, true, System.currentTimeMillis() - t, null))
+            } catch (e: Exception) {
+                problems.add(what)
+                attempts.add(Attempt(what, false, System.currentTimeMillis() - t, Net.why(e)))
+            }
+            if (progress != null) synchronized(lock) { runCatching { progress(p, partial()) } }
         }
-        fun tryGet(what: String, keep: String?, get: () -> String): String? = try {
-            get().also { s -> JSONObject(s) } // only keep answers that are real JSON
-        } catch (e: Exception) {
-            problems.add(what)
-            keep
-        }
-        val gh = p.geohash
-        val bomOn = useBom && gh != null
-        val bomObs = if (bomOn && prefs.srcNow == WeatherPrefs.BOM) tryGet("BOM observations", old?.bomObs) { Bom.observations(gh!!) } else null
-        val bomDaily = if (bomOn && prefs.srcForecast == WeatherPrefs.BOM) tryGet("BOM forecast", old?.bomDaily) { Bom.daily(gh!!) } else null
-        val bomHourly = if (bomOn && prefs.srcForecast == WeatherPrefs.BOM) tryGet("BOM hourly", old?.bomHourly) { Bom.hourly(gh!!) } else null
-        val bomWarnings = if (bomOn && prefs.srcWarnings == WeatherPrefs.BOM) tryGet("BOM warnings", old?.bomWarnings) { Bom.warnings(gh!!) } else null
+
+        val jobs = ArrayList<java.util.concurrent.Future<*>>()
         val e = prefs.openMeteo()
-        val om = tryGet("Open-Meteo", old?.om) { Net.get(OpenMeteo.forecastUrl(e, p.lat, p.lon, prefs.model)) }
-        val air = if (prefs.srcAir == WeatherPrefs.OM) tryGet("air quality", old?.air) { Net.get(OpenMeteo.airUrl(e, p.lat, p.lon)) } else null
-        val raw = Raw(bomObs, bomDaily, bomHourly, bomWarnings, om, air, System.currentTimeMillis(), problems)
-        // nothing at all came back: keep the old answers and their time, so "Updated" stays true
-        val keep = if (problems.size >= 2 && om == old?.om && bomDaily == old?.bomDaily) (old ?: raw) else raw
-        try {
-            val f = file(c, p.id)
-            val tmp = File(f.path + ".tmp")
-            tmp.writeText(keep.toJson().toString())
-            tmp.renameTo(f)
-        } catch (_: Exception) {
+        jobs.add(ask(OM, "Open-Meteo") { Net.get(OpenMeteo.forecastUrl(e, p.lat, p.lon, prefs.model)) })
+        if (prefs.srcAir == WeatherPrefs.OM) jobs.add(ask(AIR, "air quality") { Net.get(OpenMeteo.airUrl(e, p.lat, p.lon)) })
+        if (useBom) {
+            // BOM wants its own place for the point: looked up once, then kept with the place
+            if (p.geohash == null) {
+                val t = System.currentTimeMillis()
+                val found = try {
+                    Bom.nearestOrThrow(p.lat, p.lon)
+                } catch (ex: Exception) {
+                    attempts.add(Attempt("BOM place lookup", false, System.currentTimeMillis() - t, Net.why(ex)))
+                    null
+                }
+                if (found != null) attempts.add(Attempt("BOM place lookup", true, System.currentTimeMillis() - t, null))
+                p = p.copy(geohash = found?.geohash ?: Geo.geohash(p.lat, p.lon, 7))
+            }
+            val gh = p.geohash!!
+            if (prefs.srcNow == WeatherPrefs.BOM) jobs.add(ask(BOM_OBS, "BOM observations") { Bom.observations(gh) })
+            if (prefs.srcForecast == WeatherPrefs.BOM) {
+                jobs.add(ask(BOM_DAILY, "BOM forecast") { Bom.daily(gh) })
+                jobs.add(ask(BOM_HOURLY, "BOM hourly") { Bom.hourly(gh) })
+            }
+            if (prefs.srcWarnings == WeatherPrefs.BOM) jobs.add(ask(BOM_WARN, "BOM warnings") { Bom.warnings(gh) })
+        }
+        jobs.forEach { runCatching { it.get(Net.CALL_SECONDS + 5, java.util.concurrent.TimeUnit.SECONDS) } }
+        lastAttempts = ArrayList(attempts)
+
+        val bomOn = useBom
+        val raw = Raw(
+            if (bomOn && prefs.srcNow == WeatherPrefs.BOM) got[BOM_OBS] ?: old?.bomObs else null,
+            if (bomOn && prefs.srcForecast == WeatherPrefs.BOM) got[BOM_DAILY] ?: old?.bomDaily else null,
+            if (bomOn && prefs.srcForecast == WeatherPrefs.BOM) got[BOM_HOURLY] ?: old?.bomHourly else null,
+            if (bomOn && prefs.srcWarnings == WeatherPrefs.BOM) got[BOM_WARN] ?: old?.bomWarnings else null,
+            got[OM] ?: old?.om,
+            if (prefs.srcAir == WeatherPrefs.OM) got[AIR] ?: old?.air else null,
+            // nothing at all came back: the old answers keep their time, so "Updated" stays true
+            if (got.isEmpty()) old?.fetchedAt ?: 0 else System.currentTimeMillis(),
+            ArrayList(problems),
+        )
+        if (got.isNotEmpty() || old != null) {
+            try {
+                val f = file(c, p.id)
+                val tmp = File(f.path + ".tmp")
+                tmp.writeText(raw.toJson().toString())
+                tmp.renameTo(f)
+            } catch (_: Exception) {
+            }
         }
         if (p.timezone == null) {
-            om?.let { s -> runCatching { OpenMeteo.parseForecast(s).timezone }.getOrNull() }?.let { p = p.copy(timezone = it) }
+            raw.om?.let { s -> runCatching { OpenMeteo.parseForecast(s).timezone }.getOrNull() }?.let { p = p.copy(timezone = it) }
         }
-        return p to combine(p, Raw(keep.bomObs, keep.bomDaily, keep.bomHourly, keep.bomWarnings, keep.om, keep.air, keep.fetchedAt, problems), prefs)
+        return p to combine(p, raw, prefs)
     }
+
+    private const val BOM_OBS = "bomObs"
+    private const val BOM_DAILY = "bomDaily"
+    private const val BOM_HOURLY = "bomHourly"
+    private const val BOM_WARN = "bomWarnings"
+    private const val OM = "om"
+    private const val AIR = "air"
 
     fun combine(place: Place, raw: Raw, prefs: WeatherPrefs): Weather =
         combine(place, raw, bomForecast = prefs.srcForecast == WeatherPrefs.BOM, bomNow = prefs.srcNow == WeatherPrefs.BOM)

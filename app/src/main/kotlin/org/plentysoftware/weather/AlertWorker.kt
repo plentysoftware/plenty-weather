@@ -72,6 +72,8 @@ class AlertWorker(context: Context, params: WorkerParameters) : Worker(context, 
         // forget what was told more than 10 days ago
         seen.all.filter { (it.value as? Long ?: 0) < now - 10 * 86_400_000L }.keys.forEach { seen.edit().remove(it).apply() }
         WeatherWidget.updateAll(c)
+        // the widgets show what was just fetched
+        WeatherWidget.updateAll(c)
         return Result.success()
     }
 

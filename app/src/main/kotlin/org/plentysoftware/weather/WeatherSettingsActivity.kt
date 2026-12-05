@@ -8,6 +8,7 @@ import android.text.InputType
 import android.widget.EditText
 import android.widget.FrameLayout
 import androidx.appcompat.app.AlertDialog
+import org.plentysoftware.settings.ConnectPage
 import org.plentysoftware.settings.PlentySettingsScreen
 import org.plentysoftware.settings.SettingsPage
 import org.plentysoftware.settings.SettingsRow
@@ -15,6 +16,7 @@ import org.plentysoftware.settings.SettingsSection
 import org.plentysoftware.settings.SharedPages
 import org.fossify.commons.extensions.toast
 import org.plentysoftware.ui.PlentyUi
+import org.plentysoftware.ui.showPlenty
 
 /** Weather's settings: the same pages, names and order as every Plenty app, with Weather's own first. */
 class WeatherSettingsActivity : WeatherBaseActivity() {
@@ -36,6 +38,13 @@ class WeatherSettingsActivity : WeatherBaseActivity() {
 
     private fun s(id: Int) = getString(id)
 
+    private fun s(id: Int, vararg args: Any) = getString(id, *args)
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (::screen.isInitialized) screen.draw()
+    }
+
     private fun page(id: String): SettingsPage? = when (id) {
         PlentySettingsScreen.MAIN -> main()
         SOURCES -> sources()
@@ -43,7 +52,22 @@ class WeatherSettingsActivity : WeatherBaseActivity() {
         TILES -> tiles()
         WIDGETS -> widgets()
         NOTIFY -> notify()
+        PERMISSIONS -> permissions()
         ABOUT -> about()
+        ConnectPage.ID -> ConnectPage.page(
+            activity = this,
+            kinds = listOf(WeatherSync.KIND_PLACES to s(R.string.w_sync_places), WeatherSync.KIND_SETTINGS to s(R.string.w_sync_settings)),
+            syncNow = {
+                toast(org.fossify.commons.R.string.plenty_connect_syncing)
+                WeatherSync.maybeSync(this, force = true) { problem ->
+                    runOnUiThread {
+                        toast(problem ?: s(org.fossify.commons.R.string.plenty_connect_sync_done))
+                        if (!isDestroyed) screen.draw()
+                    }
+                }
+            },
+            redraw = { screen.draw() },
+        )
         else -> SharedPages.shared(this, id) { screen.draw() }
     }
 
@@ -54,6 +78,12 @@ class WeatherSettingsActivity : WeatherBaseActivity() {
             icon = R.drawable.w_ic_today,
             description = s(R.string.w_settings_desc),
             appSections = listOf(
+                // Plenty Connect first in Weather (0.2.0): your places and settings, backed up and on every phone
+                SettingsSection(
+                    s(org.fossify.commons.R.string.plenty_section_connect), listOf(
+                        SettingsRow.Page(s(org.fossify.commons.R.string.plenty_connect), org.fossify.commons.R.drawable.plenty_ic_sync, ConnectPage.ID, summary = { connectSummary() }),
+                    )
+                ),
                 SettingsSection(
                     s(R.string.w_section_weather), listOf(
                         SettingsRow.Action(s(R.string.w_places), icon = R.drawable.w_ic_place, value = {
@@ -62,7 +92,7 @@ class WeatherSettingsActivity : WeatherBaseActivity() {
                         SettingsRow.Page(s(R.string.w_sources), R.drawable.w_ic_sources, SOURCES, summary = { if (prefs.srcForecast == WeatherPrefs.BOM) "BOM" else "Open-Meteo" }),
                         SettingsRow.Page(s(R.string.w_units), R.drawable.w_ic_units, UNITS, summary = { Units.of(this).let { "°${it.temp.uppercase()}, ${unitName(it.wind)}, ${it.rain}" } }),
                         SettingsRow.Page(s(R.string.w_today_screen), R.drawable.w_ic_tiles, TILES, summary = { "${prefs.tiles.size} tiles" }),
-                        SettingsRow.Page(s(R.string.w_widgets), R.drawable.w_ic_widget, WIDGETS),
+                        SettingsRow.Page(s(R.string.w_widgets), R.drawable.w_ic_widget, WIDGETS, summary = { WeatherWidget.ids(this).size.let { if (it == 0) s(R.string.w_widgets_none_short) else resources.getQuantityString(R.plurals.w_n_widgets, it, it) } }),
                     )
                 ),
             ),
@@ -73,7 +103,14 @@ class WeatherSettingsActivity : WeatherBaseActivity() {
             ),
             // Android's own notification settings live inside Notification settings, not here
             notifications = false,
+            // shown at the top instead (above)
             connect = false,
+            privacyRows = listOf(
+                SettingsRow.Page(s(R.string.w_permissions), org.fossify.commons.R.drawable.plenty_ic_key, PERMISSIONS, summary = { Permissions.summary(this) }),
+            ),
+            extraHelp = listOf(
+                SettingsRow.Action(s(R.string.w_connection_check), s(R.string.w_connection_check_info), icon = R.drawable.w_ic_sources) { a -> ConnectionCheck.show(a, Places.all(a).getOrNull(prefs.selected)) },
+            ),
             helpUrl = "$REPO#readme",
             aboutPage = ABOUT,
         )
@@ -180,11 +217,66 @@ class WeatherSettingsActivity : WeatherBaseActivity() {
         )
     }
 
-    private fun widgets() = SettingsPage(
-        WIDGETS, s(R.string.w_widgets), R.drawable.w_ic_widget, s(R.string.w_widgets_desc), listOf(
-            SettingsSection(null, listOf(SettingsRow.Note(s(R.string.w_widgets_how)))),
+    private fun widgets(): SettingsPage {
+        val ids = WeatherWidget.ids(this)
+        val rows = ArrayList<SettingsRow>()
+        if (ids.isEmpty()) rows.add(SettingsRow.Note(s(R.string.w_widgets_none)))
+        ids.forEachIndexed { i, id ->
+            val place = WeatherWidget.placeFor(this, id)
+            val style = if (WidgetPrefs.style(this, id) == WidgetPrefs.FORECAST) s(R.string.w_widget_forecast) else s(R.string.w_widget_compact)
+            rows.add(SettingsRow.Action(s(R.string.w_widget_n, i + 1), value = { "${place?.name ?: "–"} · $style" }, icon = R.drawable.w_ic_widget) { a ->
+                a.startActivity(Intent(a, WidgetSetupActivity::class.java).putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, id))
+            })
+        }
+        val canPin = android.os.Build.VERSION.SDK_INT >= 26 && runCatching { android.appwidget.AppWidgetManager.getInstance(this).isRequestPinAppWidgetSupported }.getOrDefault(false)
+        rows.add(SettingsRow.Action(s(R.string.w_widget_add), s(R.string.w_widget_add_info), icon = R.drawable.w_ic_widget) { a ->
+            if (canPin && android.os.Build.VERSION.SDK_INT >= 26) {
+                android.appwidget.AppWidgetManager.getInstance(a).requestPinAppWidget(android.content.ComponentName(a, WeatherWidget::class.java), null, null)
+            } else org.plentysoftware.ui.PlentyDialogs.show(a, s(R.string.w_widget_add), s(R.string.w_widgets_how), s(R.string.w_ok), {})
+        })
+        return SettingsPage(
+            WIDGETS, s(R.string.w_widgets), R.drawable.w_ic_widget, s(R.string.w_widgets_desc), listOf(
+                SettingsSection(s(R.string.w_section_your_widgets), rows),
+                SettingsSection(
+                    s(R.string.w_section_widget_updates), listOf(
+                        SettingsRow.Choice(s(R.string.w_widget_every), s(R.string.w_widget_every_info),
+                            options = { listOf(30 to "Every 30 minutes", 60 to "Every hour", 120 to "Every 2 hours", 180 to "Every 3 hours", 0 to "Only when Weather is opened") },
+                            get = { WidgetPrefs.every(this) }, set = { WidgetPrefs.setEvery(this, it); WidgetWorker.schedule(this) }),
+                        SettingsRow.Action(s(R.string.w_widget_update_now), value = { null }) { _ ->
+                            WidgetWorker.now(this)
+                            toast(R.string.w_widget_updating)
+                        },
+                    )
+                ),
+                SettingsSection(null, listOf(SettingsRow.Note(s(R.string.w_widgets_note)))),
+            )
+        )
+    }
+
+    /** Every permission Weather can use: what it's for, whether it's on, and a tap to change it. */
+    private fun permissions(): SettingsPage = SettingsPage(
+        PERMISSIONS, s(R.string.w_permissions), org.fossify.commons.R.drawable.plenty_ic_key, s(R.string.w_permissions_desc), listOf(
+            SettingsSection(
+                null, Permissions.all(this).map { p ->
+                    SettingsRow.Action(p.title, p.info, value = { if (p.granted(this)) s(R.string.w_perm_on) else s(R.string.w_perm_off) }, icon = p.icon) { a -> Permissions.change(a, p) }
+                }
+            ),
+            SettingsSection(
+                null, listOf(
+                    SettingsRow.Action(s(R.string.w_perm_all), s(R.string.w_perm_all_info), icon = org.fossify.commons.R.drawable.plenty_ic_key) { a -> Permissions.openAppSettings(a) },
+                    SettingsRow.Note(s(R.string.w_permissions_note)),
+                )
+            ),
         )
     )
+
+    private fun connectSummary(): String {
+        val client = org.plentysoftware.connect.Connect.client(this)
+        if (!client.isJoined) return s(R.string.w_sync_off)
+        val last = org.plentysoftware.connect.Connect.lastSync(this)
+        return org.plentysoftware.connect.Connect.lastProblem(this)?.let { s(R.string.w_sync_problem) }
+            ?: if (last > 0) s(R.string.w_sync_on_last, Words.ago(last).replaceFirstChar { it.lowercase() }) else s(R.string.w_sync_on)
+    }
 
     private fun notify(): SettingsPage {
         val times = listOf(-1 to "Off") + listOf(360, 390, 420, 450, 480, 510, 540).map { it to String.format(java.util.Locale.getDefault(), "%d:%02d am", it / 60, it % 60) }
@@ -235,8 +327,9 @@ class WeatherSettingsActivity : WeatherBaseActivity() {
 
     private fun changed() = WeatherWidget.updateAll(this)
 
+    /** A source changed: every place's weather is fetched again next time (what's kept still shows until then). */
     private fun refresh() {
-        Places.all(this).forEach { WeatherRepo.forget(this, it.id) }
+        Places.all(this).forEach { WeatherRepo.markStale(this, it.id) }
         WeatherWidget.updateAll(this)
     }
 
@@ -249,7 +342,7 @@ class WeatherSettingsActivity : WeatherBaseActivity() {
         val holder = FrameLayout(a).apply { setPadding(PlentyUi.dp(a, 20), PlentyUi.dp(a, 8), PlentyUi.dp(a, 20), 0); addView(field) }
         AlertDialog.Builder(a).setTitle(title).setView(holder)
             .setPositiveButton(android.R.string.ok) { _, _ -> done(field.text.toString().trim()); screen.draw() }
-            .setNegativeButton(android.R.string.cancel, null).show()
+            .setNegativeButton(android.R.string.cancel, null).showPlenty(a)
     }
 
     private fun open(activity: Activity, url: String) {
@@ -267,6 +360,7 @@ class WeatherSettingsActivity : WeatherBaseActivity() {
         const val WIDGETS = "widgets"
         const val NOTIFY = "notify"
         const val ABOUT = "about"
+        const val PERMISSIONS = "permissions"
         const val REPO = "https://github.com/plentysoftware/plenty-weather"
     }
 }
