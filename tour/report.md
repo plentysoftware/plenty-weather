@@ -96,8 +96,8 @@ Radar: back to the nearest
 ![Swiped to the next place](030-swiped-to-the-next-place.png)  
 Swiped to the next place
 
-![Next place](031-next-place.png)  
-Next place
+![Next place (London)](031-next-place-london.png)  
+Next place (London)
 
 ![Radar outside Australia](032-radar-outside-australia.png)  
 Radar outside Australia
@@ -111,123 +111,179 @@ Places
 ![Places: search Magnetic (BOM blocked in CI, Open-Meteo's places)](035-places-search-magnetic-bom-blocked-in-ci-open-meteo-s-places.png)  
 Places: search Magnetic (BOM blocked in CI, Open-Meteo's places)
 
-![Places again](036-places-again.png)  
-Places again
+![Paste a place](036-paste-a-place.png)  
+Paste a place
 
-- couldn't find **Enter coordinates or paste a map link**
+![Pasted: Google](037-pasted-google.png)  
+Pasted: Google
 
-- couldn't find **Enter coordinates or paste a map link**
+![Added from Google](038-added-from-google.png)  
+Added from Google
 
-- couldn't find **Import from Plenty Maps**
+![Pasted: Apple](039-pasted-apple.png)  
+Pasted: Apple
 
-![Shared from another app: Hinchinbrook](037-shared-from-another-app-hinchinbrook.png)  
+![Added from Apple](040-added-from-apple.png)  
+Added from Apple
+
+![Pasted: OpenStreetMap](041-pasted-openstreetmap.png)  
+Pasted: OpenStreetMap
+
+![Added from OpenStreetMap](042-added-from-openstreetmap.png)  
+Added from OpenStreetMap
+
+![Pasted: Waze](043-pasted-waze.png)  
+Pasted: Waze
+
+![Added from Waze](044-added-from-waze.png)  
+Added from Waze
+
+![Pasted: coordinates](045-pasted-coordinates.png)  
+Pasted: coordinates
+
+![Added from coordinates](046-added-from-coordinates.png)  
+Added from coordinates
+
+![Short link: asks first](047-short-link-asks-first.png)  
+Short link: asks first
+
+![Import from Plenty Maps (not installed here: get it)](048-import-from-plenty-maps-not-installed-here-get-it.png)  
+Import from Plenty Maps (not installed here: get it)
+
+![Pick on a map](049-pick-on-a-map.png)  
+Pick on a map
+
+![Pick on a map: tapped](050-pick-on-a-map-tapped.png)  
+Pick on a map: tapped
+
+![Shared from another app: Hinchinbrook](051-shared-from-another-app-hinchinbrook.png)  
 Shared from another app: Hinchinbrook
 
-![geo: link from Plenty Maps: Townsville CBD](038-geo-link-from-plenty-maps-townsville-cbd.png)  
+![geo: link from Plenty Maps: Townsville CBD](052-geo-link-from-plenty-maps-townsville-cbd.png)  
 geo: link from Plenty Maps: Townsville CBD
 
-![Places: everything added](039-places-everything-added.png)  
+![Places: everything added](053-places-everything-added.png)  
 Places: everything added
 
-![Places, lower](040-places-lower.png)  
+![Places, lower](054-places-lower.png)  
 Places, lower
 
-![Settings](041-settings.png)  
+![Places: Cairns moved up](055-places-cairns-moved-up.png)  
+Places: Cairns moved up
+
+![Settings](056-settings.png)  
 Settings
 
-![Settings, lower](042-settings-lower.png)  
+![Settings, lower](057-settings-lower.png)  
 Settings, lower
 
-![Settings, bottom](043-settings-bottom.png)  
+![Settings, bottom](058-settings-bottom.png)  
 Settings, bottom
 
-![Settings › Plenty Connect](044-settings-plenty-connect.png)  
-Settings › Plenty Connect
+![Settings › Not connected](059-settings-not-connected.png)  
+Settings › Not connected
 
-![Settings › Plenty Connect, lower](045-settings-plenty-connect-lower.png)  
-Settings › Plenty Connect, lower
+![Settings › Not connected, lower](060-settings-not-connected-lower.png)  
+Settings › Not connected, lower
 
-![Settings › Weather sources](046-settings-weather-sources.png)  
+![Settings › Weather sources](061-settings-weather-sources.png)  
 Settings › Weather sources
 
-![Settings › Weather sources, lower](047-settings-weather-sources-lower.png)  
+![Settings › Weather sources, lower](062-settings-weather-sources-lower.png)  
 Settings › Weather sources, lower
 
-- couldn't find **Units**
+![Settings › Weather units](063-settings-weather-units.png)  
+Settings › Weather units
 
-![Settings › Today screen](048-settings-today-screen.png)  
+![Settings › Weather units, lower](064-settings-weather-units-lower.png)  
+Settings › Weather units, lower
+
+![Weather units › Temperature](065-weather-units-temperature.png)  
+Weather units › Temperature
+
+![Settings › Today screen](066-settings-today-screen.png)  
 Settings › Today screen
 
-![Settings › Today screen, lower](049-settings-today-screen-lower.png)  
+![Settings › Today screen, lower](067-settings-today-screen-lower.png)  
 Settings › Today screen, lower
 
-![Settings › Widgets](050-settings-widgets.png)  
+![Settings › Widgets](068-settings-widgets.png)  
 Settings › Widgets
 
-![Settings › Widgets, lower](051-settings-widgets-lower.png)  
+![Settings › Widgets, lower](069-settings-widgets-lower.png)  
 Settings › Widgets, lower
 
-![Widgets › Update widgets](052-widgets-update-widgets.png)  
+![Widgets › Update widgets](070-widgets-update-widgets.png)  
 Widgets › Update widgets
 
-![Settings › Notification settings](053-settings-notification-settings.png)  
+![Settings › Notification settings](071-settings-notification-settings.png)  
 Settings › Notification settings
 
-![Settings › Notification settings, lower](054-settings-notification-settings-lower.png)  
+![Settings › Notification settings, lower](072-settings-notification-settings-lower.png)  
 Settings › Notification settings, lower
 
-![Notification settings › Check every](055-notification-settings-check-every.png)  
+![Notification settings › Check every](073-notification-settings-check-every.png)  
 Notification settings › Check every
 
-![Settings › Permissions](056-settings-permissions.png)  
+![Settings › Permissions](074-settings-permissions.png)  
 Settings › Permissions
 
-![Settings › Permissions, lower](057-settings-permissions-lower.png)  
+![Settings › Permissions, lower](075-settings-permissions-lower.png)  
 Settings › Permissions, lower
 
-![Permissions › Location (rough)](058-permissions-location-rough.png)  
+![Permissions › Location (rough)](076-permissions-location-rough.png)  
 Permissions › Location (rough)
 
-![Permissions › Notifications](059-permissions-notifications.png)  
+![Permissions › Notifications](077-permissions-notifications.png)  
 Permissions › Notifications
 
-![Permissions › Through Do Not Disturb](060-permissions-through-do-not-disturb.png)  
+![Permissions › Through Do Not Disturb](078-permissions-through-do-not-disturb.png)  
 Permissions › Through Do Not Disturb
 
-![Permissions › Unrestricted battery use](061-permissions-unrestricted-battery-use.png)  
+![Permissions › Unrestricted battery use](079-permissions-unrestricted-battery-use.png)  
 Permissions › Unrestricted battery use
 
-![Permissions › Internet](062-permissions-internet.png)  
+![Permissions › Internet](080-permissions-internet.png)  
 Permissions › Internet
 
-![Settings › Your data](063-settings-your-data.png)  
+![Settings › Your data](081-settings-your-data.png)  
 Settings › Your data
 
-![Settings › Your data, lower](064-settings-your-data-lower.png)  
+![Settings › Your data, lower](082-settings-your-data-lower.png)  
 Settings › Your data, lower
 
-- couldn't find **Privacy**
+![Settings › Privacy and security](083-settings-privacy-and-security.png)  
+Settings › Privacy and security
 
-![Settings › About](065-settings-about.png)  
+![Settings › Privacy and security, lower](084-settings-privacy-and-security-lower.png)  
+Settings › Privacy and security, lower
+
+![Settings › Advanced](085-settings-advanced.png)  
+Settings › Advanced
+
+![Settings › Advanced, lower](086-settings-advanced-lower.png)  
+Settings › Advanced, lower
+
+![Settings › About](087-settings-about.png)  
 Settings › About
 
-![Settings › About, lower](066-settings-about-lower.png)  
+![Settings › About, lower](088-settings-about-lower.png)  
 Settings › About, lower
 
-![Connection check: results](067-connection-check-results.png)  
+![Connection check: results](089-connection-check-results.png)  
 Connection check: results
 
-![Connection check: copied](068-connection-check-copied.png)  
+![Connection check: copied](090-connection-check-copied.png)  
 Connection check: copied
 
-![Widget setup](069-widget-setup.png)  
+![Widget setup](091-widget-setup.png)  
 Widget setup
 
-![Widget setup: look](070-widget-setup-look.png)  
+![Widget setup: look](092-widget-setup-look.png)  
 Widget setup: look
 
-![Widget setup: background](071-widget-setup-background.png)  
+![Widget setup: background](093-widget-setup-background.png)  
 Widget setup: background
 
-![Widget setup: place](072-widget-setup-place.png)  
+![Widget setup: place](094-widget-setup-place.png)  
 Widget setup: place
