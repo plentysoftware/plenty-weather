@@ -394,6 +394,10 @@ class MapLinksTest {
         assertNull(MapLinks.needsLookup("hello"))
         assertEquals("https://maps.app.goo.gl/AbCdEf123", MapLinks.firstLink("Bohle Plains https://maps.app.goo.gl/AbCdEf123"))
         assertEquals("Bohle Plains", MapLinks.label("Bohle Plains\nhttps://maps.app.goo.gl/AbCdEf123"))
+        assertEquals("Palm Island", MapLinks.label("https://www.google.com/maps/place/Palm+Island/@-18.73,146.58,13z"))
+        assertEquals("Charters Towers", MapLinks.label("https://maps.apple.com/?ll=-20.07,146.26&q=Charters%20Towers"))
+        assertNull(MapLinks.label("https://maps.apple.com/?ll=-19.31,146.73&q=Dropped%20Pin"))
+        assertNull(MapLinks.label("https://maps.apple.com/?q=-19.31,146.73"))
     }
 
     @Test fun pages() {
