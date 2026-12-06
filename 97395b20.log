@@ -1,8 +1,19 @@
-result=success branch=p2-weather commit=97395b20 key=true password=true alias=true
+result=success branch=main commit=97395b20 key=true password=true alias=true
 
-BUILD SUCCESSFUL in 3m 24s
+BUILD SUCCESSFUL in 3m 59s
 
 ---- last 120 lines ----
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+      which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
+      contracts for common intents available in
+      {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
+      testing, and allow receiving results in separate, testable classes independent from your
+      activity. Use
+      {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
+      passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
       which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
       contracts for common intents available in
       {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
@@ -17,6 +28,8 @@ BUILD SUCCESSFUL in 3m 24s
       activity. Use
       {@link #registerForActivityResult(ActivityResultContract, ActivityResultCallback)}
       passing in a {@link StartActivityForResult} object for the {@link ActivityResultContract}.
+
+> Task :plenty-apps:commons:compileReleaseKotlin
       which brings increased type safety via an {@link ActivityResultContract} and the prebuilt
       contracts for common intents available in
       {@link androidx.activity.result.contract.ActivityResultContracts}, provides hooks for
@@ -90,13 +103,14 @@ BUILD SUCCESSFUL in 3m 24s
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
+> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 
 > Task :app:compileFossDebugKotlin
 
+> Task :app:compileFossReleaseJavaWithJavac
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
@@ -104,30 +118,29 @@ BUILD SUCCESSFUL in 3m 24s
 > Task :app:bundleFossDebugClassesToRuntimeJar
 > Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:mergeProjectDexFossDebug
-> Task :app:compileFossReleaseJavaWithJavac
 > Task :app:mergeFossReleaseGeneratedProguardFiles
 > Task :app:compressFossReleaseJavaRes
 > Task :app:mergeFossReleaseJavaResource
+> Task :app:expandFossReleaseArtProfileWildcards
 
 > Task :app:compileFossDebugUnitTestKotlin
 
 > Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:compressFossDebugUnitTestJavaRes
 > Task :app:extractFossDebugUnitTestJavaRes
-> Task :app:expandFossReleaseArtProfileWildcards
-> Task :app:testFossDebugUnitTest
 > Task :app:mergeLibDexFossDebug
+> Task :app:testFossDebugUnitTest
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
 > Task :app:minifyFossReleaseWithR8
-> Task :app:convertShrunkResourcesToBinaryFossRelease
 > Task :app:compileFossReleaseArtProfile
+> Task :app:convertShrunkResourcesToBinaryFossRelease
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796548654363.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796555762738.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/build/reports/problems/problems-report.html
 
@@ -137,19 +150,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 24s
+BUILD SUCCESSFUL in 3m 59s
 139 actionable tasks: 139 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-<testsuite name="org.plentysoftware.weather.BomTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.013Z" hostname="runnervm5g69j" time="0.123">
-<testsuite name="org.plentysoftware.weather.CombineTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.145Z" hostname="runnervm5g69j" time="0.079">
-<testsuite name="org.plentysoftware.weather.FormatUnitsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.229Z" hostname="runnervm5g69j" time="0.021">
-<testsuite name="org.plentysoftware.weather.GeoTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.255Z" hostname="runnervm5g69j" time="0.023">
-<testsuite name="org.plentysoftware.weather.MapLinksTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.286Z" hostname="runnervm5g69j" time="0.031">
-<testsuite name="org.plentysoftware.weather.NetTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.324Z" hostname="runnervm5g69j" time="0.009">
-<testsuite name="org.plentysoftware.weather.OpenMeteoTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.339Z" hostname="runnervm5g69j" time="0.031">
-<testsuite name="org.plentysoftware.weather.RadarFeedTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.374Z" hostname="runnervm5g69j" time="0.08">
-<testsuite name="org.plentysoftware.weather.SettingsRulesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.460Z" hostname="runnervm5g69j" time="0.01">
-<testsuite name="org.plentysoftware.weather.ShareAndServerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.474Z" hostname="runnervm5g69j" time="0.028">
-<testsuite name="org.plentysoftware.weather.TodayTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.504Z" hostname="runnervm5g69j" time="0.002">
-<testsuite name="org.plentysoftware.weather.UnitsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.507Z" hostname="runnervm5g69j" time="0.004">
-<testsuite name="org.plentysoftware.weather.WordsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.512Z" hostname="runnervm5g69j" time="0.0">
