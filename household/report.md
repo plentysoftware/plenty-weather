@@ -2,8 +2,8 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Plenty Connect > From your old phone (place) > Search a town, suburb or postcode**
-Screen: normal, 1080x2400
+- Nothing happened after tapping **Settings > Plenty Connect > Sync now, Synced**
+Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 
 ## Plenty Connect app first
@@ -39,19 +39,19 @@ light: tab Hourly, tab 2 of 5
 ![light: tab Week, tab 3 of 5](shots/008-light-tab-week-tab-3-of-5.png)  
 light: tab Week, tab 3 of 5
 
-![light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 87°, 84% chance of rain](shots/009-light-tab-week-tab-3-of-5-today-light-showers-low-77-high-87.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 87°, 84% chance of rain
+![light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 85°, 79% chance of rain](shots/009-light-tab-week-tab-3-of-5-today-light-showers-low-77-high-85.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 85°, 79% chance of rain
 
-- light: tab Week, tab 3 of 5: opened Today: Light showers, low 77°, high 87°, 84% chance of rain
+- light: tab Week, tab 3 of 5: opened Today: Light showers, low 77°, high 85°, 79% chance of rain
 
-![light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 87°, 84% chance of rain > From your old phone (place)](shots/010-light-tab-week-tab-3-of-5-today-light-showers-low-77-high-87.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 87°, 84% chance of rain > From your old phone (place)
+![light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 85°, 79% chance of rain > From your old phone (place)](shots/010-light-tab-week-tab-3-of-5-today-light-showers-low-77-high-85.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 85°, 79% chance of rain > From your old phone (place)
 
-![light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 87°, 84% chance of rain > Settings](shots/011-light-tab-week-tab-3-of-5-today-light-showers-low-77-high-87.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 87°, 84% chance of rain > Settings
+![light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 85°, 79% chance of rain > Settings](shots/011-light-tab-week-tab-3-of-5-today-light-showers-low-77-high-85.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 85°, 79% chance of rain > Settings
 
-![light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 87°, 84% chance of rain > Brisbane (changed)](shots/012-light-tab-week-tab-3-of-5-today-light-showers-low-77-high-87.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 87°, 84% chance of rain > Brisbane (changed)
+![light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 85°, 79% chance of rain > Brisbane (changed)](shots/012-light-tab-week-tab-3-of-5-today-light-showers-low-77-high-85.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 85°, 79% chance of rain > Brisbane (changed)
 
 ![light: tab Radar, tab 4 of 5](shots/013-light-tab-radar-tab-4-of-5.png)  
 light: tab Radar, tab 4 of 5
@@ -71,58 +71,316 @@ light: settings
 ![Settings > Plenty Connect](shots/018-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
-- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen
 
-![Settings > Plenty Connect > Sync now](shots/019-settings-plenty-connect-sync-now.png)  
-Settings > Plenty Connect > Sync now
+- Settings > Plenty Connect > Sync now: changed something on the page
 
-- Settings > Plenty Connect > Sync now: opened a new screen or dialog
+![Settings > Plenty Connect > Sync now (changed)](shots/019-settings-plenty-connect-sync-now-changed.png)  
+Settings > Plenty Connect > Sync now (changed)
 
-![Settings > Plenty Connect > From your old phone (place)](shots/020-settings-plenty-connect-from-your-old-phone-place.png)  
-Settings > Plenty Connect > From your old phone (place)
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/020-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes
 
-- Settings > Plenty Connect > From your old phone (place): opened a new screen or dialog
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
 
-- Settings > Plenty Connect > From your old phone (place) > Search a town, suburb or postcode: **nothing happened**
+![Settings > Plenty Connect > About Sync in the background](shots/021-settings-plenty-connect-about-sync-in-the-background.png)  
+Settings > Plenty Connect > About Sync in the background
 
-![Settings > Plenty Connect > From your old phone (place) > From your old phone (place), Queensland, Australia](shots/021-settings-plenty-connect-from-your-old-phone-place-from-your-.png)  
-Settings > Plenty Connect > From your old phone (place) > From your old phone (place), Queensland, Australia
+- Settings > Plenty Connect > About Sync in the background: opened a dialog
 
-- Settings > Plenty Connect > From your old phone (place) > From your old phone (place), Queensland, Australia: opened a new screen or dialog
+![Settings > Plenty Connect > About Encrypted link](shots/022-settings-plenty-connect-about-encrypted-link.png)  
+Settings > Plenty Connect > About Encrypted link
+
+- Settings > Plenty Connect > About Encrypted link: opened a dialog
+
+- Settings > Plenty Connect > Sync now, Synced: **nothing happened**
+
+- Settings > Plenty Connect > Your places: changed something on the page
+
+![Settings > Plenty Connect > Your places (changed)](shots/023-settings-plenty-connect-your-places-changed.png)  
+Settings > Plenty Connect > Your places (changed)
+
+- Settings > Plenty Connect > Settings and colours: changed something on the page
+
+![Settings > Plenty Connect > Settings and colours (changed)](shots/024-settings-plenty-connect-settings-and-colours-changed.png)  
+Settings > Plenty Connect > Settings and colours (changed)
+
+![Settings > Other ways to sync](shots/025-settings-other-ways-to-sync.png)  
+Settings > Other ways to sync
+
+- Settings > Other ways to sync: opened a new screen
+
+![Settings > Other ways to sync > Sync with your other phone, Off](shots/026-settings-other-ways-to-sync-sync-with-your-other-phone-off.png)  
+Settings > Other ways to sync > Sync with your other phone, Off
+
+- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
+
+![Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone](shots/027-settings-other-ways-to-sync-sync-with-your-other-phone-off-p.png)  
+Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone
+
+- Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone: opened a new screen
+
+![Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone](shots/028-settings-other-ways-to-sync-sync-with-your-other-phone-off-a.png)  
+Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone
+
+- Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone: opened a dialog
+
+![Settings > Other ways to sync > About Sync with your other phone](shots/029-settings-other-ways-to-sync-about-sync-with-your-other-phone.png)  
+Settings > Other ways to sync > About Sync with your other phone
+
+- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
+
+![Settings > Other ways to sync > Sync through a folder, Off](shots/030-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
+Settings > Other ways to sync > Sync through a folder, Off
+
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
+
+- Settings > Other ways to sync > Sync through a folder, Off > Choose folder, None: opened another app (com.google.android.documentsui)
+
+![Settings > Other ways to sync > Sync through a folder, Off > About Choose folder](shots/031-settings-other-ways-to-sync-sync-through-a-folder-off-about-.png)  
+Settings > Other ways to sync > Sync through a folder, Off > About Choose folder
+
+- Settings > Other ways to sync > Sync through a folder, Off > About Choose folder: opened a dialog
+
+![Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password](shots/032-settings-other-ways-to-sync-sync-through-a-folder-off-lock-t.png)  
+Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password
+
+- Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password: opened a dialog
+
+![Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files](shots/033-settings-other-ways-to-sync-sync-through-a-folder-off-about-.png)  
+Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files
+
+- Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files: opened a dialog
+
+![Settings > Other ways to sync > About Sync through a folder](shots/034-settings-other-ways-to-sync-about-sync-through-a-folder.png)  
+Settings > Other ways to sync > About Sync through a folder
+
+- Settings > Other ways to sync > About Sync through a folder: opened a dialog
+
+![Settings > Your data](shots/035-settings-your-data.png)  
+Settings > Your data
+
+- Settings > Your data: opened a new screen
+
+![Settings > Your data > Choose what to export](shots/036-settings-your-data-choose-what-to-export.png)  
+Settings > Your data > Choose what to export
+
+- Settings > Your data > Choose what to export: opened a dialog
+
+![Settings > Your data > About Choose what to export](shots/037-settings-your-data-about-choose-what-to-export.png)  
+Settings > Your data > About Choose what to export
+
+- Settings > Your data > About Choose what to export: opened a dialog
+
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+
+![Settings > Your data > About Choose what to import](shots/038-settings-your-data-about-choose-what-to-import.png)  
+Settings > Your data > About Choose what to import
+
+- Settings > Your data > About Choose what to import: opened a dialog
+
+![Settings > Your data > Move to a new phone](shots/039-settings-your-data-move-to-a-new-phone.png)  
+Settings > Your data > Move to a new phone
+
+- Settings > Your data > Move to a new phone: opened a new screen
+
+![Settings > Your data > Move to a new phone > Save to a folder](shots/040-settings-your-data-move-to-a-new-phone-save-to-a-folder.png)  
+Settings > Your data > Move to a new phone > Save to a folder
+
+- Settings > Your data > Move to a new phone > Save to a folder: opened a dialog
+
+![Settings > Your data > Move to a new phone > About Save to a folder](shots/041-settings-your-data-move-to-a-new-phone-about-save-to-a-folde.png)  
+Settings > Your data > Move to a new phone > About Save to a folder
+
+- Settings > Your data > Move to a new phone > About Save to a folder: opened a dialog
+
+![Settings > Your data > Move to a new phone > Share](shots/042-settings-your-data-move-to-a-new-phone-share.png)  
+Settings > Your data > Move to a new phone > Share
+
+- Settings > Your data > Move to a new phone > Share: opened a dialog
+
+![Settings > Your data > Move to a new phone > About Share](shots/043-settings-your-data-move-to-a-new-phone-about-share.png)  
+Settings > Your data > Move to a new phone > About Share
+
+- Settings > Your data > Move to a new phone > About Share: opened a dialog
+
+![Settings > Your data > Move to a new phone > Send to a phone nearby](shots/044-settings-your-data-move-to-a-new-phone-send-to-a-phone-nearb.png)  
+Settings > Your data > Move to a new phone > Send to a phone nearby
+
+- Settings > Your data > Move to a new phone > Send to a phone nearby: opened a dialog
+
+![Settings > Your data > Move to a new phone > About Send to a phone nearby](shots/045-settings-your-data-move-to-a-new-phone-about-send-to-a-phone.png)  
+Settings > Your data > Move to a new phone > About Send to a phone nearby
+
+- Settings > Your data > Move to a new phone > About Send to a phone nearby: opened a dialog
+
+- Settings > Your data > Move to a new phone > From a file: opened another app (com.google.android.documentsui)
+
+![Settings > Your data > Move to a new phone > About From a file](shots/046-settings-your-data-move-to-a-new-phone-about-from-a-file.png)  
+Settings > Your data > Move to a new phone > About From a file
+
+- Settings > Your data > Move to a new phone > About From a file: opened a dialog
+
+![Settings > Your data > Move to a new phone > Scan another phone's code](shots/047-settings-your-data-move-to-a-new-phone-scan-another-phone-s-.png)  
+Settings > Your data > Move to a new phone > Scan another phone's code
+
+- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
+
+![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/048-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
+Settings > Your data > Move to a new phone > About Scan another phone's code
+
+- Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
+
+![Settings > Your data > About Move to a new phone](shots/049-settings-your-data-about-move-to-a-new-phone.png)  
+Settings > Your data > About Move to a new phone
+
+- Settings > Your data > About Move to a new phone: opened a dialog
+
+![Settings > Your data > What's stored](shots/050-settings-your-data-what-s-stored.png)  
+Settings > Your data > What's stored
+
+- Settings > Your data > What's stored: opened a dialog
+
+![Settings > Your data > About What's stored](shots/051-settings-your-data-about-what-s-stored.png)  
+Settings > Your data > About What's stored
+
+- Settings > Your data > About What's stored: opened a dialog
+
+![Settings > Recycle bin](shots/052-settings-recycle-bin.png)  
+Settings > Recycle bin
+
+- Settings > Recycle bin: opened a new screen
+
+![Settings > Places](shots/053-settings-places.png)  
+Settings > Places
+
+- Settings > Places: opened a new screen
+
+![Settings > Places > From your old phone (place), Queensland, Australia](shots/054-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia
+
+- Settings > Places > From your old phone (place), Queensland, Australia: opened a new screen
+
+![Settings > Places > From your old phone (place), Queensland, Australia > Plenty Connect](shots/055-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia > Plenty Connect
+
+- Settings > Places > From your old phone (place), Queensland, Australia > Plenty Connect: opened a new screen
+
+![Settings > Places > From your old phone (place), Queensland, Australia > Other ways to sync](shots/056-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia > Other ways to sync
+
+- Settings > Places > From your old phone (place), Queensland, Australia > Other ways to sync: opened a new screen
+
+![Settings > Places > From your old phone (place), Queensland, Australia > Your data](shots/057-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia > Your data
+
+- Settings > Places > From your old phone (place), Queensland, Australia > Your data: opened a new screen
+
+![Settings > Places > From your old phone (place), Queensland, Australia > Recycle bin](shots/058-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia > Recycle bin
+
+- Settings > Places > From your old phone (place), Queensland, Australia > Recycle bin: opened a new screen
+
+![Settings > Places > From your old phone (place), Queensland, Australia > Places](shots/059-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia > Places
+
+- Settings > Places > From your old phone (place), Queensland, Australia > Places: opened a new screen
+
+![Settings > Places > From your old phone (place), Queensland, Australia > Weather sources](shots/060-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia > Weather sources
+
+- Settings > Places > From your old phone (place), Queensland, Australia > Weather sources: opened a new screen
+
+![Settings > Places > From your old phone (place), Queensland, Australia > Weather units](shots/061-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia > Weather units
+
+- Settings > Places > From your old phone (place), Queensland, Australia > Weather units: opened a new screen
+
+![Settings > Places > From your old phone (place), Queensland, Australia > Today screen](shots/062-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia > Today screen
+
+- Settings > Places > From your old phone (place), Queensland, Australia > Today screen: opened a new screen
+
+![Settings > Places > From your old phone (place), Queensland, Australia > Notifications](shots/063-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia > Notifications
+
+- Settings > Places > From your old phone (place), Queensland, Australia > Notifications: opened a new screen
+
+![Settings > Places > From your old phone (place), Queensland, Australia > Permissions](shots/064-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia > Permissions
+
+- Settings > Places > From your old phone (place), Queensland, Australia > Permissions: opened a new screen
+
+![Settings > Places > From your old phone (place), Queensland, Australia > Make it yours](shots/065-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia > Make it yours
+
+- Settings > Places > From your old phone (place), Queensland, Australia > Make it yours: opened a new screen
+
+![Settings > Places > From your old phone (place), Queensland, Australia > Accessibility](shots/066-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia > Accessibility
+
+- Settings > Places > From your old phone (place), Queensland, Australia > Accessibility: opened a new screen
+
+![Settings > Places > From your old phone (place), Queensland, Australia > Language and region](shots/067-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia > Language and region
+
+- Settings > Places > From your old phone (place), Queensland, Australia > Language and region: opened a new screen
+
+![Settings > Places > From your old phone (place), Queensland, Australia > Format](shots/068-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia > Format
+
+- Settings > Places > From your old phone (place), Queensland, Australia > Format: opened a new screen
+
+![Settings > Places > From your old phone (place), Queensland, Australia > Privacy and security](shots/069-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia > Privacy and security
+
+- Settings > Places > From your old phone (place), Queensland, Australia > Privacy and security: opened a new screen
+
+![Settings > Places > From your old phone (place), Queensland, Australia > Connection check](shots/070-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia > Connection check
+
+- Settings > Places > From your old phone (place), Queensland, Australia > Connection check: opened a dialog
+
+- Settings > Places > From your old phone (place), Queensland, Australia > Help: opened another app (com.android.chrome)
+
+![Settings > Places > From your old phone (place), Queensland, Australia > About](shots/071-settings-places-from-your-old-phone-place-queensland-austral.png)  
+Settings > Places > From your old phone (place), Queensland, Australia > About
+
+- Settings > Places > From your old phone (place), Queensland, Australia > About: opened a new screen
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:jfPjCmnbirQK1p0g9BR5vcxN4efWnvy9wPRAyosFwhNbLkxyIA", "dev_AuxMWc5M.", "removed", null], ["s1:N5cv4fJLlTSuEeVsAmGoNXREppf-eOd5n-pd1dLE8X0Ns7jHlPo", "dev_HPELqKzu.", "on", null], ["s1:bwuxXiRIwyi9R6sDhdGrbo-Xmz5K9-7yj_3cOS_-kfqDRJgTdQxghskt1AlyGFb4LAOzRh--", "dev_PkqOBtWj.", "on", null]], "records": {"weather": {"per_VhtWnbTi.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:9OqsFavD9mZpqg8ceeRbP-Yh4t7qpWkhp3C6ywjgytxHOjxabQ", "dev_i-FpxEhC.", "removed", null], ["s1:wWeQjQrvXhPdTDxEsYK8HZfv21PeSn8VKVD51aa5pusqRiki4as", "dev_XXIX6IEM.", "on", null], ["s1:N2gzlQgMOL0LMuyoGn4fYn-vuyMQHD9zbqTu7lUhIycH-lNaH5cIIkKU-2VJRqaAKOosdam_", "dev_otJrk2af.", "on", null]], "records": {"weather": {"per_jKdq7md8.": 2}}}
 
-![reinstalled: first open 1](shots/022-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/072-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/023-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/073-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/024-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/074-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/025-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/075-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:jfPjCmnbirQK1p0g9BR5vcxN4efWnvy9wPRAyosFwhNbLkxyIA", "dev_AuxMWc5M.", "removed", null], ["s1:N5cv4fJLlTSuEeVsAmGoNXREppf-eOd5n-pd1dLE8X0Ns7jHlPo", "dev_HPELqKzu.", "on", null], ["s1:bwuxXiRIwyi9R6sDhdGrbo-Xmz5K9-7yj_3cOS_-kfqDRJgTdQxghskt1AlyGFb4LAOzRh--", "dev_PkqOBtWj.", "removed", "dev_-1Sn4JYyS95c"], ["s1:bwuxXiRIwyi9R6sDhdGrbo-Xmz5K9-7yj_3cOS_-kfqDRJgTdQxghskt1AlyGFb4LAOzRh--", "dev_-1Sn4JYy.", "on", null]], "records": {"weather": {"per_VhtWnbTi.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:9OqsFavD9mZpqg8ceeRbP-Yh4t7qpWkhp3C6ywjgytxHOjxabQ", "dev_i-FpxEhC.", "removed", null], ["s1:wWeQjQrvXhPdTDxEsYK8HZfv21PeSn8VKVD51aa5pusqRiki4as", "dev_XXIX6IEM.", "on", null], ["s1:N2gzlQgMOL0LMuyoGn4fYn-vuyMQHD9zbqTu7lUhIycH-lNaH5cIIkKU-2VJRqaAKOosdam_", "dev_otJrk2af.", "removed", "dev_jHU4MZzz_mmN"], ["s1:N2gzlQgMOL0LMuyoGn4fYn-vuyMQHD9zbqTu7lUhIycH-lNaH5cIIkKU-2VJRqaAKOosdam_", "dev_jHU4MZzz.", "on", null]], "records": {"weather": {"per_jKdq7md8.": 2}}}
 
-![reinstalled: main screen](shots/026-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/076-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/027-plenty-connect-page.png)  
+![Plenty Connect page](shots/077-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/028-left-plenty-connect.png)  
+![left Plenty Connect](shots/078-left-plenty-connect.png)  
 left Plenty Connect
 
-![join screen](shots/029-join-screen.png)  
+![join screen](shots/079-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:jfPjCmnbirQK1p0g9BR5vcxN4efWnvy9wPRAyosFwhNbLkxyIA", "dev_AuxMWc5M.", "removed", null], ["s1:N5cv4fJLlTSuEeVsAmGoNXREppf-eOd5n-pd1dLE8X0Ns7jHlPo", "dev_HPELqKzu.", "on", null], ["s1:bwuxXiRIwyi9R6sDhdGrbo-Xmz5K9-7yj_3cOS_-kfqDRJgTdQxghskt1AlyGFb4LAOzRh--", "dev_PkqOBtWj.", "removed", "dev_-1Sn4JYyS95c"], ["s1:bwuxXiRIwyi9R6sDhdGrbo-Xmz5K9-7yj_3cOS_-kfqDRJgTdQxghskt1AlyGFb4LAOzRh--", "dev_-1Sn4JYy.", "on", null]], "records": {"weather": {"per_VhtWnbTi.": 2}}}
+- left and joined again: {"devices": [["s1:9OqsFavD9mZpqg8ceeRbP-Yh4t7qpWkhp3C6ywjgytxHOjxabQ", "dev_i-FpxEhC.", "removed", null], ["s1:wWeQjQrvXhPdTDxEsYK8HZfv21PeSn8VKVD51aa5pusqRiki4as", "dev_XXIX6IEM.", "on", null], ["s1:N2gzlQgMOL0LMuyoGn4fYn-vuyMQHD9zbqTu7lUhIycH-lNaH5cIIkKU-2VJRqaAKOosdam_", "dev_otJrk2af.", "removed", "dev_jHU4MZzz_mmN"], ["s1:N2gzlQgMOL0LMuyoGn4fYn-vuyMQHD9zbqTu7lUhIycH-lNaH5cIIkKU-2VJRqaAKOosdam_", "dev_jHU4MZzz.", "on", null]], "records": {"weather": {"per_jKdq7md8.": 2}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -140,5 +398,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.1 on port 8787, data in /tmp/household-hSfemo
+Plenty Connect 0.20.2 on port 8787, data in /tmp/household-WegTRg
 ```

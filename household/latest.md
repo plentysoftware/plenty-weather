@@ -1,67 +1,23 @@
 # household: success
 
-- commit: 97395b20b700e721fed02ed167fe22d1f2bff62a
+- commit: eba4378bd18bf1d7c82532783d1eee03fb2566f5
 - ref: main
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/47641773338
-- time: 2026-12-06T11:43:12Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/47689563570
+- time: 2026-12-06T20:27:13Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:78:46 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:150:67 Unchecked cast of 'MutableList<Long?>' to 'ArrayList<Long>'.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:25:26 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:38:71 'field locale: Locale!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:44:16 'field locale: Locale!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:28 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:28 'static field PROTOCOL_GOOGLE_TALK: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:28 'static field PROTOCOL_QQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:28 'static field PROTOCOL_JABBER: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:171:66 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:40 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:64 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:68:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:88:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:242:34 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:261:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/FingerprintTab.kt:22:35 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:20:37 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:232:23 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/RenamePatternTab.kt:135:24 Java type mismatch: inferred type is 'Date?', but 'Date' was expected.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:137:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:480:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:589:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
+w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:590:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:390:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:436:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -86,7 +42,7 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-conn
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796556575176.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796587290280.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -96,20 +52,10 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 29s
+BUILD SUCCESSFUL in 1m 51s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-/home/runner/work/plenty-weather/plenty-weather/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-weather/plenty-weather/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-weather/plenty-weather/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-weather/plenty-weather/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-weather/plenty-weather/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  n = find(name, clickable_only=True) or n
-Screen: normal, 1080x2400
+Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Plenty Connect app first
 
@@ -117,17 +63,71 @@ Screen: normal, 1080x2400
 
 ## light
 
-- light: tab Week, tab 3 of 5: opened Today: Light showers, low 77°, high 87°, 84% chance of rain
-- Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Plenty Connect > Sync now: opened a new screen or dialog
-- Settings > Plenty Connect > From your old phone (place): opened a new screen or dialog
-- Settings > Plenty Connect > From your old phone (place) > Search a town, suburb or postcode: **nothing happened**
-- Settings > Plenty Connect > From your old phone (place) > From your old phone (place), Queensland, Australia: opened a new screen or dialog
+- light: tab Week, tab 3 of 5: opened Today: Light showers, low 77°, high 85°, 79% chance of rain
+- Settings > Plenty Connect: opened a new screen
+- Settings > Plenty Connect > Sync now: changed something on the page
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
+- Settings > Plenty Connect > About Sync in the background: opened a dialog
+- Settings > Plenty Connect > About Encrypted link: opened a dialog
+- Settings > Plenty Connect > Sync now, Synced: **nothing happened**
+- Settings > Plenty Connect > Your places: changed something on the page
+- Settings > Plenty Connect > Settings and colours: changed something on the page
+- Settings > Other ways to sync: opened a new screen
+- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
+- Settings > Other ways to sync > Sync with your other phone, Off > Pair a phone: opened a new screen
+- Settings > Other ways to sync > Sync with your other phone, Off > About Pair a phone: opened a dialog
+- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
+- Settings > Other ways to sync > Sync through a folder, Off > Choose folder, None: opened another app (com.google.android.documentsui)
+- Settings > Other ways to sync > Sync through a folder, Off > About Choose folder: opened a dialog
+- Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password: opened a dialog
+- Settings > Other ways to sync > Sync through a folder, Off > About Lock the sync files: opened a dialog
+- Settings > Other ways to sync > About Sync through a folder: opened a dialog
+- Settings > Your data: opened a new screen
+- Settings > Your data > Choose what to export: opened a dialog
+- Settings > Your data > About Choose what to export: opened a dialog
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+- Settings > Your data > About Choose what to import: opened a dialog
+- Settings > Your data > Move to a new phone: opened a new screen
+- Settings > Your data > Move to a new phone > Save to a folder: opened a dialog
+- Settings > Your data > Move to a new phone > About Save to a folder: opened a dialog
+- Settings > Your data > Move to a new phone > Share: opened a dialog
+- Settings > Your data > Move to a new phone > About Share: opened a dialog
+- Settings > Your data > Move to a new phone > Send to a phone nearby: opened a dialog
+- Settings > Your data > Move to a new phone > About Send to a phone nearby: opened a dialog
+- Settings > Your data > Move to a new phone > From a file: opened another app (com.google.android.documentsui)
+- Settings > Your data > Move to a new phone > About From a file: opened a dialog
+- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
+- Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
+- Settings > Your data > About Move to a new phone: opened a dialog
+- Settings > Your data > What's stored: opened a dialog
+- Settings > Your data > About What's stored: opened a dialog
+- Settings > Recycle bin: opened a new screen
+- Settings > Places: opened a new screen
+- Settings > Places > From your old phone (place), Queensland, Australia: opened a new screen
+- Settings > Places > From your old phone (place), Queensland, Australia > Plenty Connect: opened a new screen
+- Settings > Places > From your old phone (place), Queensland, Australia > Other ways to sync: opened a new screen
+- Settings > Places > From your old phone (place), Queensland, Australia > Your data: opened a new screen
+- Settings > Places > From your old phone (place), Queensland, Australia > Recycle bin: opened a new screen
+- Settings > Places > From your old phone (place), Queensland, Australia > Places: opened a new screen
+- Settings > Places > From your old phone (place), Queensland, Australia > Weather sources: opened a new screen
+- Settings > Places > From your old phone (place), Queensland, Australia > Weather units: opened a new screen
+- Settings > Places > From your old phone (place), Queensland, Australia > Today screen: opened a new screen
+- Settings > Places > From your old phone (place), Queensland, Australia > Notifications: opened a new screen
+- Settings > Places > From your old phone (place), Queensland, Australia > Permissions: opened a new screen
+- Settings > Places > From your old phone (place), Queensland, Australia > Make it yours: opened a new screen
+- Settings > Places > From your old phone (place), Queensland, Australia > Accessibility: opened a new screen
+- Settings > Places > From your old phone (place), Queensland, Australia > Language and region: opened a new screen
+- Settings > Places > From your old phone (place), Queensland, Australia > Format: opened a new screen
+- Settings > Places > From your old phone (place), Queensland, Australia > Privacy and security: opened a new screen
+- Settings > Places > From your old phone (place), Queensland, Australia > Connection check: opened a dialog
+- Settings > Places > From your old phone (place), Queensland, Australia > Help: opened another app (com.android.chrome)
+- Settings > Places > From your old phone (place), Queensland, Australia > About: opened a new screen
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:jfPjCmnbirQK1p0g9BR5vcxN4efWnvy9wPRAyosFwhNbLkxyIA", "dev_AuxMWc5M.", "removed", null], ["s1:N5cv4fJLlTSuEeVsAmGoNXREppf-eOd5n-pd1dLE8X0Ns7jHlPo", "dev_HPELqKzu.", "on", null], ["s1:bwuxXiRIwyi9R6sDhdGrbo-Xmz5K9-7yj_3cOS_-kfqDRJgTdQxghskt1AlyGFb4LAOzRh--", "dev_PkqOBtWj.", "on", null]], "records": {"weather": {"per_VhtWnbTi.": 2}}}
-- uninstalled and installed again: {"devices": [["s1:jfPjCmnbirQK1p0g9BR5vcxN4efWnvy9wPRAyosFwhNbLkxyIA", "dev_AuxMWc5M.", "removed", null], ["s1:N5cv4fJLlTSuEeVsAmGoNXREppf-eOd5n-pd1dLE8X0Ns7jHlPo", "dev_HPELqKzu.", "on", null], ["s1:bwuxXiRIwyi9R6sDhdGrbo-Xmz5K9-7yj_3cOS_-kfqDRJgTdQxghskt1AlyGFb4LAOzRh--", "dev_PkqOBtWj.", "removed", "dev_-1Sn4JYyS95c"], ["s1:bwuxXiRIwyi9R6sDhdGrbo-Xmz5K9-7yj_3cOS_-kfqDRJgTdQxghskt1AlyGFb4LAOzRh--", "dev_-1Sn4JYy.", "on", null]], "records": {"weather": {"per_VhtWnbTi.": 2}}}
-- left and joined again: {"devices": [["s1:jfPjCmnbirQK1p0g9BR5vcxN4efWnvy9wPRAyosFwhNbLkxyIA", "dev_AuxMWc5M.", "removed", null], ["s1:N5cv4fJLlTSuEeVsAmGoNXREppf-eOd5n-pd1dLE8X0Ns7jHlPo", "dev_HPELqKzu.", "on", null], ["s1:bwuxXiRIwyi9R6sDhdGrbo-Xmz5K9-7yj_3cOS_-kfqDRJgTdQxghskt1AlyGFb4LAOzRh--", "dev_PkqOBtWj.", "removed", "dev_-1Sn4JYyS95c"], ["s1:bwuxXiRIwyi9R6sDhdGrbo-Xmz5K9-7yj_3cOS_-kfqDRJgTdQxghskt1AlyGFb4LAOzRh--", "dev_-1Sn4JYy.", "on", null]], "records": {"weather": {"per_VhtWnbTi.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:9OqsFavD9mZpqg8ceeRbP-Yh4t7qpWkhp3C6ywjgytxHOjxabQ", "dev_i-FpxEhC.", "removed", null], ["s1:wWeQjQrvXhPdTDxEsYK8HZfv21PeSn8VKVD51aa5pusqRiki4as", "dev_XXIX6IEM.", "on", null], ["s1:N2gzlQgMOL0LMuyoGn4fYn-vuyMQHD9zbqTu7lUhIycH-lNaH5cIIkKU-2VJRqaAKOosdam_", "dev_otJrk2af.", "on", null]], "records": {"weather": {"per_jKdq7md8.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:9OqsFavD9mZpqg8ceeRbP-Yh4t7qpWkhp3C6ywjgytxHOjxabQ", "dev_i-FpxEhC.", "removed", null], ["s1:wWeQjQrvXhPdTDxEsYK8HZfv21PeSn8VKVD51aa5pusqRiki4as", "dev_XXIX6IEM.", "on", null], ["s1:N2gzlQgMOL0LMuyoGn4fYn-vuyMQHD9zbqTu7lUhIycH-lNaH5cIIkKU-2VJRqaAKOosdam_", "dev_otJrk2af.", "removed", "dev_jHU4MZzz_mmN"], ["s1:N2gzlQgMOL0LMuyoGn4fYn-vuyMQHD9zbqTu7lUhIycH-lNaH5cIIkKU-2VJRqaAKOosdam_", "dev_jHU4MZzz.", "on", null]], "records": {"weather": {"per_jKdq7md8.": 2}}}
+- left and joined again: {"devices": [["s1:9OqsFavD9mZpqg8ceeRbP-Yh4t7qpWkhp3C6ywjgytxHOjxabQ", "dev_i-FpxEhC.", "removed", null], ["s1:wWeQjQrvXhPdTDxEsYK8HZfv21PeSn8VKVD51aa5pusqRiki4as", "dev_XXIX6IEM.", "on", null], ["s1:N2gzlQgMOL0LMuyoGn4fYn-vuyMQHD9zbqTu7lUhIycH-lNaH5cIIkKU-2VJRqaAKOosdam_", "dev_otJrk2af.", "removed", "dev_jHU4MZzz_mmN"], ["s1:N2gzlQgMOL0LMuyoGn4fYn-vuyMQHD9zbqTu7lUhIycH-lNaH5cIIkKU-2VJRqaAKOosdam_", "dev_jHU4MZzz.", "on", null]], "records": {"weather": {"per_jKdq7md8.": 2}}}
 1 problems
 ```
