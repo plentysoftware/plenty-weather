@@ -1,22 +1,15 @@
 # screens-small-phone: success
 
-- commit: dbc20ff798f21f2e6f246f442cb4cdc2db777bd3
+- commit: 97395b20b700e721fed02ed167fe22d1f2bff62a
 - ref: main
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/47538684864
-- time: 2026-12-05T16:37:31Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/47641773383
+- time: 2026-12-06T11:55:22Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1052:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1182:50 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1342:62 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1342:65 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1343:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:50 'static field PROTOCOL: String' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/Converters.kt:41:34 Condition is always 'false'.
@@ -59,15 +52,22 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/sr
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:222:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:235:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:433:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:356:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:211:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:221:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:483:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:543:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:590:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:390:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -94,7 +94,7 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/or
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796487364353.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796556320714.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/build/reports/problems/problems-report.html
 
@@ -104,16 +104,16 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 36s
+BUILD SUCCESSFUL in 1m 42s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-/home/runner/work/plenty-weather/plenty-weather/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-weather/plenty-weather/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-weather/plenty-weather/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-weather/plenty-weather/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-weather/plenty-weather/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-weather/plenty-weather/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-weather/plenty-weather/.screens/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
+/home/runner/work/plenty-weather/plenty-weather/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
 Screen: small-phone, 720x1280
 
@@ -121,7 +121,7 @@ Screen: small-phone, 720x1280
 
 - test data from tools/screens_seed.sh: added
 - light: main screen: opened Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
-- light: tab Today, tab 1 of 5: opened Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
+- light: tab Week, tab 3 of 5: opened Today: Light showers, low 75°, high 88°, 92% chance of rain
 
 ## dark (true black)
 

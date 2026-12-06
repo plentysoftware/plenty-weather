@@ -37,33 +37,39 @@ light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herb
 ![light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Settings](shots/008-light-main-screen-warning-severe-thunderstorm-warning-for-to.png)  
 light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Settings
 
-![light: tab Today, tab 1 of 5](shots/009-light-tab-today-tab-1-of-5.png)  
+![light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Cairns (changed)](shots/009-light-main-screen-warning-severe-thunderstorm-warning-for-to.png)  
+light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Cairns (changed)
+
+![light: tab Today, tab 1 of 5](shots/010-light-tab-today-tab-1-of-5.png)  
 light: tab Today, tab 1 of 5
 
-![light: tab Today, tab 1 of 5: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.](shots/010-light-tab-today-tab-1-of-5-warning-severe-thunderstorm-warni.png)  
-light: tab Today, tab 1 of 5: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
-
-- light: tab Today, tab 1 of 5: opened Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
-
-![light: tab Today, tab 1 of 5: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Bohle Plains](shots/011-light-tab-today-tab-1-of-5-warning-severe-thunderstorm-warni.png)  
-light: tab Today, tab 1 of 5: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Bohle Plains
-
-![light: tab Today, tab 1 of 5: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Settings](shots/012-light-tab-today-tab-1-of-5-warning-severe-thunderstorm-warni.png)  
-light: tab Today, tab 1 of 5: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Settings
-
-![light: tab Hourly, tab 2 of 5](shots/013-light-tab-hourly-tab-2-of-5.png)  
+![light: tab Hourly, tab 2 of 5](shots/011-light-tab-hourly-tab-2-of-5.png)  
 light: tab Hourly, tab 2 of 5
 
-![light: tab Week, tab 3 of 5](shots/014-light-tab-week-tab-3-of-5.png)  
+![light: tab Week, tab 3 of 5](shots/012-light-tab-week-tab-3-of-5.png)  
 light: tab Week, tab 3 of 5
 
-![light: tab Radar, tab 4 of 5](shots/015-light-tab-radar-tab-4-of-5.png)  
+![light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain](shots/013-light-tab-week-tab-3-of-5-today-light-showers-low-75-high-88.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain
+
+- light: tab Week, tab 3 of 5: opened Today: Light showers, low 75°, high 88°, 92% chance of rain
+
+![light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Cairns](shots/014-light-tab-week-tab-3-of-5-today-light-showers-low-75-high-88.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Cairns
+
+![light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Settings](shots/015-light-tab-week-tab-3-of-5-today-light-showers-low-75-high-88.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Settings
+
+![light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Bohle Plains (changed)](shots/016-light-tab-week-tab-3-of-5-today-light-showers-low-75-high-88.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Bohle Plains (changed)
+
+![light: tab Radar, tab 4 of 5](shots/017-light-tab-radar-tab-4-of-5.png)  
 light: tab Radar, tab 4 of 5
 
-![light: tab Alerts, tab 5 of 5](shots/016-light-tab-alerts-tab-5-of-5.png)  
+![light: tab Alerts, tab 5 of 5](shots/018-light-tab-alerts-tab-5-of-5.png)  
 light: tab Alerts, tab 5 of 5
 
-![light: settings](shots/017-light-settings.png)  
+![light: settings](shots/019-light-settings.png)  
 light: settings
 
 
@@ -72,15 +78,15 @@ light: settings
 
 - test data from tools/screens_seed.sh: added
 
-![dark (true black): main screen](shots/018-dark-true-black-main-screen.png)  
+![dark (true black): main screen](shots/020-dark-true-black-main-screen.png)  
 dark (true black): main screen
 
-![dark (true black): settings](shots/019-dark-true-black-settings.png)  
+![dark (true black): settings](shots/021-dark-true-black-settings.png)  
 dark (true black): settings
 
 
 ## The icon on the home screen
 
 
-![app drawer](shots/020-app-drawer.png)  
+![app drawer](shots/022-app-drawer.png)  
 app drawer
