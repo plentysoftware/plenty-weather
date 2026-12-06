@@ -22,7 +22,7 @@ class TodayTest {
 
     private fun day(min: Double? = 24.0, max: Double? = 33.0, rain: Int? = 70, code: Condition = Condition.STORM) = Day(
         date = 0, minC = min, maxC = max, rainChance = rain, rainMinMm = null, rainMaxMm = null, uvMax = null, windKmh = null, windFrom = null,
-        humidityMin = null, humidityMax = null, sunrise = null, sunset = null, code = code,
+        humidityMin = null, humidityMax = null, sunrise = null, sunset = null, code = code, short = null, text = null, source = "BOM",
     )
 
     private fun weather(now: Now? = now(), days: List<Day> = listOf(day()), warnings: List<Warning> = emptyList()) = Weather(
