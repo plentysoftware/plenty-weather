@@ -2,12 +2,7 @@
 
 ## Problems
 
-Expected **Use my location** on the empty main screen
-Today's forecast could be read without the Plenty permission:
-```
-
-```
-The settings screen itself could be opened by another app (it should only open through SettingsEntry)
+None found.
 
 ## Screens
 
@@ -16,8 +11,6 @@ First open
 
 ![After the welcome (no places yet)](002-after-the-welcome-no-places-yet.png)  
 After the welcome (no places yet)
-
-- couldn't find **Use my location**
 
 ![My location: finding](003-my-location-finding.png)  
 My location: finding
@@ -175,115 +168,124 @@ Places: everything added
 ![Places, lower](054-places-lower.png)  
 Places, lower
 
-- Today's forecast to adb's shell: NOT refused
+![Places: a place's menu](055-places-a-place-s-menu.png)  
+Places: a place's menu
 
-![Settings](055-settings.png)  
+![Places: Cairns moved up](056-places-cairns-moved-up.png)  
+Places: Cairns moved up
+
+![Share a place: QR code](057-share-a-place-qr-code.png)  
+Share a place: QR code
+
+- Today's forecast to adb's shell: refused
+
+![Settings](058-settings.png)  
 Settings
 
-![Settings, lower](056-settings-lower.png)  
+![Settings, lower](059-settings-lower.png)  
 Settings, lower
 
-![Settings, bottom](057-settings-bottom.png)  
+![Settings, bottom](060-settings-bottom.png)  
 Settings, bottom
 
-![Settings › Plenty Connect](058-settings-plenty-connect.png)  
+![Settings › Plenty Connect](061-settings-plenty-connect.png)  
 Settings › Plenty Connect
 
-![Settings › Plenty Connect, lower](059-settings-plenty-connect-lower.png)  
+![Settings › Plenty Connect, lower](062-settings-plenty-connect-lower.png)  
 Settings › Plenty Connect, lower
 
-![Settings › Weather sources](060-settings-weather-sources.png)  
+![Settings › Weather sources](063-settings-weather-sources.png)  
 Settings › Weather sources
 
-![Settings › Weather sources, lower](061-settings-weather-sources-lower.png)  
+![Settings › Weather sources, lower](064-settings-weather-sources-lower.png)  
 Settings › Weather sources, lower
 
-![Weather sources › How to reach Open-Meteo](062-weather-sources-how-to-reach-open-meteo.png)  
+![Weather sources › How to reach Open-Meteo](065-weather-sources-how-to-reach-open-meteo.png)  
 Weather sources › How to reach Open-Meteo
 
-![Settings › Weather units](063-settings-weather-units.png)  
+![Settings › Weather units](066-settings-weather-units.png)  
 Settings › Weather units
 
-![Settings › Weather units, lower](064-settings-weather-units-lower.png)  
+![Settings › Weather units, lower](067-settings-weather-units-lower.png)  
 Settings › Weather units, lower
 
-![Weather units › Wind](065-weather-units-wind.png)  
+![Weather units › Wind](068-weather-units-wind.png)  
 Weather units › Wind
 
-![Settings › Today screen](066-settings-today-screen.png)  
+![Settings › Today screen](069-settings-today-screen.png)  
 Settings › Today screen
 
-![Settings › Today screen, lower](067-settings-today-screen-lower.png)  
+![Settings › Today screen, lower](070-settings-today-screen-lower.png)  
 Settings › Today screen, lower
 
-![Settings › Notifications](068-settings-notifications.png)  
+![Settings › Notifications](071-settings-notifications.png)  
 Settings › Notifications
 
-![Settings › Notifications, lower](069-settings-notifications-lower.png)  
+![Settings › Notifications, lower](072-settings-notifications-lower.png)  
 Settings › Notifications, lower
 
-![Notifications › Check every](070-notifications-check-every.png)  
+![Notifications › Check every](073-notifications-check-every.png)  
 Notifications › Check every
 
-![Settings › Permissions](071-settings-permissions.png)  
+![Settings › Permissions](074-settings-permissions.png)  
 Settings › Permissions
 
-![Settings › Permissions, lower](072-settings-permissions-lower.png)  
+![Settings › Permissions, lower](075-settings-permissions-lower.png)  
 Settings › Permissions, lower
 
-![Permissions › Location](073-permissions-location.png)  
+![Permissions › Location](076-permissions-location.png)  
 Permissions › Location
 
-![Permissions › Notifications](074-permissions-notifications.png)  
+![Permissions › Notifications](077-permissions-notifications.png)  
 Permissions › Notifications
 
-![Permissions › Through Do Not Disturb](075-permissions-through-do-not-disturb.png)  
+![Permissions › Through Do Not Disturb](078-permissions-through-do-not-disturb.png)  
 Permissions › Through Do Not Disturb
 
-![Permissions › Internet](076-permissions-internet.png)  
+![Permissions › Internet](079-permissions-internet.png)  
 Permissions › Internet
 
-![Settings › Make it yours](077-settings-make-it-yours.png)  
+![Settings › Make it yours](080-settings-make-it-yours.png)  
 Settings › Make it yours
 
-![Settings › Make it yours, lower](078-settings-make-it-yours-lower.png)  
+![Settings › Make it yours, lower](081-settings-make-it-yours-lower.png)  
 Settings › Make it yours, lower
 
-![Make it yours › Widgets](079-make-it-yours-widgets.png)  
+![Make it yours › Widgets](082-make-it-yours-widgets.png)  
 Make it yours › Widgets
 
-![Settings › Your data](080-settings-your-data.png)  
+![Settings › Your data](083-settings-your-data.png)  
 Settings › Your data
 
-![Settings › Your data, lower](081-settings-your-data-lower.png)  
+![Settings › Your data, lower](084-settings-your-data-lower.png)  
 Settings › Your data, lower
 
-![Settings › Privacy and security](082-settings-privacy-and-security.png)  
+![Settings › Privacy and security](085-settings-privacy-and-security.png)  
 Settings › Privacy and security
 
-![Settings › Privacy and security, lower](083-settings-privacy-and-security-lower.png)  
+![Settings › Privacy and security, lower](086-settings-privacy-and-security-lower.png)  
 Settings › Privacy and security, lower
 
-![Settings › About](084-settings-about.png)  
+![Settings › About](087-settings-about.png)  
 Settings › About
 
-![Settings › About, lower](085-settings-about-lower.png)  
+![Settings › About, lower](088-settings-about-lower.png)  
 Settings › About, lower
 
-![Connection check: results](086-connection-check-results.png)  
+![Connection check: results](089-connection-check-results.png)  
 Connection check: results
 
-![Connection check: copied](087-connection-check-copied.png)  
+![Connection check: copied](090-connection-check-copied.png)  
 Connection check: copied
 
-![Widget setup](088-widget-setup.png)  
+![Widget setup](091-widget-setup.png)  
 Widget setup
 
-![Widget setup: look](089-widget-setup-look.png)  
+![Widget setup: look](092-widget-setup-look.png)  
 Widget setup: look
 
-![Widget setup: background](090-widget-setup-background.png)  
+![Widget setup: background](093-widget-setup-background.png)  
 Widget setup: background
 
-![Widget setup: place](091-widget-setup-place.png)  
+![Widget setup: place](094-widget-setup-place.png)  
 Widget setup: place
