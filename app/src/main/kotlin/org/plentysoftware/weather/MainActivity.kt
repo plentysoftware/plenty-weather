@@ -342,12 +342,15 @@ class MainActivity : WeatherBaseActivity() {
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             }, LinearLayout.LayoutParams(dp(76), dp(76)))
             box.addView(row)
-            val cond = Words.condition(now?.code ?: today?.code ?: Condition.UNKNOWN, now?.isNight ?: false)
-            val feels = now?.feelsC?.let { " · feels like ${units.temp(it)}" } ?: ""
-            box.addView(PlentyUi.text(this, cond + feels, 1.05f, on, bold = true).apply { setPadding(0, dp(4), 0, 0) })
+            // a condition not known yet (still loading) is left out, not shown as a dash
+            val code = now?.code?.takeIf { it != Condition.UNKNOWN } ?: today?.code ?: Condition.UNKNOWN
+            val cond = if (code == Condition.UNKNOWN) "" else Words.condition(code, now?.isNight ?: false)
+            val feels = now?.feelsC?.let { "feels like ${units.temp(it)}" } ?: ""
+            val condLine = listOf(cond, feels).filter { it.isNotEmpty() }.joinToString(" · ").replaceFirstChar { it.uppercase() }
+            box.addView(PlentyUi.text(this, condLine, 1.05f, on, bold = true).apply { setPadding(0, dp(4), 0, 0) })
             val hl = listOfNotNull(today?.maxC?.let { "High ${units.temp(it)}" }, today?.minC?.let { "Low ${units.temp(it)}" }, updatedWords(w))
             box.addView(PlentyUi.text(this, hl.joinToString(" · "), 0.9f, on).apply { alpha = 0.85f; setPadding(0, dp(2), 0, 0) })
-            box.contentDescription = "${units.temp(now?.tempC)}, $cond$feels. ${hl.joinToString(", ")}"
+            box.contentDescription = "${units.temp(now?.tempC)}, $condLine. ${hl.joinToString(", ")}"
             box.isFocusable = true
         } else {
             val line = listOfNotNull(units.temp(now?.tempC), Words.condition(now?.code ?: Condition.UNKNOWN, now?.isNight ?: false), updatedWords(w))
@@ -746,7 +749,7 @@ class MainActivity : WeatherBaseActivity() {
             r.addView(PlentyUi.text(this, if (i == 0) "Now" else Words.hour(this, h.at, zone), 0.9f, ink, bold = true), LinearLayout.LayoutParams(dp(58), ViewGroup.LayoutParams.WRAP_CONTENT))
             r.addView(ImageView(this).apply { setImageDrawable(ConditionIcon(h.code, h.isNight, PlentyTheme.isDark(this@MainActivity))) }, LinearLayout.LayoutParams(dp(26), dp(26)))
             r.addView(PlentyUi.text(this, units.temp(h.tempC), 1f, ink, bold = true).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(dp(48), ViewGroup.LayoutParams.WRAP_CONTENT))
-            r.addView(PlentyUi.text(this, "${h.rainChance ?: 0}%" + (h.rainMm?.takeIf { it >= 0.1 }?.let { " · ${units.rain(it)}" } ?: ""), 0.85f, accent, bold = true), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            r.addView(PlentyUi.text(this, "${h.rainChance ?: 0}%" + (h.rainMm?.takeIf { it >= 0.1 && !units.rain(it).startsWith("0.00") }?.let { " · ${units.rain(it)}" } ?: ""), 0.85f, accent, bold = true), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             r.addView(PlentyUi.text(this, listOfNotNull(h.windKmh?.let { units.wind(it) + " " + (h.windFrom?.let(Geo::compass) ?: "") }, h.uv?.takeIf { it >= 1 }?.let { "UV ${it.roundToInt()}" }, h.humidity?.let { "$it%" }).joinToString(" · ").trim(), 0.8f, muted).apply { gravity = Gravity.END })
             list.addView(r)
         }
