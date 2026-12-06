@@ -41,6 +41,8 @@ class WeatherSettingsActivity : WeatherBaseActivity() {
 
     private fun s(id: Int) = getString(id)
 
+    private fun s(id: Int, vararg args: Any) = getString(id, *args)
+
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (::screen.isInitialized) screen.draw()
