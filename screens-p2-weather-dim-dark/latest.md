@@ -1,9 +1,9 @@
 # screens-p2-weather-dim-dark: success
 
-- commit: 3bd8f2eb111b45a088be95d0d917bba570e9abfd
+- commit: 97395b20b700e721fed02ed167fe22d1f2bff62a
 - ref: p2-weather
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/47628244029
-- time: 2026-12-06T08:49:42Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/47632192768
+- time: 2026-12-06T10:25:23Z
 
 ## Errors
 ```
@@ -77,7 +77,7 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/or
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796545920786.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796548713116.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/build/reports/problems/problems-report.html
 
@@ -87,7 +87,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m
+BUILD SUCCESSFUL in 1m 49s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-weather/plenty-weather/.screens/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
