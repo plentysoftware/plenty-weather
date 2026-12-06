@@ -22,15 +22,16 @@ report, problems = [], []
 n = [0]
 
 
-def sh(*a, timeout=60):
+def sh(*a, timeout=60, both=False):
     try:
-        return subprocess.run(a, capture_output=True, text=True, timeout=timeout).stdout
+        r = subprocess.run(a, capture_output=True, text=True, timeout=timeout)
+        return r.stdout + r.stderr if both else r.stdout
     except subprocess.TimeoutExpired:
         return ""
 
 
-def adb(*a, timeout=60):
-    return sh("adb", *a, timeout=timeout)
+def adb(*a, timeout=60, both=False):
+    return sh("adb", *a, timeout=timeout, both=both)
 
 
 def shot(name, wait=1.2):
@@ -133,8 +134,10 @@ adb("logcat", "-b", "crash", "-c")
 adb("shell", "am", "start", "-W", "-n", f"{PKG}/{A}.MainActivity")
 time.sleep(4)
 shot("First open")
-for _ in range(6):
-    for t in ("Let's start", "Get started", "I agree, carry on", "Start fresh", "Not now", "Skip", "Got it", "Done", "OK"):
+for _ in range(12):
+    if find("Use my location", exact=True) is not None:
+        break
+    for t in ("Start fresh", "Let's start", "Get started", "I agree, carry on", "Start fresh", "Not now", "Skip", "Got it", "Done", "OK"):
         if find(t, exact=True) is not None:
             tap(t, exact=True)
             break
@@ -257,9 +260,13 @@ adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", "'ge
 time.sleep(10); crash("geo link"); shot("geo: link from Plenty Maps: Townsville CBD")
 places(); shot("Places: everything added")
 scroll_down(); shot("Places, lower")
+for _ in range(4):
+    adb("shell", "input", "swipe", "540", "700", "540", "1800", "300")
 if tap("More for Cairns", exact=True, note=False):
     shot("Places: a place's menu")
     tap("Move up", exact=True); shot("Places: Cairns moved up")
+for _ in range(4):
+    adb("shell", "input", "swipe", "540", "700", "540", "1800", "300")
 if tap("More for Cairns", exact=True, note=False):
     tap("Share with someone", exact=True); time.sleep(2); shot("Share a place: QR code")
     crash("Share a place")
@@ -267,14 +274,14 @@ if tap("More for Cairns", exact=True, note=False):
 back()
 
 # today's forecast for other apps: only Plenty apps may read it (adb's shell isn't one)
-out = adb("shell", "content", "query", "--uri", f"content://{PKG}.today/today")
+out = adb("shell", "content", "query", "--uri", f"content://{PKG}.today/today", both=True)
 if "Row:" in out or ("Permission Denial" not in out and "SecurityException" not in out):
     problems.append(f"Today's forecast could be read without the Plenty permission:\n```\n{out[:800]}\n```")
 report.append(f"- Today's forecast to adb's shell: {'refused' if 'Permission Denial' in out or 'SecurityException' in out else 'NOT refused'}\n")
 
 # settings, every page Weather has (Settings opens through its alias: the screen itself isn't open to other apps)
 SETTINGS = f"{PKG}/{A}.SettingsEntry"
-out = adb("shell", "am", "start", "-W", "-n", f"{PKG}/{A}.WeatherSettingsActivity")
+out = adb("shell", "am", "start", "-W", "-n", f"{PKG}/{A}.WeatherSettingsActivity", both=True)
 if "Error" not in out and "Permission Denial" not in out and "Security" not in out:
     problems.append("The settings screen itself could be opened by another app (it should only open through SettingsEntry)")
 adb("shell", "am", "start", "-W", "-n", SETTINGS)
