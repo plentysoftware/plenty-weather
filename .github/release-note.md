@@ -1,10 +1,12 @@
-Weather 0.2.0 (testing): faster, a working radar, and your places on Plenty Connect.
+Weather 0.20.0 (beta): settings like every Plenty app, sync with your other phone, share a place, and today's forecast for Plenty Clock.
 
-- **Much faster.** Every weather service is asked at the same time, each part shows as it arrives, and slow connections give up after 15 seconds instead of hanging. Reopening the app shows your weather straight away with a small "Updating…" line, not a spinning wheel.
-- **Finding your location** uses a recent position straight away and asks every location source at once, with a progress window that says what it's doing.
-- **The radar works again.** BOM switched off the radar tiles 0.1.0 used, so Weather now shows BOM's own radar pictures (64, 128, 256 or 512 km) from the radar nearest you, on BOM's own map with towns and range rings. Pinch to zoom, and tap Change to pick another radar. Townsville now uses BOM's new Townsville radar.
-- **Every map app's links**: Google Maps, Apple Maps, OpenStreetMap, Waze, HERE, Bing, OsmAnd, Organic Maps, CoMaps and Plenty Maps, pasted or shared. Short links ask before Weather opens them.
-- **Widgets you can set up**: pick each widget's place, now only or with five days, and its background. They now update themselves.
-- **Plenty Connect** (at the top of Settings): your places and settings are backed up and come back on a new phone. Needs Plenty Connect 0.17 or newer.
-- **New in Settings**: Permissions (what Weather may use, with a tap to change it) and Connection check (which weather service is slow or out, and why).
-- Place search asks BOM and Open-Meteo at the same time.
+- **Settings in the family order.** Plenty Connect first, then Your data, then Weather's own (Places, Weather sources, Weather units, Today screen), Notifications, Permissions, the look, Privacy and security, and Help. Widgets are now under Make it yours, and the warning and rain notifications under Notifications.
+- **Units from Format.** °C or °F, millimetres or inches, and kilometres or miles now come from Settings › Format, the same in every Plenty app. If you picked them in Weather before, your choice is carried over. Wind and pressure stay in Weather units.
+- **Sync with your other phone.** Settings › Plenty Connect › Other ways to sync: pair two phones once with a QR code and your places and settings stay in step over your Wi-Fi, encrypted, no server needed. Or sync through a folder you pick, locked with a password. The weather itself, your Open-Meteo key and your own server's address never go.
+- **Share a place.** In Places, tap ⋮ next to a place, then Share with someone: a QR code their camera reads, or Bluetooth, a message or another app.
+- **Today's forecast for Plenty Clock.** Clock can read today's forecast for your first place when you stop a morning alarm. Only Plenty apps can read it; turn it off in Settings › Privacy and security.
+- **Plenty Connect.** Update your server to Plenty Connect 0.20.0 to keep your places and settings on it. If it's older, Settings › Plenty Connect says it needs an update, and everything stays on your phone until then.
+- **The same as every Plenty app:** Send feedback by email or on GitHub, one Your data page (export, import, move to a new phone, what's stored), the shared Permissions and About pages, and menus and dialogs in the Plenty look.
+- **Easier to use:** bigger tap targets for the place dots, the Hourly chart buttons and the links on cards; a screen reader hears which place and chart are showing and whether a day is open; easier-to-read hints in text boxes.
+- **Safer:** the settings screen can't be opened by other apps with made-up pages, a short map link is never followed to an address on your own network, and settings files, other phones and your server can't change your Open-Meteo key or switch on a paid Open-Meteo mode.
+- Phones that joined Plenty Connect before 0.2.0 need to join again.

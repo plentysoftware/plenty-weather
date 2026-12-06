@@ -3,8 +3,9 @@
 A tour of Weather's own screens, on an Android emulator, with a screenshot of each and a note of any crash:
 every tab for each test place, the live BOM radar (64 to 512 km, Change radar, zoom), adding places every way
 (search, a pasted link from each map app, a short link's question, Plenty Maps' steps, coordinates), the
-connection check, and every settings page and sub-page Weather has (Plenty Connect, Places, Weather sources,
-Units, Today screen, Widgets and a widget's setup, Notification settings, Permissions, About, Your data, Privacy).
+connection check, sharing a place, and every settings page and sub-page Weather has (Plenty Connect, Weather
+sources, Weather units, Today screen, Widgets under Make it yours and a widget's setup, Notifications, Permissions,
+Your data, Privacy and security, About), and that today's forecast and the settings screen are closed to other apps.
 
 BOM's forecast service doesn't answer GitHub's computers, so Bohle Plains carries a saved BOM answer
 (tools/screens_seed.sh); Open-Meteo and BOM's radar pictures answer live. Debug build only (it opens screens
@@ -256,30 +257,48 @@ adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", "'ge
 time.sleep(10); crash("geo link"); shot("geo: link from Plenty Maps: Townsville CBD")
 places(); shot("Places: everything added")
 scroll_down(); shot("Places, lower")
-tap("Move Cairns up", note=False); shot("Places: Cairns moved up")
+if tap("More for Cairns", exact=True, note=False):
+    shot("Places: a place's menu")
+    tap("Move up", exact=True); shot("Places: Cairns moved up")
+if tap("More for Cairns", exact=True, note=False):
+    tap("Share with someone", exact=True); time.sleep(2); shot("Share a place: QR code")
+    crash("Share a place")
+    tap("Done", exact=True)
 back()
 
-# settings, every page Weather has
-adb("shell", "am", "start", "-W", "-n", f"{PKG}/{A}.WeatherSettingsActivity")
+# today's forecast for other apps: only Plenty apps may read it (adb's shell isn't one)
+out = adb("shell", "content", "query", "--uri", f"content://{PKG}.today/today")
+if "Row:" in out or ("Permission Denial" not in out and "SecurityException" not in out):
+    problems.append(f"Today's forecast could be read without the Plenty permission:\n```\n{out[:800]}\n```")
+report.append(f"- Today's forecast to adb's shell: {'refused' if 'Permission Denial' in out or 'SecurityException' in out else 'NOT refused'}\n")
+
+# settings, every page Weather has (Settings opens through its alias: the screen itself isn't open to other apps)
+SETTINGS = f"{PKG}/{A}.SettingsEntry"
+out = adb("shell", "am", "start", "-W", "-n", f"{PKG}/{A}.WeatherSettingsActivity")
+if "Error" not in out and "Permission Denial" not in out and "Security" not in out:
+    problems.append("The settings screen itself could be opened by another app (it should only open through SettingsEntry)")
+adb("shell", "am", "start", "-W", "-n", SETTINGS)
 time.sleep(2.5); crash("Settings"); shot("Settings")
 expect("Plenty Connect", "the top of Settings")
 scroll_down(); shot("Settings, lower"); scroll_down(); shot("Settings, bottom")
-adb("shell", "am", "start", "-W", "-n", f"{PKG}/{A}.WeatherSettingsActivity"); time.sleep(2)
+expect("About", "the bottom of Settings")
+if has("Advanced", exact=True):
+    problems.append("Settings has an Advanced row, but Weather has no advanced settings")
+adb("shell", "am", "start", "-W", "-n", SETTINGS); time.sleep(2)
 pages = [
-    ("Not connected", ["Join a server"]),
-    ("Weather sources", ["Forecast and outlook", "How Open-Meteo is reached"]),
-    ("Weather units", ["Temperature"]),
+    ("Plenty Connect", []),
+    ("Weather sources", ["Forecast and outlook", "How to reach Open-Meteo"]),
+    ("Weather units", ["Wind"]),
     ("Today screen", []),
-    ("Widgets", ["Update widgets"]),
-    ("Notification settings", ["Check every"]),
-    ("Permissions", ["Location (rough)", "Notifications", "Through Do Not Disturb", "Unrestricted battery use", "Internet"]),
+    ("Notifications", ["Check every"]),
+    ("Permissions", ["Location", "Notifications", "Through Do Not Disturb", "Internet"]),
+    ("Make it yours", ["Widgets"]),
     ("Your data", []),
     ("Privacy and security", []),
-    ("Advanced", []),
     ("About", []),
 ]
 for page, opens in pages:
-    adb("shell", "am", "start", "-W", "-n", f"{PKG}/{A}.WeatherSettingsActivity"); time.sleep(2)
+    adb("shell", "am", "start", "-W", "-n", SETTINGS); time.sleep(2)
     if not tap(page, exact=True):
         continue
     shot(f"Settings › {page}")
@@ -292,7 +311,7 @@ for page, opens in pages:
             back()
     back()
 # the connection check (BOM is blocked from GitHub: it should say so in plain words)
-adb("shell", "am", "start", "-W", "-n", f"{PKG}/{A}.WeatherSettingsActivity"); time.sleep(2)
+adb("shell", "am", "start", "-W", "-n", SETTINGS); time.sleep(2)
 if tap("Connection check", exact=True):
     time.sleep(40); crash("Connection check"); shot("Connection check: results")
     tap("Copy results", exact=True); shot("Connection check: copied")

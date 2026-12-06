@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- ACCESS_NETWORK_STATE comes with WorkManager (background checks only run with a network) -->
     <!-- "My location": the rough location only (about a suburb), only while the app is open -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -13,6 +13,10 @@
     <!-- osmdroid asks for these by default; the map tiles are kept in the app's own cache instead -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove" />
+
+    <!-- Today's forecast for other Plenty apps (Plenty Clock's morning read-out): only apps signed with the Plenty
+         Apps key. Declared exactly the same in every Plenty app that shares its "today", so installs never clash. -->
+    <permission android:name="org.plentysoftware.permission.SHARE_TODAY" android:protectionLevel="signature" />
 
     <application
         android:name=".WeatherApp"
@@ -67,16 +71,24 @@
             </intent-filter>
         </activity>
 
+        <!-- Settings can't be opened by other apps with extras (pages are picked inside the app); Android's
+             "App settings" link goes through the alias below, which opens the main settings page. -->
         <activity
             android:name=".WeatherSettingsActivity"
+            android:exported="false"
+            android:label="@string/w_settings"
+            android:parentActivityName=".MainActivity" />
+
+        <activity-alias
+            android:name=".SettingsEntry"
             android:exported="true"
             android:label="@string/w_settings"
-            android:parentActivityName=".MainActivity">
+            android:targetActivity=".WeatherSettingsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <receiver
             android:name=".WeatherWidget"
@@ -89,6 +101,14 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/weather_widget_info" />
         </receiver>
+
+        <!-- read only: today's forecast for your first place, from the last one fetched (see TodayProvider) -->
+        <provider
+            android:name=".TodayProvider"
+            android:authorities="${applicationId}.today"
+            android:exported="true"
+            android:readPermission="org.plentysoftware.permission.SHARE_TODAY"
+            android:writePermission="org.plentysoftware.permission.SHARE_TODAY" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

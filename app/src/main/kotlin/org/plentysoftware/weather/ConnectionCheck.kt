@@ -15,7 +15,7 @@ import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.toast
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyUi
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.PlentyAlertBuilder
 
 /**
  * Connection check (0.2.0): asks each service Weather uses, one by one, and shows how long each took and what went
@@ -83,12 +83,12 @@ object ConnectionCheck {
         }
         val summary = PlentyUi.text(activity, "", 0.88f, text).apply { setPadding(0, dp(10), 0, 0); visibility = View.GONE }
         list.addView(summary)
-        val dialog = AlertDialog.Builder(activity)
+        val dialog = PlentyAlertBuilder(activity)
             .setTitle(R.string.w_connection_check)
             .setView(ScrollView(activity).apply { addView(list) })
             .setPositiveButton(R.string.w_done, null)
             .setNeutralButton(R.string.w_copy_results, null)
-            .showPlenty(activity)
+            .show()
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
             val report = buildString {
                 append("Plenty Weather ${BuildConfig.VERSION_NAME} connection check, Android ${Build.VERSION.RELEASE}\n")

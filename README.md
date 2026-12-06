@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/plentysoftware/plenty-weather/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-weather?include_prereleases&label=testing&color=ffcd00"></a>
+  <a href="https://github.com/plentysoftware/plenty-weather/releases"><img alt="Beta version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-weather?include_prereleases&label=beta&color=ffcd00"></a>
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-0B6E4F">
   <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A">
   <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">
@@ -39,7 +39,7 @@
 
 Plenty Weather puts the Bureau of Meteorology's forecasts, live radar and warnings in one calm, private app, with Open-Meteo filling in the rest and covering everywhere outside Australia. No account, no ads and no tracking: your places stay on your phone.
 
-> **Testing.** Plenty Weather is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
+> **Beta.** Plenty Weather is in beta (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(beta)" may not have been tried on a phone yet.
 
 ## What it does
 
@@ -48,14 +48,17 @@ Plenty Weather puts the Bureau of Meteorology's forecasts, live radar and warnin
 - **Live radar from BOM**: The Bureau's own radar pictures from the radar nearest you (or any radar you pick), at 64, 128, 256 or 512 km, on BOM's own map with towns and range rings, played back over the last hour. Pinch to zoom.
 - **Warnings**: Storm, cyclone, flood, fire and heat warnings for your places, with a notification when one is issued, and urgent ones able to come through Do Not Disturb.
 - **Your places**: Where you are, a search, a point on the map, a place shared from Plenty Maps or any map app (Google Maps, Apple Maps, OpenStreetMap, Waze, HERE, Bing, OsmAnd, Organic Maps, CoMaps), or coordinates. Swipe between them.
+- **Share a place**: give one of your places to anyone, as a QR code their camera reads, or by Bluetooth, a message or another app. Nothing goes through a server.
 - **Your choice of source**: The Bureau first in Australia, then Open-Meteo: the free service, your own key, or your own Open-Meteo server. Pick the forecast model too.
 - **Widgets**: Each widget shows the place you pick, now only or with the next five days, on the app colour, dark, light or see-through, and keeps itself up to date.
-- **Like the family**: The same look, settings, recycle bin and Export everything as the other Plenty apps, a Permissions page that shows what Weather may use, and a connection check that shows which weather service is slow or out.
+- **Today's forecast for your other Plenty apps**: Plenty Clock can read today's forecast for your first place aloud when you stop a morning alarm. Only Plenty apps can read it, and you can turn it off.
+- **Like the family**: The same look, settings (in the same order), recycle bin and Export everything as the other Plenty apps, a Permissions page that shows what Weather may use, and a connection check that shows which weather service is slow or out. Temperature, rain and distance units come from Format, like every Plenty app.
 - **Plenty Connect**: your places and settings (never the weather itself) synced and backed up with your household's own server, over an encrypted link, so a new phone gets them back. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
+- **Sync with your other phone**: no server needed. Pair two phones once with a QR code, and your places and settings stay in step over your Wi-Fi, encrypted. Or sync through a folder you pick (a USB stick, Syncthing, a cloud folder), locked with a password.
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
-- **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
-- **For tinkerers**: save your settings as a readable JSON file, bring them into another phone, and see exactly what the app stores.
+- **Privacy and security**: App lock (fingerprint, PIN or pattern), Hide from screenshots, and whether other Plenty apps may read today's forecast.
+- **For tinkerers**: save your settings as a readable JSON file (Settings › Your data), bring them into another phone, and see exactly what the app stores.
 
 
 > Forecasts, radar and warnings come straight to your phone from the Bureau of Meteorology and Open-Meteo, for your own personal use. Lightning, satellite pictures and pollen outside Europe need paid services, so they aren't here.
@@ -115,9 +118,9 @@ If you installed from the [Plenty F-Droid repo](https://apps.plentysoftware.org/
 </details>
 
 <details>
-<summary><b>Why is it called "testing"?</b></summary>
+<summary><b>Why is it called "beta"?</b></summary>
 
-Versions starting with 0 (like 0.9.0) are testing releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
+Versions starting with 0 (like 0.20.0) are beta releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
 
 </details>
 
@@ -306,14 +309,37 @@ Coordinates (like `-19.31, 146.73` or `19.31 S 146.73 E`), `geo:` links, and lin
 <details>
 <summary><b>What does Weather keep on Plenty Connect?</b></summary>
 
-Your places (in order) and your settings: Weather's own (sources, units, tiles, notifications, radar range) and the family look (Make it yours, Accessibility, Language). Never the weather, your location, your Open-Meteo key or your own server's address. Only you can see them. It needs Plenty Connect 0.17 or newer.
+Your places (in order) and your settings: Weather's own (sources, wind and pressure units, tiles, notifications, radar range) and the family look (Make it yours, Accessibility, Language and region, Format). Never the weather, your location, your Open-Meteo key or your own server's address. Only you can see them. It needs a Plenty Connect server that keeps Weather's places (0.20.0 or newer): if yours is older, Settings › Plenty Connect says it needs an update, and everything stays on your phone until then.
+
+Pairing with your other phone (**Settings › Plenty Connect › Other ways to sync**) keeps the same places and settings in step between your phones, with or without a server.
 
 </details>
 
 <details>
 <summary><b>How do I set up a widget?</b></summary>
 
-**Settings › Widgets › Add a widget**, or touch and hold your home screen, tap **Widgets** and find Weather. Pick its place, look and background as it's added; change them later in **Settings › Widgets**. Widgets update themselves every hour by default.
+**Settings › Make it yours › Widgets › Add a widget**, or touch and hold your home screen, tap **Widgets** and find Weather. Pick its place, look and background as it's added; change them later in **Settings › Make it yours › Widgets**. Widgets update themselves every hour by default.
+
+</details>
+
+<details>
+<summary><b>Where do I change °C or °F, millimetres or inches?</b></summary>
+
+In **Settings › Format**, the same in every Plenty app: **Temperature** for °C or °F, and **Units** for millimetres and kilometres or inches and miles. Each starts from your region (Settings › Language and region). Wind (km/h, m/s, knots, mph or Beaufort) and pressure (hPa, inHg or mmHg) are in **Settings › Weather units**.
+
+</details>
+
+<details>
+<summary><b>Can other apps see my weather?</b></summary>
+
+Only other Plenty apps on your phone, and only today's forecast for your first place (where it is by name, the temperature, high, low, chance of rain, a few words and any BOM warning). Plenty Clock uses it to read the forecast when you stop a morning alarm. Android only lets apps signed with the Plenty Apps key read it, nothing is fetched for them, and nothing leaves your phone. Turn it off in **Settings › Privacy and security › Share today's forecast**.
+
+</details>
+
+<details>
+<summary><b>How do I give a place to someone?</b></summary>
+
+In **Places**, tap **⋮** next to the place, then **Share with someone**. Their phone's camera reads the QR code and opens the spot in a map app or in Plenty Weather; **Send another way** sends it by Bluetooth, a message or another app. The weather itself isn't sent: their phone asks for it.
 
 </details>
 
@@ -329,7 +355,9 @@ And the libraries in every Plenty app (Android Jetpack, Material Components, Gli
 
 ## Privacy
 
-No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one.
+No ads, no account, no analytics, no tracking. Your data stays on your phone, on your own Plenty Connect server if you join one (only you can see Weather's records there), and on your other phone if you pair it.
+
+Weather asks the Bureau of Meteorology and Open-Meteo about the places you add, straight from your phone: only the place is sent, nothing about you. BOM's radar pictures come from BOM's public radar server, which only offers them unencrypted (only which radar is asked for). A short map link (like `maps.app.goo.gl`) is only opened after you say yes. Picking a place on a map loads OpenStreetMap's map pictures. Other Plenty apps on your phone can read today's forecast for your first place, unless you turn that off.
 
 ## Part of Plenty Apps
 

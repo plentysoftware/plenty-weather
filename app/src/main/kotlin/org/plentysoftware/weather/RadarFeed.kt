@@ -190,9 +190,11 @@ object RadarFeed {
 
 /** Which radar and range each place shows (picked on the Radar screen), kept on the phone. */
 object RadarPrefs {
-    private fun p(c: Context) = c.getSharedPreferences("plenty_weather_radar", Context.MODE_PRIVATE)
+    const val FILE = "plenty_weather_radar"
+    private fun p(c: Context) = c.getSharedPreferences(FILE, Context.MODE_PRIVATE)
     fun radarFor(c: Context, placeId: String): String? = p(c).getString("radar_$placeId", null)
     fun setRadar(c: Context, placeId: String, id: String?) = p(c).edit().apply { if (id == null) remove("radar_$placeId") else putString("radar_$placeId", id) }.apply()
-    fun km(c: Context) = p(c).getInt("km", 128)
+    fun km(c: Context) = p(c).getInt("km", 128).takeIf { it in RANGES } ?: 128
+    val RANGES = listOf(64, 128, 256, 512)
     fun setKm(c: Context, km: Int) = p(c).edit().putInt("km", km).apply()
 }

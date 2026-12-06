@@ -5,7 +5,7 @@ name: Tour
 on:
   workflow_dispatch:
   push:
-    branches: [dev, main]
+    branches: [dev, main, 'p1-*', 'p2-*']
 concurrency:
   group: tour-${{ github.ref }}
   cancel-in-progress: true
@@ -48,4 +48,6 @@ jobs:
         run: |
           [ -f out/shots/report.md ] && mv out/shots/report.md report.md
           touch build.log
-          bash plenty-apps/tools/publish_ci_result.sh tour "${{ job.status }}" build.log report.md out/shots
+          kind=tour
+          if [ "${GITHUB_REF_NAME}" != "main" ] && [ "${GITHUB_REF_NAME}" != "dev" ]; then kind="tour-$(echo "${GITHUB_REF_NAME}" | tr -c 'A-Za-z0-9._\n-' '-')"; fi
+          bash plenty-apps/tools/publish_ci_result.sh "$kind" "${{ job.status }}" build.log report.md out/shots

@@ -88,6 +88,16 @@ object Words {
         return f.format(Date(at)).lowercase(Locale.getDefault()).replace(" ", " ")
     }
 
+    /** A time of day from minutes after midnight, "6:30 am" or "06:30" (Format's 12 or 24-hour clock). */
+    fun clock(context: Context, minutes: Int): String = clock(minutes, PlentyRegion.use24Hour(context))
+
+    fun clock(minutes: Int, h24: Boolean): String {
+        val h = (minutes / 60) % 24
+        val m = minutes % 60
+        return if (h24) String.format(Locale.ROOT, "%02d:%02d", h, m)
+        else String.format(Locale.ROOT, "%d:%02d %s", if (h % 12 == 0) 12 else h % 12, m, if (h < 12) "am" else "pm")
+    }
+
     /** "3 pm" / "15:00" for hour labels. */
     fun hour(context: Context, at: Long, zone: TimeZone? = null): String {
         val f = SimpleDateFormat(if (PlentyRegion.use24Hour(context)) "HH:mm" else "h a", Locale.getDefault())
