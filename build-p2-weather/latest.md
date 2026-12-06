@@ -1,45 +1,31 @@
 # build-p2-weather: failure
 
-- commit: e9faa02095997d1d2f24726227d552c7a5fc1071
+- commit: 3bd8f2eb111b45a088be95d0d917bba570e9abfd
 - ref: p2-weather
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/47627085479
-- time: 2026-12-06T08:26:03Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/47628243861
+- time: 2026-12-06T08:36:59Z
 
 ## Errors
 ```
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherSettingsActivity.kt:262:64 Too many arguments for 'fun s(id: Int): String'.
+e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/test/kotlin/org/plentysoftware/weather/RoundTest.kt:23:117 No value passed for parameter 'short'.
+e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/test/kotlin/org/plentysoftware/weather/RoundTest.kt:23:117 No value passed for parameter 'text'.
+e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/test/kotlin/org/plentysoftware/weather/RoundTest.kt:23:117 No value passed for parameter 'source'.
 
-> Task :app:compileFossDebugKotlin FAILED
+> Task :app:expandFossReleaseArtProfileWildcards
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796546020206.json
 
-> Task :app:compileFossReleaseKotlin FAILED
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherSettingsActivity.kt:262:64 Too many arguments for 'fun s(id: Int): String'.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796545421506.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/build/reports/problems/problems-report.html
-
-FAILURE: Build completed with 2 failures.
-
-1: Task failed with an exception.
------------
-* What went wrong:
-Execution failed for task ':app:compileFossDebugKotlin' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: TOO_MANY_ARGUMENTS
-       Kotlin compiler error
-         Too many arguments for 'fun s(id: Int): String'.
 --
+FAILURE: Build failed with an exception.
+
 * What went wrong:
-Execution failed for task ':app:compileFossReleaseKotlin' (registered by plugin 'com.android.internal.application').
+Execution failed for task ':app:compileFossDebugUnitTestKotlin' (registered by plugin 'com.android.internal.application').
 > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: TOO_MANY_ARGUMENTS
+   > Kotlin compiler: NO_VALUE_FOR_PARAMETER
        Kotlin compiler error
-         Too many arguments for 'fun s(id: Int): String'.
+         No value passed for parameter 'short'.
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
@@ -103,51 +89,54 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/sr
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossDebugKotlin
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherSettingsActivity.kt:262:64 Too many arguments for 'fun s(id: Int): String'.
+w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/Bom.kt:214:45 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
+w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/PlaceAdder.kt:56:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/RadarPanel.kt:58:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/RadarPanel.kt:142:16 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 
-> Task :app:compileFossDebugKotlin FAILED
+> Task :app:compileFossReleaseKotlin
+w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/Bom.kt:214:45 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
+w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/PlaceAdder.kt:56:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/RadarPanel.kt:58:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/RadarPanel.kt:142:16 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 
-> Task :app:compileFossReleaseKotlin FAILED
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherSettingsActivity.kt:262:64 Too many arguments for 'fun s(id: Int): String'.
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796545421506.json
+> Task :app:compileFossDebugJavaWithJavac
+> Task :app:compressFossDebugJavaRes
+> Task :app:mergeFossDebugJavaResource
+> Task :app:dexBuilderFossDebug
+> Task :app:bundleFossDebugClassesToCompileJar
+> Task :app:bundleFossDebugClassesToRuntimeJar
+> Task :app:mergeProjectDexFossDebug
+> Task :app:compileFossReleaseJavaWithJavac
+> Task :app:mergeFossReleaseGeneratedProguardFiles
+> Task :app:compressFossReleaseJavaRes
+> Task :app:mergeFossReleaseJavaResource
+
+> Task :app:compileFossDebugUnitTestKotlin FAILED
+e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/test/kotlin/org/plentysoftware/weather/RoundTest.kt:23:117 No value passed for parameter 'short'.
+e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/test/kotlin/org/plentysoftware/weather/RoundTest.kt:23:117 No value passed for parameter 'text'.
+e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/test/kotlin/org/plentysoftware/weather/RoundTest.kt:23:117 No value passed for parameter 'source'.
+
+> Task :app:expandFossReleaseArtProfileWildcards
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796546020206.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/build/reports/problems/problems-report.html
 
-FAILURE: Build completed with 2 failures.
+FAILURE: Build failed with an exception.
 
-1: Task failed with an exception.
------------
 * What went wrong:
-Execution failed for task ':app:compileFossDebugKotlin' (registered by plugin 'com.android.internal.application').
+Execution failed for task ':app:compileFossDebugUnitTestKotlin' (registered by plugin 'com.android.internal.application').
 > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: TOO_MANY_ARGUMENTS
+   > Kotlin compiler: NO_VALUE_FOR_PARAMETER
        Kotlin compiler error
-         Too many arguments for 'fun s(id: Int): String'.
-         Location: /home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherSettingsActivity.kt:262
+         No value passed for parameter 'short'.
+         Location: /home/runner/work/plenty-weather/plenty-weather/app/src/test/kotlin/org/plentysoftware/weather/RoundTest.kt:23
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
 > Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 > Get more help at https://help.gradle.org.
-==============================================================================
-
-2: Task failed with an exception.
------------
-* What went wrong:
-Execution failed for task ':app:compileFossReleaseKotlin' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: TOO_MANY_ARGUMENTS
-       Kotlin compiler error
-         Too many arguments for 'fun s(id: Int): String'.
-         Location: /home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/WeatherSettingsActivity.kt:262
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
-==============================================================================
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -155,6 +144,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 2m 24s
-114 actionable tasks: 114 executed
+BUILD FAILED in 3m 21s
+127 actionable tasks: 127 executed
 ```
