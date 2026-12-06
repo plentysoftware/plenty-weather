@@ -2,8 +2,7 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Plenty Connect > Connect this app**
-- Fresh install after Plenty Connect was joined: the app didn't join through Use Plenty Connect?
+- Nothing happened after tapping **Settings > Plenty Connect > From your old phone (place) > Search a town, suburb or postcode**
 Screen: normal, 1080x2400
 
 
@@ -28,98 +27,102 @@ light: first open 2
 ![light: first open 3](shots/004-light-first-open-3.png)  
 light: first open 3
 
-![light: after Use Plenty Connect](shots/005-light-after-use-plenty-connect.png)  
-light: after Use Plenty Connect
-
-![light: first open 4](shots/006-light-first-open-4.png)  
-light: first open 4
-
-![light: after Use Plenty Connect](shots/007-light-after-use-plenty-connect.png)  
-light: after Use Plenty Connect
-
-![light: first open 5](shots/008-light-first-open-5.png)  
-light: first open 5
-
-![light: after Use Plenty Connect](shots/009-light-after-use-plenty-connect.png)  
-light: after Use Plenty Connect
-
-![light: first open 6](shots/010-light-first-open-6.png)  
-light: first open 6
-
-![light: after Use Plenty Connect](shots/011-light-after-use-plenty-connect.png)  
-light: after Use Plenty Connect
-
-![light: first open 7](shots/012-light-first-open-7.png)  
-light: first open 7
-
-![light: after Use Plenty Connect](shots/013-light-after-use-plenty-connect.png)  
-light: after Use Plenty Connect
-
-![light: first open 8](shots/014-light-first-open-8.png)  
-light: first open 8
-
-![light: after Use Plenty Connect](shots/015-light-after-use-plenty-connect.png)  
-light: after Use Plenty Connect
-
-![light: main screen](shots/016-light-main-screen.png)  
+![light: main screen](shots/005-light-main-screen.png)  
 light: main screen
 
-![light: tab Today, tab 1 of 5](shots/017-light-tab-today-tab-1-of-5.png)  
+![light: tab Today, tab 1 of 5](shots/006-light-tab-today-tab-1-of-5.png)  
 light: tab Today, tab 1 of 5
 
-![light: tab Hourly, tab 2 of 5](shots/018-light-tab-hourly-tab-2-of-5.png)  
+![light: tab Hourly, tab 2 of 5](shots/007-light-tab-hourly-tab-2-of-5.png)  
 light: tab Hourly, tab 2 of 5
 
-![light: tab Week, tab 3 of 5](shots/019-light-tab-week-tab-3-of-5.png)  
+![light: tab Week, tab 3 of 5](shots/008-light-tab-week-tab-3-of-5.png)  
 light: tab Week, tab 3 of 5
 
-![light: tab Radar, tab 4 of 5](shots/020-light-tab-radar-tab-4-of-5.png)  
+![light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 87°, 75% chance of rain](shots/009-light-tab-week-tab-3-of-5-today-light-showers-low-77-high-87.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 87°, 75% chance of rain
+
+- light: tab Week, tab 3 of 5: opened Today: Light showers, low 77°, high 87°, 75% chance of rain
+
+![light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 87°, 75% chance of rain > From your old phone (place)](shots/010-light-tab-week-tab-3-of-5-today-light-showers-low-77-high-87.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 87°, 75% chance of rain > From your old phone (place)
+
+![light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 87°, 75% chance of rain > Settings](shots/011-light-tab-week-tab-3-of-5-today-light-showers-low-77-high-87.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 87°, 75% chance of rain > Settings
+
+![light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 87°, 75% chance of rain > Brisbane (changed)](shots/012-light-tab-week-tab-3-of-5-today-light-showers-low-77-high-87.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 77°, high 87°, 75% chance of rain > Brisbane (changed)
+
+![light: tab Radar, tab 4 of 5](shots/013-light-tab-radar-tab-4-of-5.png)  
 light: tab Radar, tab 4 of 5
 
-![light: tab Alerts, tab 5 of 5](shots/021-light-tab-alerts-tab-5-of-5.png)  
+![light: tab Alerts, tab 5 of 5](shots/014-light-tab-alerts-tab-5-of-5.png)  
 light: tab Alerts, tab 5 of 5
 
-![light: top bar Weather](shots/022-light-top-bar-weather.png)  
-light: top bar Weather
+![light: top bar Brisbane](shots/015-light-top-bar-brisbane.png)  
+light: top bar Brisbane
 
-![light: top bar Use my location](shots/023-light-top-bar-use-my-location.png)  
-light: top bar Use my location
+![light: top bar From your old phone (place)](shots/016-light-top-bar-from-your-old-phone-place.png)  
+light: top bar From your old phone (place)
 
-![light: settings](shots/024-light-settings.png)  
+![light: settings](shots/017-light-settings.png)  
 light: settings
 
-![Settings > Plenty Connect](shots/025-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/018-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-- Settings > Plenty Connect > Your places: changed something on the page
+![Settings > Plenty Connect > Sync now](shots/019-settings-plenty-connect-sync-now.png)  
+Settings > Plenty Connect > Sync now
 
-![Settings > Plenty Connect > Your places (changed)](shots/026-settings-plenty-connect-your-places-changed.png)  
-Settings > Plenty Connect > Your places (changed)
+- Settings > Plenty Connect > Sync now: opened a new screen or dialog
 
-- Settings > Plenty Connect > Settings and colours: changed something on the page
+![Settings > Plenty Connect > From your old phone (place)](shots/020-settings-plenty-connect-from-your-old-phone-place.png)  
+Settings > Plenty Connect > From your old phone (place)
 
-![Settings > Plenty Connect > Settings and colours (changed)](shots/027-settings-plenty-connect-settings-and-colours-changed.png)  
-Settings > Plenty Connect > Settings and colours (changed)
+- Settings > Plenty Connect > From your old phone (place): opened a new screen or dialog
 
-- Settings > Plenty Connect > Connect this app: **nothing happened**
+- Settings > Plenty Connect > From your old phone (place) > Search a town, suburb or postcode: **nothing happened**
 
-![Settings > Plenty Connect > Scan the QR code](shots/028-settings-plenty-connect-scan-the-qr-code.png)  
-Settings > Plenty Connect > Scan the QR code
+![Settings > Plenty Connect > From your old phone (place) > From your old phone (place), Queensland, Australia](shots/021-settings-plenty-connect-from-your-old-phone-place-from-your-.png)  
+Settings > Plenty Connect > From your old phone (place) > From your old phone (place), Queensland, Australia
 
-- Settings > Plenty Connect > Scan the QR code: opened a new screen or dialog
-
-![Settings > Plenty Connect > Scan the QR code > OK](shots/029-settings-plenty-connect-scan-the-qr-code-ok.png)  
-Settings > Plenty Connect > Scan the QR code > OK
-
-- Settings > Plenty Connect > Scan the QR code > OK: opened a new screen or dialog
+- Settings > Plenty Connect > From your old phone (place) > From your old phone (place), Queensland, Australia: opened a new screen or dialog
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:89Ha94DfkW1_7F_se5ON2FU9Xe2yJo7Y1sS9AIT-RSXkowA3RQ", "dev_2tyNeM0Q.", "removed", null], ["s1:Zi2ldpX96c7jlT6SmAhdekL6azZIVrLrNA9w1W6E_plmVw67tys", "dev_wVTx9KZU.", "on", null]], "records": {"weather": {"per_9ym0z41a.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:NSdRaGbvE1vPu8bZMA-4UoyuUCtd46vVx-3LhZ1-6cnz5fuyaw", "dev_xNEnN8Y5.", "removed", null], ["s1:WaL644-H7yj5SsuWpDJaxnB-3nb6runNEBqNXiyjaduLr5IC6HQ", "dev_kAEPQqEx.", "on", null], ["s1:bHnMstagfpvjBeqvaw2W5zkuFOxm33pXZtej2VDfbV0Xw2XYIXqi-prI_ZXRlMUBIIgtx3_V", "dev_XVlPlqdh.", "on", null]], "records": {"weather": {"per_9c6t09dH.": 2}}}
+
+![reinstalled: first open 1](shots/022-reinstalled-first-open-1.png)  
+reinstalled: first open 1
+
+![reinstalled: first open 2](shots/023-reinstalled-first-open-2.png)  
+reinstalled: first open 2
+
+![reinstalled: first open 3](shots/024-reinstalled-first-open-3.png)  
+reinstalled: first open 3
+
+![reinstalled: after Use Plenty Connect](shots/025-reinstalled-after-use-plenty-connect.png)  
+reinstalled: after Use Plenty Connect
+
+- uninstalled and installed again: {"devices": [["s1:NSdRaGbvE1vPu8bZMA-4UoyuUCtd46vVx-3LhZ1-6cnz5fuyaw", "dev_xNEnN8Y5.", "removed", null], ["s1:WaL644-H7yj5SsuWpDJaxnB-3nb6runNEBqNXiyjaduLr5IC6HQ", "dev_kAEPQqEx.", "on", null], ["s1:bHnMstagfpvjBeqvaw2W5zkuFOxm33pXZtej2VDfbV0Xw2XYIXqi-prI_ZXRlMUBIIgtx3_V", "dev_XVlPlqdh.", "removed", "dev_uHZuTisl0TF1"], ["s1:bHnMstagfpvjBeqvaw2W5zkuFOxm33pXZtej2VDfbV0Xw2XYIXqi-prI_ZXRlMUBIIgtx3_V", "dev_uHZuTisl.", "on", null]], "records": {"weather": {"per_9c6t09dH.": 2}}}
+
+![reinstalled: main screen](shots/026-reinstalled-main-screen.png)  
+reinstalled: main screen
+
+![Plenty Connect page](shots/027-plenty-connect-page.png)  
+Plenty Connect page
+
+![left Plenty Connect](shots/028-left-plenty-connect.png)  
+left Plenty Connect
+
+![join screen](shots/029-join-screen.png)  
+join screen
+
+- left and joined again: {"devices": [["s1:NSdRaGbvE1vPu8bZMA-4UoyuUCtd46vVx-3LhZ1-6cnz5fuyaw", "dev_xNEnN8Y5.", "removed", null], ["s1:WaL644-H7yj5SsuWpDJaxnB-3nb6runNEBqNXiyjaduLr5IC6HQ", "dev_kAEPQqEx.", "on", null], ["s1:bHnMstagfpvjBeqvaw2W5zkuFOxm33pXZtej2VDfbV0Xw2XYIXqi-prI_ZXRlMUBIIgtx3_V", "dev_XVlPlqdh.", "removed", "dev_uHZuTisl0TF1"], ["s1:bHnMstagfpvjBeqvaw2W5zkuFOxm33pXZtej2VDfbV0Xw2XYIXqi-prI_ZXRlMUBIIgtx3_V", "dev_uHZuTisl.", "on", null]], "records": {"weather": {"per_9c6t09dH.": 2}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -137,5 +140,5 @@ Settings > Plenty Connect > Scan the QR code > OK
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.0 on port 8787, data in /tmp/household-LU2KeN
+Plenty Connect 0.20.1 on port 8787, data in /tmp/household-wCWZuQ
 ```

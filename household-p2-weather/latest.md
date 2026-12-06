@@ -1,15 +1,17 @@
 # household-p2-weather: success
 
-- commit: 3bd8f2eb111b45a088be95d0d917bba570e9abfd
+- commit: 97395b20b700e721fed02ed167fe22d1f2bff62a
 - ref: p2-weather
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/47628244353
-- time: 2026-12-06T09:14:49Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/47632192778
+- time: 2026-12-06T09:34:31Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:78:46 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:150:67 Unchecked cast of 'MutableList<Long?>' to 'ArrayList<Long>'.
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:25:26 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:38:71 'field locale: Locale!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:44:16 'field locale: Locale!' is deprecated. Deprecated in Java.
@@ -84,7 +86,7 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-conn
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796546737160.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796548892577.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -94,7 +96,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 57s
+BUILD SUCCESSFUL in 2m 22s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-weather/plenty-weather/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -107,10 +109,6 @@ Consider enabling configuration cache to speed up this build: https://docs.gradl
   n = find(name, clickable_only=True) or n
 /home/runner/work/plenty-weather/plenty-weather/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
   n = find(name, clickable_only=True) or n
-/home/runner/work/plenty-weather/plenty-weather/.household/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-weather/plenty-weather/.household/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
 Screen: normal, 1080x2400
 
 ## Plenty Connect app first
@@ -119,15 +117,17 @@ Screen: normal, 1080x2400
 
 ## light
 
+- light: tab Week, tab 3 of 5: opened Today: Light showers, low 77°, high 87°, 75% chance of rain
 - Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Plenty Connect > Your places: changed something on the page
-- Settings > Plenty Connect > Settings and colours: changed something on the page
-- Settings > Plenty Connect > Connect this app: **nothing happened**
-- Settings > Plenty Connect > Scan the QR code: opened a new screen or dialog
-- Settings > Plenty Connect > Scan the QR code > OK: opened a new screen or dialog
+- Settings > Plenty Connect > Sync now: opened a new screen or dialog
+- Settings > Plenty Connect > From your old phone (place): opened a new screen or dialog
+- Settings > Plenty Connect > From your old phone (place) > Search a town, suburb or postcode: **nothing happened**
+- Settings > Plenty Connect > From your old phone (place) > From your old phone (place), Queensland, Australia: opened a new screen or dialog
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:89Ha94DfkW1_7F_se5ON2FU9Xe2yJo7Y1sS9AIT-RSXkowA3RQ", "dev_2tyNeM0Q.", "removed", null], ["s1:Zi2ldpX96c7jlT6SmAhdekL6azZIVrLrNA9w1W6E_plmVw67tys", "dev_wVTx9KZU.", "on", null]], "records": {"weather": {"per_9ym0z41a.": 2}}}
-2 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:NSdRaGbvE1vPu8bZMA-4UoyuUCtd46vVx-3LhZ1-6cnz5fuyaw", "dev_xNEnN8Y5.", "removed", null], ["s1:WaL644-H7yj5SsuWpDJaxnB-3nb6runNEBqNXiyjaduLr5IC6HQ", "dev_kAEPQqEx.", "on", null], ["s1:bHnMstagfpvjBeqvaw2W5zkuFOxm33pXZtej2VDfbV0Xw2XYIXqi-prI_ZXRlMUBIIgtx3_V", "dev_XVlPlqdh.", "on", null]], "records": {"weather": {"per_9c6t09dH.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:NSdRaGbvE1vPu8bZMA-4UoyuUCtd46vVx-3LhZ1-6cnz5fuyaw", "dev_xNEnN8Y5.", "removed", null], ["s1:WaL644-H7yj5SsuWpDJaxnB-3nb6runNEBqNXiyjaduLr5IC6HQ", "dev_kAEPQqEx.", "on", null], ["s1:bHnMstagfpvjBeqvaw2W5zkuFOxm33pXZtej2VDfbV0Xw2XYIXqi-prI_ZXRlMUBIIgtx3_V", "dev_XVlPlqdh.", "removed", "dev_uHZuTisl0TF1"], ["s1:bHnMstagfpvjBeqvaw2W5zkuFOxm33pXZtej2VDfbV0Xw2XYIXqi-prI_ZXRlMUBIIgtx3_V", "dev_uHZuTisl.", "on", null]], "records": {"weather": {"per_9c6t09dH.": 2}}}
+- left and joined again: {"devices": [["s1:NSdRaGbvE1vPu8bZMA-4UoyuUCtd46vVx-3LhZ1-6cnz5fuyaw", "dev_xNEnN8Y5.", "removed", null], ["s1:WaL644-H7yj5SsuWpDJaxnB-3nb6runNEBqNXiyjaduLr5IC6HQ", "dev_kAEPQqEx.", "on", null], ["s1:bHnMstagfpvjBeqvaw2W5zkuFOxm33pXZtej2VDfbV0Xw2XYIXqi-prI_ZXRlMUBIIgtx3_V", "dev_XVlPlqdh.", "removed", "dev_uHZuTisl0TF1"], ["s1:bHnMstagfpvjBeqvaw2W5zkuFOxm33pXZtej2VDfbV0Xw2XYIXqi-prI_ZXRlMUBIIgtx3_V", "dev_uHZuTisl.", "on", null]], "records": {"weather": {"per_9c6t09dH.": 2}}}
+1 problems
 ```
