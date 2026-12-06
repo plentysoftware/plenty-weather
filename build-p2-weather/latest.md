@@ -1,43 +1,15 @@
-# build-p2-weather: failure
+# build-p2-weather: success
 
-- commit: 3bd8f2eb111b45a088be95d0d917bba570e9abfd
+- commit: 97395b20b700e721fed02ed167fe22d1f2bff62a
 - ref: p2-weather
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/47628243861
-- time: 2026-12-06T08:36:59Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/47632192544
+- time: 2026-12-06T09:21:03Z
 
 ## Errors
 ```
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/test/kotlin/org/plentysoftware/weather/RoundTest.kt:23:117 No value passed for parameter 'short'.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/test/kotlin/org/plentysoftware/weather/RoundTest.kt:23:117 No value passed for parameter 'text'.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/test/kotlin/org/plentysoftware/weather/RoundTest.kt:23:117 No value passed for parameter 'source'.
-
-> Task :app:expandFossReleaseArtProfileWildcards
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796546020206.json
-
---
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:compileFossDebugUnitTestKotlin' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: NO_VALUE_FOR_PARAMETER
-       Kotlin compiler error
-         No value passed for parameter 'short'.
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:28 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:28 'static field PROTOCOL_GOOGLE_TALK: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:28 'static field PROTOCOL_QQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:28 'static field PROTOCOL_JABBER: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:171:66 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:40 'val adapterPosition: Int' is deprecated. Deprecated in Java.
@@ -88,13 +60,13 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/sr
 > Task :plenty-apps:commons:bundleLibCompileToJarRelease
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
-> Task :app:compileFossDebugKotlin
+> Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/Bom.kt:214:45 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/PlaceAdder.kt:56:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/RadarPanel.kt:58:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/RadarPanel.kt:142:16 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 
-> Task :app:compileFossReleaseKotlin
+> Task :app:compileFossDebugKotlin
 w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/Bom.kt:214:45 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/PlaceAdder.kt:56:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/RadarPanel.kt:58:13 'lateinit' is unnecessary: definitely initialized in constructors.
@@ -104,39 +76,37 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/or
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
 > Task :app:dexBuilderFossDebug
-> Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:bundleFossDebugClassesToRuntimeJar
+> Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:mergeProjectDexFossDebug
 > Task :app:compileFossReleaseJavaWithJavac
 > Task :app:mergeFossReleaseGeneratedProguardFiles
 > Task :app:compressFossReleaseJavaRes
 > Task :app:mergeFossReleaseJavaResource
 
-> Task :app:compileFossDebugUnitTestKotlin FAILED
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/test/kotlin/org/plentysoftware/weather/RoundTest.kt:23:117 No value passed for parameter 'short'.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/test/kotlin/org/plentysoftware/weather/RoundTest.kt:23:117 No value passed for parameter 'text'.
-e: file:///home/runner/work/plenty-weather/plenty-weather/app/src/test/kotlin/org/plentysoftware/weather/RoundTest.kt:23:117 No value passed for parameter 'source'.
+> Task :app:compileFossDebugUnitTestKotlin
+w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/test/kotlin/org/plentysoftware/weather/WeatherTest.kt:284:35 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Now'.
+w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/test/kotlin/org/plentysoftware/weather/WeatherTest.kt:285:28 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Now'.
 
+> Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressFossDebugUnitTestJavaRes
+> Task :app:extractFossDebugUnitTestJavaRes
 > Task :app:expandFossReleaseArtProfileWildcards
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796546020206.json
+> Task :app:testFossDebugUnitTest
+> Task :app:mergeLibDexFossDebug
+> Task :app:packageFossDebug
+> Task :app:createFossDebugApkListingFileRedirect
+> Task :app:assembleFossDebug
+> Task :app:minifyFossReleaseWithR8
+> Task :app:convertShrunkResourcesToBinaryFossRelease
+> Task :app:compileFossReleaseArtProfile
+> Task :app:optimizeFossReleaseResources
+> Task :app:packageFossRelease
+> Task :app:createFossReleaseApkListingFileRedirect
+> Task :app:assembleFossRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796548654363.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/build/reports/problems/problems-report.html
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':app:compileFossDebugUnitTestKotlin' (registered by plugin 'com.android.internal.application').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: NO_VALUE_FOR_PARAMETER
-       Kotlin compiler error
-         No value passed for parameter 'short'.
-         Location: /home/runner/work/plenty-weather/plenty-weather/app/src/test/kotlin/org/plentysoftware/weather/RoundTest.kt:23
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -144,6 +114,20 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 3m 21s
-127 actionable tasks: 127 executed
+BUILD SUCCESSFUL in 3m 24s
+139 actionable tasks: 139 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+<testsuite name="org.plentysoftware.weather.BomTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.013Z" hostname="runnervm5g69j" time="0.123">
+<testsuite name="org.plentysoftware.weather.CombineTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.145Z" hostname="runnervm5g69j" time="0.079">
+<testsuite name="org.plentysoftware.weather.FormatUnitsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.229Z" hostname="runnervm5g69j" time="0.021">
+<testsuite name="org.plentysoftware.weather.GeoTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.255Z" hostname="runnervm5g69j" time="0.023">
+<testsuite name="org.plentysoftware.weather.MapLinksTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.286Z" hostname="runnervm5g69j" time="0.031">
+<testsuite name="org.plentysoftware.weather.NetTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.324Z" hostname="runnervm5g69j" time="0.009">
+<testsuite name="org.plentysoftware.weather.OpenMeteoTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.339Z" hostname="runnervm5g69j" time="0.031">
+<testsuite name="org.plentysoftware.weather.RadarFeedTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.374Z" hostname="runnervm5g69j" time="0.08">
+<testsuite name="org.plentysoftware.weather.SettingsRulesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.460Z" hostname="runnervm5g69j" time="0.01">
+<testsuite name="org.plentysoftware.weather.ShareAndServerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.474Z" hostname="runnervm5g69j" time="0.028">
+<testsuite name="org.plentysoftware.weather.TodayTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.504Z" hostname="runnervm5g69j" time="0.002">
+<testsuite name="org.plentysoftware.weather.UnitsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.507Z" hostname="runnervm5g69j" time="0.004">
+<testsuite name="org.plentysoftware.weather.WordsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-06T09:19:32.512Z" hostname="runnervm5g69j" time="0.0">
 ```
