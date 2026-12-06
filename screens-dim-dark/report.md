@@ -3,7 +3,7 @@
 ## Problems
 
 None found.
-Screen: dim-dark, 1080x2400
+Screen: dim-dark, 1080x2400, text 1x
 
 
 ## dark (not true black)
@@ -49,136 +49,114 @@ dark (not true black): tab Hourly, tab 2 of 5
 ![dark (not true black): tab Week, tab 3 of 5](shots/012-dark-not-true-black-tab-week-tab-3-of-5.png)  
 dark (not true black): tab Week, tab 3 of 5
 
-![dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain](shots/013-dark-not-true-black-tab-week-tab-3-of-5-today-light-showers-.png)  
-dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain
-
-- dark (not true black): tab Week, tab 3 of 5: opened Today: Light showers, low 75°, high 88°, 92% chance of rain
-
-![dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Cairns](shots/014-dark-not-true-black-tab-week-tab-3-of-5-today-light-showers-.png)  
-dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Cairns
-
-![dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Settings](shots/015-dark-not-true-black-tab-week-tab-3-of-5-today-light-showers-.png)  
-dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Settings
-
-![dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Bohle Plains (changed)](shots/016-dark-not-true-black-tab-week-tab-3-of-5-today-light-showers-.png)  
-dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Bohle Plains (changed)
-
-![dark (not true black): tab Radar, tab 4 of 5](shots/017-dark-not-true-black-tab-radar-tab-4-of-5.png)  
+![dark (not true black): tab Radar, tab 4 of 5](shots/013-dark-not-true-black-tab-radar-tab-4-of-5.png)  
 dark (not true black): tab Radar, tab 4 of 5
 
-![dark (not true black): tab Alerts, tab 5 of 5](shots/018-dark-not-true-black-tab-alerts-tab-5-of-5.png)  
+![dark (not true black): tab Alerts, tab 5 of 5](shots/014-dark-not-true-black-tab-alerts-tab-5-of-5.png)  
 dark (not true black): tab Alerts, tab 5 of 5
 
-![dark (not true black): tab Alerts, tab 5 of 5: STORM](shots/019-dark-not-true-black-tab-alerts-tab-5-of-5-storm.png)  
-dark (not true black): tab Alerts, tab 5 of 5: STORM
-
-- dark (not true black): tab Alerts, tab 5 of 5: opened STORM
-
-![dark (not true black): tab Alerts, tab 5 of 5: STORM > Bohle Plains](shots/020-dark-not-true-black-tab-alerts-tab-5-of-5-storm-bohle-plains.png)  
-dark (not true black): tab Alerts, tab 5 of 5: STORM > Bohle Plains
-
-![dark (not true black): tab Alerts, tab 5 of 5: STORM > Settings](shots/021-dark-not-true-black-tab-alerts-tab-5-of-5-storm-settings.png)  
-dark (not true black): tab Alerts, tab 5 of 5: STORM > Settings
-
-![dark (not true black): tab Alerts, tab 5 of 5: STORM > Cairns (changed)](shots/022-dark-not-true-black-tab-alerts-tab-5-of-5-storm-cairns-chang.png)  
-dark (not true black): tab Alerts, tab 5 of 5: STORM > Cairns (changed)
-
-![dark (not true black): top bar Cairns](shots/023-dark-not-true-black-top-bar-cairns.png)  
+![dark (not true black): top bar Cairns](shots/015-dark-not-true-black-top-bar-cairns.png)  
 dark (not true black): top bar Cairns
 
-![dark (not true black): settings](shots/024-dark-not-true-black-settings.png)  
+![dark (not true black): top bar Bohle Plains](shots/016-dark-not-true-black-top-bar-bohle-plains.png)  
+dark (not true black): top bar Bohle Plains
+
+![dark (not true black): top bar London](shots/017-dark-not-true-black-top-bar-london.png)  
+dark (not true black): top bar London
+
+![dark (not true black): settings](shots/018-dark-not-true-black-settings.png)  
 dark (not true black): settings
 
-![Settings > Plenty Connect](shots/025-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/019-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
-- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen
 
-![Settings > Other ways to sync](shots/026-settings-other-ways-to-sync.png)  
+![Settings > Other ways to sync](shots/020-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
-- Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Other ways to sync: opened a new screen
 
-![Settings > Your data](shots/027-settings-your-data.png)  
+![Settings > Your data](shots/021-settings-your-data.png)  
 Settings > Your data
 
-- Settings > Your data: opened a new screen or dialog
+- Settings > Your data: opened a new screen
 
-![Settings > Recycle bin](shots/028-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/022-settings-recycle-bin.png)  
 Settings > Recycle bin
 
-- Settings > Recycle bin: opened a new screen or dialog
+- Settings > Recycle bin: opened a new screen
 
-![Settings > Places](shots/029-settings-places.png)  
+![Settings > Places](shots/023-settings-places.png)  
 Settings > Places
 
-- Settings > Places: opened a new screen or dialog
+- Settings > Places: opened a new screen
 
-![Settings > Weather sources](shots/030-settings-weather-sources.png)  
+![Settings > Weather sources](shots/024-settings-weather-sources.png)  
 Settings > Weather sources
 
-- Settings > Weather sources: opened a new screen or dialog
+- Settings > Weather sources: opened a new screen
 
-![Settings > Weather units](shots/031-settings-weather-units.png)  
+![Settings > Weather units](shots/025-settings-weather-units.png)  
 Settings > Weather units
 
-- Settings > Weather units: opened a new screen or dialog
+- Settings > Weather units: opened a new screen
 
-![Settings > Today screen](shots/032-settings-today-screen.png)  
+![Settings > Today screen](shots/026-settings-today-screen.png)  
 Settings > Today screen
 
-- Settings > Today screen: opened a new screen or dialog
+- Settings > Today screen: opened a new screen
 
-![Settings > Notifications](shots/033-settings-notifications.png)  
+![Settings > Notifications](shots/027-settings-notifications.png)  
 Settings > Notifications
 
-- Settings > Notifications: opened a new screen or dialog
+- Settings > Notifications: opened a new screen
 
-![Settings > Permissions](shots/034-settings-permissions.png)  
+![Settings > Permissions](shots/028-settings-permissions.png)  
 Settings > Permissions
 
-- Settings > Permissions: opened a new screen or dialog
+- Settings > Permissions: opened a new screen
 
-![Settings > Make it yours](shots/035-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/029-settings-make-it-yours.png)  
 Settings > Make it yours
 
-- Settings > Make it yours: opened a new screen or dialog
+- Settings > Make it yours: opened a new screen
 
-![Settings > Accessibility](shots/036-settings-accessibility.png)  
+![Settings > Accessibility](shots/030-settings-accessibility.png)  
 Settings > Accessibility
 
-- Settings > Accessibility: opened a new screen or dialog
+- Settings > Accessibility: opened a new screen
 
-![Settings > Language and region](shots/037-settings-language-and-region.png)  
+![Settings > Language and region](shots/031-settings-language-and-region.png)  
 Settings > Language and region
 
-- Settings > Language and region: opened a new screen or dialog
+- Settings > Language and region: opened a new screen
 
-![Settings > Format](shots/038-settings-format.png)  
+![Settings > Format](shots/032-settings-format.png)  
 Settings > Format
 
-- Settings > Format: opened a new screen or dialog
+- Settings > Format: opened a new screen
 
-![Settings > Privacy and security](shots/039-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/033-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
-- Settings > Privacy and security: opened a new screen or dialog
+- Settings > Privacy and security: opened a new screen
 
-![Settings > Connection check](shots/040-settings-connection-check.png)  
+![Settings > Connection check](shots/034-settings-connection-check.png)  
 Settings > Connection check
 
-- Settings > Connection check: opened a new screen or dialog
+- Settings > Connection check: opened a dialog
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/041-settings-about.png)  
+![Settings > About](shots/035-settings-about.png)  
 Settings > About
 
-- Settings > About: opened a new screen or dialog
+- Settings > About: opened a new screen
 
 
 ## The icon on the home screen
 
 
-![app drawer](shots/042-app-drawer.png)  
+![app drawer](shots/036-app-drawer.png)  
 app drawer
