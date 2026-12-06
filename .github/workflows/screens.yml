@@ -6,7 +6,7 @@ name: Screens
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'p1-*', 'p2-*']
+    branches: [main, 'p1-*', 'p2-*', 'p3-*']
 concurrency:
   group: screens-${{ github.ref }}
   cancel-in-progress: true

@@ -241,7 +241,9 @@ object WeatherSync {
             if (r["ok"]?.jsonPrimitive?.booleanOrNull == true) {
                 st.edit().putLong("rev_$kind", r["rev"]?.jsonPrimitive?.longOrNull ?: 0).putLong("${kind}_sent", data.optLong("changed")).apply()
             } else if (refused == null) {
-                refused = refusedWords(c, (r["error"] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull)
+                // the server's own words when it gave some (see ConnectProblem), otherwise Weather's for its codes
+                refused = org.plentysoftware.connect.ConnectProblem.of(r, ids.getValue(kind), COLL, "")?.message?.takeIf { it.isNotBlank() }
+                    ?: refusedWords(c, (r["error"] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull)
             }
         }
         refused?.let { throw IllegalStateException(it) }
