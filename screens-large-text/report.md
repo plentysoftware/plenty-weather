@@ -2,7 +2,7 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Places > Search a town, suburb or postcode**
+None found.
 Screen: large-text, 1080x2400, text 1.5x
 
 
@@ -49,19 +49,19 @@ light: tab Hourly, tab 2 of 5
 ![light: tab Week, tab 3 of 5](shots/012-light-tab-week-tab-3-of-5.png)  
 light: tab Week, tab 3 of 5
 
-![light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain](shots/013-light-tab-week-tab-3-of-5-today-light-showers-low-75-high-88.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain
+![light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain](shots/013-light-tab-week-tab-3-of-5-today-light-showers-low-75-high-85.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain
 
-- light: tab Week, tab 3 of 5: opened Today: Light showers, low 75°, high 88°, 92% chance of rain
+- light: tab Week, tab 3 of 5: opened Today: Light showers, low 75°, high 85°, 100% chance of rain
 
-![light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Cairns](shots/014-light-tab-week-tab-3-of-5-today-light-showers-low-75-high-88.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Cairns
+![light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Cairns](shots/014-light-tab-week-tab-3-of-5-today-light-showers-low-75-high-85.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Cairns
 
-![light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Settings](shots/015-light-tab-week-tab-3-of-5-today-light-showers-low-75-high-88.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Settings
+![light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Settings](shots/015-light-tab-week-tab-3-of-5-today-light-showers-low-75-high-85.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Settings
 
-![light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Bohle Plains (changed)](shots/016-light-tab-week-tab-3-of-5-today-light-showers-low-75-high-88.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Bohle Plains (changed)
+![light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Bohle Plains (changed)](shots/016-light-tab-week-tab-3-of-5-today-light-showers-low-75-high-85.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Bohle Plains (changed)
 
 ![light: tab Radar, tab 4 of 5](shots/017-light-tab-radar-tab-4-of-5.png)  
 light: tab Radar, tab 4 of 5
@@ -92,106 +92,104 @@ light: settings
 ![Settings > Plenty Connect](shots/025-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
-- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen
 
 ![Settings > Plenty Connect > Scan the QR code](shots/026-settings-plenty-connect-scan-the-qr-code.png)  
 Settings > Plenty Connect > Scan the QR code
 
-- Settings > Plenty Connect > Scan the QR code: opened a new screen or dialog
+- Settings > Plenty Connect > Scan the QR code: opened a dialog
 
 ![Settings > Plenty Connect > About Scan the QR code](shots/027-settings-plenty-connect-about-scan-the-qr-code.png)  
 Settings > Plenty Connect > About Scan the QR code
 
-- Settings > Plenty Connect > About Scan the QR code: opened a new screen or dialog
+- Settings > Plenty Connect > About Scan the QR code: opened a dialog
 
 ![Settings > Plenty Connect > Paste a join link](shots/028-settings-plenty-connect-paste-a-join-link.png)  
 Settings > Plenty Connect > Paste a join link
 
-- Settings > Plenty Connect > Paste a join link: opened a new screen or dialog
+- Settings > Plenty Connect > Paste a join link: opened a dialog
 
 ![Settings > Other ways to sync](shots/029-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
-- Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Other ways to sync: opened a new screen
 
 ![Settings > Other ways to sync > Sync with your other phone, Off](shots/030-settings-other-ways-to-sync-sync-with-your-other-phone-off.png)  
 Settings > Other ways to sync > Sync with your other phone, Off
 
-- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen or dialog
+- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
 
 ![Settings > Other ways to sync > About Sync with your other phone](shots/031-settings-other-ways-to-sync-about-sync-with-your-other-phone.png)  
 Settings > Other ways to sync > About Sync with your other phone
 
-- Settings > Other ways to sync > About Sync with your other phone: opened a new screen or dialog
+- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
 
 ![Settings > Other ways to sync > Sync through a folder, Off](shots/032-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
 Settings > Other ways to sync > Sync through a folder, Off
 
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen or dialog
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
 
 ![Settings > Other ways to sync > About Sync through a folder](shots/033-settings-other-ways-to-sync-about-sync-through-a-folder.png)  
 Settings > Other ways to sync > About Sync through a folder
 
-- Settings > Other ways to sync > About Sync through a folder: opened a new screen or dialog
+- Settings > Other ways to sync > About Sync through a folder: opened a dialog
 
 ![Settings > Your data](shots/034-settings-your-data.png)  
 Settings > Your data
 
-- Settings > Your data: opened a new screen or dialog
+- Settings > Your data: opened a new screen
 
 ![Settings > Your data > Choose what to export](shots/035-settings-your-data-choose-what-to-export.png)  
 Settings > Your data > Choose what to export
 
-- Settings > Your data > Choose what to export: opened a new screen or dialog
+- Settings > Your data > Choose what to export: opened a dialog
 
 ![Settings > Your data > About Choose what to export](shots/036-settings-your-data-about-choose-what-to-export.png)  
 Settings > Your data > About Choose what to export
 
-- Settings > Your data > About Choose what to export: opened a new screen or dialog
+- Settings > Your data > About Choose what to export: opened a dialog
 
 - Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
 
 ![Settings > Your data > About Choose what to import](shots/037-settings-your-data-about-choose-what-to-import.png)  
 Settings > Your data > About Choose what to import
 
-- Settings > Your data > About Choose what to import: opened a new screen or dialog
+- Settings > Your data > About Choose what to import: opened a dialog
 
 ![Settings > Your data > Move to a new phone](shots/038-settings-your-data-move-to-a-new-phone.png)  
 Settings > Your data > Move to a new phone
 
-- Settings > Your data > Move to a new phone: opened a new screen or dialog
+- Settings > Your data > Move to a new phone: opened a new screen
 
 ![Settings > Your data > About Move to a new phone](shots/039-settings-your-data-about-move-to-a-new-phone.png)  
 Settings > Your data > About Move to a new phone
 
-- Settings > Your data > About Move to a new phone: opened a new screen or dialog
+- Settings > Your data > About Move to a new phone: opened a dialog
 
 ![Settings > Your data > What's stored](shots/040-settings-your-data-what-s-stored.png)  
 Settings > Your data > What's stored
 
-- Settings > Your data > What's stored: opened a new screen or dialog
+- Settings > Your data > What's stored: opened a dialog
 
 ![Settings > Your data > About What's stored](shots/041-settings-your-data-about-what-s-stored.png)  
 Settings > Your data > About What's stored
 
-- Settings > Your data > About What's stored: opened a new screen or dialog
+- Settings > Your data > About What's stored: opened a dialog
 
 ![Settings > Recycle bin](shots/042-settings-recycle-bin.png)  
 Settings > Recycle bin
 
-- Settings > Recycle bin: opened a new screen or dialog
+- Settings > Recycle bin: opened a new screen
 
 ![Settings > Places](shots/043-settings-places.png)  
 Settings > Places
 
-- Settings > Places: opened a new screen or dialog
-
-- Settings > Places > Search a town, suburb or postcode: **nothing happened**
+- Settings > Places: opened a new screen
 
 ![Settings > Places > Bohle Plains, QLD 4817](shots/044-settings-places-bohle-plains-qld-4817.png)  
 Settings > Places > Bohle Plains, QLD 4817
 
-- Settings > Places > Bohle Plains, QLD 4817: opened a new screen or dialog
+- Settings > Places > Bohle Plains, QLD 4817: opened a new screen
 
 
 ## dark (true black)
@@ -237,19 +235,19 @@ dark (true black): tab Hourly, tab 2 of 5
 ![dark (true black): tab Week, tab 3 of 5](shots/056-dark-true-black-tab-week-tab-3-of-5.png)  
 dark (true black): tab Week, tab 3 of 5
 
-![dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain](shots/057-dark-true-black-tab-week-tab-3-of-5-today-light-showers-low-.png)  
-dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain
+![dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain](shots/057-dark-true-black-tab-week-tab-3-of-5-today-light-showers-low-.png)  
+dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain
 
-- dark (true black): tab Week, tab 3 of 5: opened Today: Light showers, low 75°, high 88°, 92% chance of rain
+- dark (true black): tab Week, tab 3 of 5: opened Today: Light showers, low 75°, high 85°, 100% chance of rain
 
-![dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Cairns](shots/058-dark-true-black-tab-week-tab-3-of-5-today-light-showers-low-.png)  
-dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Cairns
+![dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Cairns](shots/058-dark-true-black-tab-week-tab-3-of-5-today-light-showers-low-.png)  
+dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Cairns
 
-![dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Settings](shots/059-dark-true-black-tab-week-tab-3-of-5-today-light-showers-low-.png)  
-dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Settings
+![dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Settings](shots/059-dark-true-black-tab-week-tab-3-of-5-today-light-showers-low-.png)  
+dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Settings
 
-![dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Bohle Plains (changed)](shots/060-dark-true-black-tab-week-tab-3-of-5-today-light-showers-low-.png)  
-dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Bohle Plains (changed)
+![dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Bohle Plains (changed)](shots/060-dark-true-black-tab-week-tab-3-of-5-today-light-showers-low-.png)  
+dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Bohle Plains (changed)
 
 ![dark (true black): tab Radar, tab 4 of 5](shots/061-dark-true-black-tab-radar-tab-4-of-5.png)  
 dark (true black): tab Radar, tab 4 of 5
@@ -280,89 +278,89 @@ dark (true black): settings
 ![Settings > Plenty Connect](shots/069-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
-- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen
 
 ![Settings > Other ways to sync](shots/070-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
-- Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Other ways to sync: opened a new screen
 
 ![Settings > Your data](shots/071-settings-your-data.png)  
 Settings > Your data
 
-- Settings > Your data: opened a new screen or dialog
+- Settings > Your data: opened a new screen
 
 ![Settings > Recycle bin](shots/072-settings-recycle-bin.png)  
 Settings > Recycle bin
 
-- Settings > Recycle bin: opened a new screen or dialog
+- Settings > Recycle bin: opened a new screen
 
 ![Settings > Places](shots/073-settings-places.png)  
 Settings > Places
 
-- Settings > Places: opened a new screen or dialog
+- Settings > Places: opened a new screen
 
 ![Settings > Weather sources](shots/074-settings-weather-sources.png)  
 Settings > Weather sources
 
-- Settings > Weather sources: opened a new screen or dialog
+- Settings > Weather sources: opened a new screen
 
 ![Settings > Weather units](shots/075-settings-weather-units.png)  
 Settings > Weather units
 
-- Settings > Weather units: opened a new screen or dialog
+- Settings > Weather units: opened a new screen
 
 ![Settings > Today screen](shots/076-settings-today-screen.png)  
 Settings > Today screen
 
-- Settings > Today screen: opened a new screen or dialog
+- Settings > Today screen: opened a new screen
 
 ![Settings > Notifications](shots/077-settings-notifications.png)  
 Settings > Notifications
 
-- Settings > Notifications: opened a new screen or dialog
+- Settings > Notifications: opened a new screen
 
 ![Settings > Permissions](shots/078-settings-permissions.png)  
 Settings > Permissions
 
-- Settings > Permissions: opened a new screen or dialog
+- Settings > Permissions: opened a new screen
 
 ![Settings > Make it yours](shots/079-settings-make-it-yours.png)  
 Settings > Make it yours
 
-- Settings > Make it yours: opened a new screen or dialog
+- Settings > Make it yours: opened a new screen
 
 ![Settings > Accessibility](shots/080-settings-accessibility.png)  
 Settings > Accessibility
 
-- Settings > Accessibility: opened a new screen or dialog
+- Settings > Accessibility: opened a new screen
 
 ![Settings > Language and region](shots/081-settings-language-and-region.png)  
 Settings > Language and region
 
-- Settings > Language and region: opened a new screen or dialog
+- Settings > Language and region: opened a new screen
 
 ![Settings > Format](shots/082-settings-format.png)  
 Settings > Format
 
-- Settings > Format: opened a new screen or dialog
+- Settings > Format: opened a new screen
 
 ![Settings > Privacy and security](shots/083-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
-- Settings > Privacy and security: opened a new screen or dialog
+- Settings > Privacy and security: opened a new screen
 
 ![Settings > Connection check](shots/084-settings-connection-check.png)  
 Settings > Connection check
 
-- Settings > Connection check: opened a new screen or dialog
+- Settings > Connection check: opened a dialog
 
 - Settings > Help: opened another app (com.android.chrome)
 
 ![Settings > About](shots/085-settings-about.png)  
 Settings > About
 
-- Settings > About: opened a new screen or dialog
+- Settings > About: opened a new screen
 
 
 ## The icon on the home screen
