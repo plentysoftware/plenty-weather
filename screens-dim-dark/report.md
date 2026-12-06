@@ -37,101 +37,107 @@ dark (not true black): main screen: Warning: Severe Thunderstorm Warning for Tow
 ![dark (not true black): main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Settings](shots/008-dark-not-true-black-main-screen-warning-severe-thunderstorm-.png)  
 dark (not true black): main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Settings
 
-![dark (not true black): main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > STORM (changed)](shots/009-dark-not-true-black-main-screen-warning-severe-thunderstorm-.png)  
-dark (not true black): main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > STORM (changed)
+![dark (not true black): main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Cairns (changed)](shots/009-dark-not-true-black-main-screen-warning-severe-thunderstorm-.png)  
+dark (not true black): main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Cairns (changed)
 
 ![dark (not true black): tab Today, tab 1 of 5](shots/010-dark-not-true-black-tab-today-tab-1-of-5.png)  
 dark (not true black): tab Today, tab 1 of 5
 
-![dark (not true black): tab Today, tab 1 of 5: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.](shots/011-dark-not-true-black-tab-today-tab-1-of-5-warning-severe-thun.png)  
-dark (not true black): tab Today, tab 1 of 5: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
-
-- dark (not true black): tab Today, tab 1 of 5: opened Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
-
-![dark (not true black): tab Today, tab 1 of 5: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Bohle Plains](shots/012-dark-not-true-black-tab-today-tab-1-of-5-warning-severe-thun.png)  
-dark (not true black): tab Today, tab 1 of 5: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Bohle Plains
-
-![dark (not true black): tab Today, tab 1 of 5: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Settings](shots/013-dark-not-true-black-tab-today-tab-1-of-5-warning-severe-thun.png)  
-dark (not true black): tab Today, tab 1 of 5: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Settings
-
-![dark (not true black): tab Today, tab 1 of 5: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > STORM (changed)](shots/014-dark-not-true-black-tab-today-tab-1-of-5-warning-severe-thun.png)  
-dark (not true black): tab Today, tab 1 of 5: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > STORM (changed)
-
-![dark (not true black): tab Hourly, tab 2 of 5](shots/015-dark-not-true-black-tab-hourly-tab-2-of-5.png)  
+![dark (not true black): tab Hourly, tab 2 of 5](shots/011-dark-not-true-black-tab-hourly-tab-2-of-5.png)  
 dark (not true black): tab Hourly, tab 2 of 5
 
-![dark (not true black): tab Week, tab 3 of 5](shots/016-dark-not-true-black-tab-week-tab-3-of-5.png)  
+![dark (not true black): tab Week, tab 3 of 5](shots/012-dark-not-true-black-tab-week-tab-3-of-5.png)  
 dark (not true black): tab Week, tab 3 of 5
 
-![dark (not true black): tab Week, tab 3 of 5: Monday 7 December: Storms, low 75°, high 91°, 70% chance of rain](shots/017-dark-not-true-black-tab-week-tab-3-of-5-monday-7-december-st.png)  
-dark (not true black): tab Week, tab 3 of 5: Monday 7 December: Storms, low 75°, high 91°, 70% chance of rain
+![dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain](shots/013-dark-not-true-black-tab-week-tab-3-of-5-today-light-showers-.png)  
+dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain
 
-- dark (not true black): tab Week, tab 3 of 5: opened Monday 7 December: Storms, low 75°, high 91°, 70% chance of rain
+- dark (not true black): tab Week, tab 3 of 5: opened Today: Light showers, low 75°, high 88°, 92% chance of rain
 
-![dark (not true black): tab Week, tab 3 of 5: Monday 7 December: Storms, low 75°, high 91°, 70% chance of rain > Bohle Plains](shots/018-dark-not-true-black-tab-week-tab-3-of-5-monday-7-december-st.png)  
-dark (not true black): tab Week, tab 3 of 5: Monday 7 December: Storms, low 75°, high 91°, 70% chance of rain > Bohle Plains
+![dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Cairns](shots/014-dark-not-true-black-tab-week-tab-3-of-5-today-light-showers-.png)  
+dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Cairns
 
-![dark (not true black): tab Week, tab 3 of 5: Monday 7 December: Storms, low 75°, high 91°, 70% chance of rain > Settings](shots/019-dark-not-true-black-tab-week-tab-3-of-5-monday-7-december-st.png)  
-dark (not true black): tab Week, tab 3 of 5: Monday 7 December: Storms, low 75°, high 91°, 70% chance of rain > Settings
+![dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Settings](shots/015-dark-not-true-black-tab-week-tab-3-of-5-today-light-showers-.png)  
+dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Settings
 
-![dark (not true black): tab Week, tab 3 of 5: Monday 7 December: Storms, low 75°, high 91°, 70% chance of rain > Today: Mostly sunny, low 74°, high 90°, 30% chance of rain (changed)](shots/020-dark-not-true-black-tab-week-tab-3-of-5-monday-7-december-st.png)  
-dark (not true black): tab Week, tab 3 of 5: Monday 7 December: Storms, low 75°, high 91°, 70% chance of rain > Today: Mostly sunny, low 74°, high 90°, 30% chance of rain (changed)
+![dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Bohle Plains (changed)](shots/016-dark-not-true-black-tab-week-tab-3-of-5-today-light-showers-.png)  
+dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 88°, 92% chance of rain > Bohle Plains (changed)
 
-![dark (not true black): tab Radar, tab 4 of 5](shots/021-dark-not-true-black-tab-radar-tab-4-of-5.png)  
+![dark (not true black): tab Radar, tab 4 of 5](shots/017-dark-not-true-black-tab-radar-tab-4-of-5.png)  
 dark (not true black): tab Radar, tab 4 of 5
 
-![dark (not true black): tab Alerts, tab 5 of 5](shots/022-dark-not-true-black-tab-alerts-tab-5-of-5.png)  
+![dark (not true black): tab Alerts, tab 5 of 5](shots/018-dark-not-true-black-tab-alerts-tab-5-of-5.png)  
 dark (not true black): tab Alerts, tab 5 of 5
 
-![dark (not true black): tab Alerts, tab 5 of 5: STORM](shots/023-dark-not-true-black-tab-alerts-tab-5-of-5-storm.png)  
+![dark (not true black): tab Alerts, tab 5 of 5: STORM](shots/019-dark-not-true-black-tab-alerts-tab-5-of-5-storm.png)  
 dark (not true black): tab Alerts, tab 5 of 5: STORM
 
 - dark (not true black): tab Alerts, tab 5 of 5: opened STORM
 
-![dark (not true black): tab Alerts, tab 5 of 5: STORM > Bohle Plains](shots/024-dark-not-true-black-tab-alerts-tab-5-of-5-storm-bohle-plains.png)  
+![dark (not true black): tab Alerts, tab 5 of 5: STORM > Bohle Plains](shots/020-dark-not-true-black-tab-alerts-tab-5-of-5-storm-bohle-plains.png)  
 dark (not true black): tab Alerts, tab 5 of 5: STORM > Bohle Plains
 
-![dark (not true black): tab Alerts, tab 5 of 5: STORM > Settings](shots/025-dark-not-true-black-tab-alerts-tab-5-of-5-storm-settings.png)  
+![dark (not true black): tab Alerts, tab 5 of 5: STORM > Settings](shots/021-dark-not-true-black-tab-alerts-tab-5-of-5-storm-settings.png)  
 dark (not true black): tab Alerts, tab 5 of 5: STORM > Settings
 
-![dark (not true black): tab Alerts, tab 5 of 5: STORM > STORM (changed)](shots/026-dark-not-true-black-tab-alerts-tab-5-of-5-storm-storm-change.png)  
-dark (not true black): tab Alerts, tab 5 of 5: STORM > STORM (changed)
+![dark (not true black): tab Alerts, tab 5 of 5: STORM > Cairns (changed)](shots/022-dark-not-true-black-tab-alerts-tab-5-of-5-storm-cairns-chang.png)  
+dark (not true black): tab Alerts, tab 5 of 5: STORM > Cairns (changed)
 
-![dark (not true black): top bar Bohle Plains](shots/027-dark-not-true-black-top-bar-bohle-plains.png)  
-dark (not true black): top bar Bohle Plains
+![dark (not true black): top bar Cairns](shots/023-dark-not-true-black-top-bar-cairns.png)  
+dark (not true black): top bar Cairns
 
-![dark (not true black): settings](shots/028-dark-not-true-black-settings.png)  
+![dark (not true black): settings](shots/024-dark-not-true-black-settings.png)  
 dark (not true black): settings
 
-![Settings > Plenty Connect, Not connected](shots/029-settings-plenty-connect-not-connected.png)  
-Settings > Plenty Connect, Not connected
+![Settings > Plenty Connect](shots/025-settings-plenty-connect.png)  
+Settings > Plenty Connect
 
-- Settings > Plenty Connect, Not connected: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Places, 3 places](shots/030-settings-places-3-places.png)  
-Settings > Places, 3 places
+![Settings > Other ways to sync](shots/026-settings-other-ways-to-sync.png)  
+Settings > Other ways to sync
 
-- Settings > Places, 3 places: opened a new screen or dialog
+- Settings > Other ways to sync: opened a new screen or dialog
 
-![Settings > Weather sources, BOM](shots/031-settings-weather-sources-bom.png)  
-Settings > Weather sources, BOM
+![Settings > Your data](shots/027-settings-your-data.png)  
+Settings > Your data
 
-- Settings > Weather sources, BOM: opened a new screen or dialog
+- Settings > Your data: opened a new screen or dialog
 
-![Settings > Weather units, °F, mph, in](shots/032-settings-weather-units-f-mph-in.png)  
-Settings > Weather units, °F, mph, in
+![Settings > Recycle bin](shots/028-settings-recycle-bin.png)  
+Settings > Recycle bin
 
-- Settings > Weather units, °F, mph, in: opened a new screen or dialog
+- Settings > Recycle bin: opened a new screen or dialog
 
-![Settings > Today screen, 12 tiles](shots/033-settings-today-screen-12-tiles.png)  
-Settings > Today screen, 12 tiles
+![Settings > Places](shots/029-settings-places.png)  
+Settings > Places
 
-- Settings > Today screen, 12 tiles: opened a new screen or dialog
+- Settings > Places: opened a new screen or dialog
 
-![Settings > Widgets, None yet](shots/034-settings-widgets-none-yet.png)  
-Settings > Widgets, None yet
+![Settings > Weather sources](shots/030-settings-weather-sources.png)  
+Settings > Weather sources
 
-- Settings > Widgets, None yet: opened a new screen or dialog
+- Settings > Weather sources: opened a new screen or dialog
+
+![Settings > Weather units](shots/031-settings-weather-units.png)  
+Settings > Weather units
+
+- Settings > Weather units: opened a new screen or dialog
+
+![Settings > Today screen](shots/032-settings-today-screen.png)  
+Settings > Today screen
+
+- Settings > Today screen: opened a new screen or dialog
+
+![Settings > Notifications](shots/033-settings-notifications.png)  
+Settings > Notifications
+
+- Settings > Notifications: opened a new screen or dialog
+
+![Settings > Permissions](shots/034-settings-permissions.png)  
+Settings > Permissions
+
+- Settings > Permissions: opened a new screen or dialog
 
 ![Settings > Make it yours](shots/035-settings-make-it-yours.png)  
 Settings > Make it yours
@@ -148,54 +154,24 @@ Settings > Language and region
 
 - Settings > Language and region: opened a new screen or dialog
 
-![Settings > Notification settings, Warnings on](shots/038-settings-notification-settings-warnings-on.png)  
-Settings > Notification settings, Warnings on
+![Settings > Format](shots/038-settings-format.png)  
+Settings > Format
 
-- Settings > Notification settings, Warnings on: opened a new screen or dialog
+- Settings > Format: opened a new screen or dialog
 
-![Settings > Your data](shots/039-settings-your-data.png)  
-Settings > Your data
-
-- Settings > Your data: opened a new screen or dialog
-
-![Settings > Recycle bin](shots/040-settings-recycle-bin.png)  
-Settings > Recycle bin
-
-- Settings > Recycle bin: opened a new screen or dialog
-
-![Settings > About Recycle bin](shots/041-settings-about-recycle-bin.png)  
-Settings > About Recycle bin
-
-- Settings > About Recycle bin: opened a new screen or dialog
-
-![Settings > Privacy and security](shots/042-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/039-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen or dialog
 
-![Settings > Permissions, 3 of 5 on](shots/043-settings-permissions-3-of-5-on.png)  
-Settings > Permissions, 3 of 5 on
-
-- Settings > Permissions, 3 of 5 on: opened a new screen or dialog
-
-![Settings > Advanced](shots/044-settings-advanced.png)  
-Settings > Advanced
-
-- Settings > Advanced: opened a new screen or dialog
-
-![Settings > Connection check](shots/045-settings-connection-check.png)  
+![Settings > Connection check](shots/040-settings-connection-check.png)  
 Settings > Connection check
 
 - Settings > Connection check: opened a new screen or dialog
 
-![Settings > About Connection check](shots/046-settings-about-connection-check.png)  
-Settings > About Connection check
-
-- Settings > About Connection check: opened a new screen or dialog
-
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/047-settings-about.png)  
+![Settings > About](shots/041-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen or dialog
@@ -204,5 +180,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/048-app-drawer.png)  
+![app drawer](shots/042-app-drawer.png)  
 app drawer
