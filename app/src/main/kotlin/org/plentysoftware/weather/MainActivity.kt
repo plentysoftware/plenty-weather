@@ -722,10 +722,11 @@ class MainActivity : WeatherBaseActivity() {
             val on = id == hourlyMetric
             chips.addView(PlentyUi.text(this, label, 0.85f, if (on) PlentyTheme.onColor(PlentyTheme.buttonColor(this)) else ink, bold = on).apply {
                 // looks 36dp tall, takes taps over 48dp
-                minHeight = dp(48); gravity = Gravity.CENTER; setPadding(dp(12), 0, dp(12), 0)
+                // the background first: an inset background brings its own padding, which would take the words' room
                 background = android.graphics.drawable.InsetDrawable(
                     PlentyUi.rounded(this@MainActivity, if (on) PlentyTheme.buttonColor(this@MainActivity) else PlentyTheme.mix(card, ink, 0.07f), 18), 0, dp(6), 0, dp(6),
                 )
+                minHeight = dp(48); gravity = Gravity.CENTER; setPadding(dp(14), 0, dp(14), 0)
                 setOnClickListener { hourlyMetric = id; draw() }
                 contentDescription = label
                 isSelected = on
