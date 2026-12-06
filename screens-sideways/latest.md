@@ -1,133 +1,133 @@
 # screens-sideways: success
 
-- commit: 97395b20b700e721fed02ed167fe22d1f2bff62a
+- commit: eba4378bd18bf1d7c82532783d1eee03fb2566f5
 - ref: main
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/47641773383
-- time: 2026-12-06T12:33:05Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/47689563721
+- time: 2026-12-06T20:20:11Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Notifications > About Notification settings: opened a new screen or dialog
-- Settings > Permissions: opened a new screen or dialog
-- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Notifications: opened a new screen or dialog
-- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Camera: opened a new screen or dialog
-- Settings > Permissions > Location, Allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Location: opened a new screen or dialog
-- Settings > Permissions > Through Do Not Disturb, Not allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Through Do Not Disturb: opened a new screen or dialog
-- Settings > Permissions > Battery, Not allowed: opened another app (com.android.settings)
-- Settings > Permissions > About Battery: opened a new screen or dialog
-- Settings > Permissions > Internet, Allowed: opened a new screen or dialog
-- Settings > Permissions > About Internet: opened a new screen or dialog
-- Settings > Permissions > App permissions: opened another app (com.android.settings)
-- Settings > Permissions > About App permissions: opened a new screen or dialog
-- Settings > Make it yours: opened a new screen or dialog
-- Settings > Make it yours > Light or dark, Follow phone: opened a new screen or dialog
-- Settings > Make it yours > About Light or dark: opened a new screen or dialog
-- Settings > Make it yours > Style, Plenty: opened a new screen or dialog
-- Settings > Make it yours > About Style: opened a new screen or dialog
-- Settings > Make it yours > True black in dark mode: changed something on the page
-- Settings > Make it yours > About True black in dark mode: opened a new screen or dialog
-- Settings > Make it yours > Use the Plenty Apps colours: changed something on the page
-- Settings > Make it yours > About Use the Plenty Apps colours: opened a new screen or dialog
-- Settings > Make it yours > Accent colour, Yellow #F5B82E: opened a new screen or dialog
-- Settings > Make it yours > About Accent colour: opened a new screen or dialog
-- Settings > Make it yours > Theme colour, Blue #1D5FA6: opened a new screen or dialog
-- Settings > Make it yours > About Theme colour: opened a new screen or dialog
-- Settings > Make it yours > Corners, Round: opened a new screen or dialog
-- Settings > Make it yours > About Corners: opened a new screen or dialog
-- Settings > Make it yours > Spacing, Normal: opened a new screen or dialog
-- Settings > Make it yours > About Spacing: opened a new screen or dialog
-- Settings > Make it yours > Names under the tabs, Always: opened a new screen or dialog
-- Settings > Make it yours > About Names under the tabs: opened a new screen or dialog
-- Settings > Make it yours > Widgets: opened a new screen or dialog
-- Settings > Accessibility: opened a new screen or dialog
-- Settings > Accessibility > Bold text: changed something on the page
-- Settings > Accessibility > About Bold text: opened a new screen or dialog
-- Settings > Accessibility > High contrast: changed something on the page
-- Settings > Accessibility > About High contrast: opened a new screen or dialog
-- Settings > Accessibility > Easier reading spacing: changed something on the page
-- Settings > Accessibility > About Easier reading spacing: opened a new screen or dialog
-- Settings > Accessibility > Show ticks on switches: changed something on the page
-- Settings > Accessibility > About Show ticks on switches: opened a new screen or dialog
-- Settings > Accessibility > Bigger buttons: changed something on the page
-- Settings > Accessibility > About Bigger buttons: opened a new screen or dialog
-- Settings > Accessibility > No swiping: changed something on the page
-- Settings > Accessibility > About No swiping: opened a new screen or dialog
-- Settings > Accessibility > Less motion: changed something on the page
-- Settings > Accessibility > About Less motion: opened a new screen or dialog
-- Settings > Accessibility > Messages stay longer: changed something on the page
-- Settings > Accessibility > About Messages stay longer: opened a new screen or dialog
-- Settings > Accessibility > Phone's accessibility settings: opened another app (com.android.settings)
-- Settings > Language and region: opened a new screen or dialog
-- Settings > Language and region > Language, English: opened a new screen or dialog
-- Settings > Language and region > About Language: opened a new screen or dialog
-- Settings > Language and region > Region, As the phone: United States: opened a new screen or dialog
-- Settings > Language and region > About Region: opened a new screen or dialog
-- Settings > Language and region > Format: opened a new screen or dialog
-- Settings > Format: opened a new screen or dialog
-- Settings > Format > Units, Region default: Imperial: opened a new screen or dialog
-- Settings > Format > About Units: opened a new screen or dialog
-- Settings > Format > Temperature, Region default: Fahrenheit (°F): opened a new screen or dialog
-- Settings > Format > About Temperature: opened a new screen or dialog
-- Settings > Format > Currency, Region default: US Dollar (USD): opened a new screen or dialog
-- Settings > Format > About Currency: opened a new screen or dialog
-- Settings > Format > Date format, Region default: 12/06/2026: opened a new screen or dialog
-- Settings > Format > About Date format: opened a new screen or dialog
-- Settings > Format > Time format, Region default: 12-hour: opened a new screen or dialog
-- Settings > Format > About Time format: opened a new screen or dialog
-- Settings > Format > First day of the week, Region default: Sunday: opened a new screen or dialog
-- Settings > Format > About First day of the week: opened a new screen or dialog
-- Settings > Privacy and security: opened a new screen or dialog
-- Settings > Privacy and security > App lock, Off: opened a new screen or dialog
-- Settings > Privacy and security > About App lock: opened a new screen or dialog
-- Settings > Privacy and security > Hide from screenshots: changed something on the page
-- Settings > Privacy and security > About Hide from screenshots: opened a new screen or dialog
-- Settings > Privacy and security > Share today's forecast: changed something on the page
-- Settings > Privacy and security > About Share today's forecast: opened a new screen or dialog
-- Settings > Connection check: opened a new screen or dialog
-- Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen or dialog
-- Settings > About > Version, 0.20.0 (3): **nothing happened**
-- Settings > About > About Version: opened a new screen or dialog
-- Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
-- Settings > About > What's new: opened another app (com.android.chrome)
-- Settings > About > Fossify: opened another app (com.android.chrome)
-- Settings > About > About Fossify: opened a new screen or dialog
-- Settings > About > Forecasts, observations, warnings and radar pictures: Bureau of Meteorology, for personal use: **nothing happened**
-- Settings > About > Models, air quality and place search: Open-Meteo (CC BY 4.0): opened another app (com.android.chrome)
-- Settings > About > The map for picking a place: OpenStreetMap contributors, shown with osmdroid (Apache-2.0): opened another app (com.android.chrome)
-- Settings > About > How to read BOM's data: Socket Weather by Chris Horner (Apache-2.0): opened another app (com.android.chrome)
-- Settings > About > Weather requests: OkHttp by Square (Apache-2.0): opened another app (com.android.chrome)
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:64 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:68:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:88:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:242:34 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:261:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/FingerprintTab.kt:22:35 'constructor(): Handler' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:20:37 'constructor(): Handler' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:232:23 'val adapterPosition: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/RenamePatternTab.kt:135:24 Java type mismatch: inferred type is 'Date?', but 'Date' was expected.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:218:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:590:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:436:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+
+> Task :plenty-apps:commons:compileDebugJavaWithJavac
+> Task :plenty-apps:commons:compressDebugJavaRes
+> Task :plenty-apps:commons:bundleLibCompileToJarDebug
+> Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
+
+> Task :app:compileFossDebugKotlin
+w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/Bom.kt:214:45 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
+w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/PlaceAdder.kt:56:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/RadarPanel.kt:58:13 'lateinit' is unnecessary: definitely initialized in constructors.
+w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/RadarPanel.kt:142:16 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+
+> Task :app:compileFossDebugJavaWithJavac
+> Task :app:compressFossDebugJavaRes
+> Task :app:mergeFossDebugJavaResource
+> Task :app:dexBuilderFossDebug
+> Task :app:mergeProjectDexFossDebug
+> Task :app:mergeLibDexFossDebug
+> Task :app:packageFossDebug
+> Task :app:createFossDebugApkListingFileRedirect
+> Task :app:assembleFossDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796585119685.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 9s
+62 actionable tasks: 62 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+Screen: sideways, 2400x1080, text 1x
+
+## light
+
+- test data from tools/screens_seed.sh: added
+- Settings > Plenty Connect: opened a new screen
+- Settings > Plenty Connect > Scan the QR code: opened a dialog
+- Settings > Plenty Connect > About Scan the QR code: opened a dialog
+- Settings > Plenty Connect > Paste a join link: opened a dialog
+- Settings > Other ways to sync: opened a new screen
+- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
+- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
+- Settings > Other ways to sync > About Sync through a folder: opened a dialog
+- Settings > Your data: opened a new screen
+- Settings > Your data > Choose what to export: opened a dialog
+- Settings > Your data > About Choose what to export: opened a dialog
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+- Settings > Your data > About Choose what to import: opened a dialog
+- Settings > Your data > Move to a new phone: opened a new screen
+- Settings > Your data > About Move to a new phone: opened a dialog
+- Settings > Your data > What's stored: opened a dialog
+- Settings > Your data > About What's stored: opened a dialog
+- Settings > Recycle bin: opened a new screen
+- Settings > Places: opened a new screen
+- Settings > Places > Bohle Plains, QLD 4817: opened a new screen
 
 ## dark (true black)
 
 - test data from tools/screens_seed.sh: added
-- Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Other ways to sync: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Recycle bin: opened a new screen or dialog
-- Settings > Places: opened a new screen or dialog
-- Settings > Weather sources: opened a new screen or dialog
-- Settings > Weather units: opened a new screen or dialog
-- Settings > Today screen: opened a new screen or dialog
-- Settings > Notifications: opened a new screen or dialog
-- Settings > Permissions: opened a new screen or dialog
-- Settings > Make it yours: opened a new screen or dialog
-- Settings > Accessibility: opened a new screen or dialog
-- Settings > Language and region: opened a new screen or dialog
-- Settings > Format: opened a new screen or dialog
-- Settings > Privacy and security: opened a new screen or dialog
-- Settings > Connection check: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen
+- Settings > Other ways to sync: opened a new screen
+- Settings > Your data: opened a new screen
+- Settings > Recycle bin: opened a new screen
+- Settings > Places: opened a new screen
+- Settings > Weather sources: opened a new screen
+- Settings > Weather units: opened a new screen
+- Settings > Today screen: opened a new screen
+- Settings > Notifications: opened a new screen
+- Settings > Permissions: opened a new screen
+- Settings > Make it yours: opened a new screen
+- Settings > Accessibility: opened a new screen
+- Settings > Language and region: opened a new screen
+- Settings > Format: opened a new screen
+- Settings > Privacy and security: opened a new screen
+- Settings > Connection check: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen or dialog
+- Settings > About: opened a new screen
 
 ## The icon on the home screen
 
-10 problems
+0 problems
 ```
