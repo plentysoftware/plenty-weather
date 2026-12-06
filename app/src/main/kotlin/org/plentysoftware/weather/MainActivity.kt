@@ -368,14 +368,20 @@ class MainActivity : WeatherBaseActivity() {
     private fun dots(on: Int) = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER
-        setPadding(0, dp(10), 0, 0)
+        setPadding(0, dp(2), 0, 0)
         places.forEachIndexed { i, p ->
             val sel = i == prefs.selected
-            addView(View(this@MainActivity).apply {
-                background = PlentyUi.rounded(this@MainActivity, if (sel) on else PlentyTheme.mix(on, PlentyTheme.shownBarColor(this@MainActivity), 0.55f), 3)
-                contentDescription = "${p.name}${if (sel) ", showing" else ""}"
+            // the dot is small, but what's tapped is at least 24 by 24 (WCAG 2.2 target size)
+            addView(FrameLayout(this@MainActivity).apply {
+                addView(View(this@MainActivity).apply {
+                    background = PlentyUi.rounded(this@MainActivity, if (sel) on else PlentyTheme.mix(on, PlentyTheme.shownBarColor(this@MainActivity), 0.55f), 3)
+                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                }, FrameLayout.LayoutParams(dp(if (sel) 18 else 7), dp(7), Gravity.CENTER))
+                contentDescription = p.name
+                isSelected = sel
+                ViewCompat.setStateDescription(this, if (sel) getString(R.string.w_showing) else null)
                 setOnClickListener { prefs.selected = i; openDay = 0; weather = WeatherRepo.cached(this@MainActivity, p); draw(); load(false) }
-            }, LinearLayout.LayoutParams(dp(if (sel) 18 else 7), dp(7)).apply { marginStart = dp(3); marginEnd = dp(3) })
+            }, LinearLayout.LayoutParams(dp(if (sel) 28 else 24), dp(24)))
         }
     }
 
@@ -432,8 +438,8 @@ class MainActivity : WeatherBaseActivity() {
         gravity = Gravity.CENTER_VERTICAL
         addView(PlentyUi.text(this@MainActivity, title, 0.95f, ink, bold = true), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         if (action != null) addView(PlentyUi.text(this@MainActivity, action, 0.9f, accent, bold = true).apply {
-            minHeight = dp(40); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, 0, 0)
-            setOnClickListener { onAction?.invoke() }
+            minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL; setPadding(dp(8), 0, 0, 0)
+            if (onAction != null) setOnClickListener { onAction() } else importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         })
     }
 
@@ -715,10 +721,15 @@ class MainActivity : WeatherBaseActivity() {
         listOf("temp" to "Temp and rain", "wind" to "Wind", "uv" to "UV", "humidity" to "Humidity", "feels" to "Feels like").forEach { (id, label) ->
             val on = id == hourlyMetric
             chips.addView(PlentyUi.text(this, label, 0.85f, if (on) PlentyTheme.onColor(PlentyTheme.buttonColor(this)) else ink, bold = on).apply {
-                minHeight = dp(36); gravity = Gravity.CENTER; setPadding(dp(12), 0, dp(12), 0)
-                background = PlentyUi.rounded(this@MainActivity, if (on) PlentyTheme.buttonColor(this@MainActivity) else PlentyTheme.mix(card, ink, 0.07f), 18)
+                // looks 36dp tall, takes taps over 48dp
+                minHeight = dp(48); gravity = Gravity.CENTER; setPadding(dp(12), 0, dp(12), 0)
+                background = android.graphics.drawable.InsetDrawable(
+                    PlentyUi.rounded(this@MainActivity, if (on) PlentyTheme.buttonColor(this@MainActivity) else PlentyTheme.mix(card, ink, 0.07f), 18), 0, dp(6), 0, dp(6),
+                )
                 setOnClickListener { hourlyMetric = id; draw() }
-                contentDescription = "$label chart" + if (on) ", showing" else ""
+                contentDescription = label
+                isSelected = on
+                ViewCompat.setStateDescription(this, if (on) getString(R.string.w_showing) else null)
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(6) })
         }
         b.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(chips) })
@@ -753,6 +764,8 @@ class MainActivity : WeatherBaseActivity() {
             b.addView(row)
             if (i == openDay) b.addView(dayDetail(d))
             b.setOnClickListener { openDay = if (openDay == i) -1 else i; draw() }
+            // a screen reader hears whether the day is open
+            ViewCompat.setStateDescription(b, getString(if (i == openDay) R.string.w_day_open else R.string.w_day_closed))
             gap(col, b, 8)
         }
         if (w.days.any { it.source == "Models" }) gap(col, PlentyUi.text(this, getString(R.string.w_week_note), 0.8f, muted).apply { gravity = Gravity.CENTER }, 14)
@@ -830,7 +843,7 @@ class MainActivity : WeatherBaseActivity() {
         }
         val n = box()
         n.addView(heading(getString(R.string.w_notify_title), getString(R.string.w_change)) {
-            startActivity(Intent(this, WeatherSettingsActivity::class.java).putExtra(WeatherSettingsActivity.EXTRA_PAGE, WeatherSettingsActivity.NOTIFY))
+            org.plentysoftware.settings.PlentySettingsScreen.open(this, WeatherSettingsActivity::class.java, WeatherSettingsActivity.NOTIFY)
         })
         n.addView(PlentyUi.text(this, listOfNotNull(
             if (prefs.notifyWarnings) "Warnings for your places" else null,
@@ -856,7 +869,7 @@ class MainActivity : WeatherBaseActivity() {
         b.addView(PlentyUi.text(this, listOfNotNull(wr.issued?.let { "Issued ${Words.weekday(it, zone)} ${Words.time(this, it, zone)}" }, wr.expires?.let { "until ${Words.weekday(it, zone)} ${Words.time(this, it, zone)}" }).joinToString(" · "), 0.82f, muted))
         val body = PlentyUi.text(this, "", 0.9f, ink).apply { setPadding(0, dp(10), 0, 0); setLineSpacing(0f, 1.15f); visibility = View.GONE }
         b.addView(body)
-        val more = PlentyUi.text(this, getString(R.string.w_read_warning), 0.9f, accent, bold = true).apply { minHeight = dp(40); gravity = Gravity.CENTER_VERTICAL }
+        val more = PlentyUi.text(this, getString(R.string.w_read_warning), 0.9f, accent, bold = true).apply { minHeight = dp(48); gravity = Gravity.CENTER_VERTICAL }
         b.addView(more)
         fun showText(t: String?) {
             body.text = t ?: getString(R.string.w_warning_text_failed)

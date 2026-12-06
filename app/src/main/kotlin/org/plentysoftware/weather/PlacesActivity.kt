@@ -8,12 +8,10 @@ import android.text.InputType
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
-import androidx.appcompat.app.AlertDialog
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.setNavigationBarAppearance
@@ -26,7 +24,9 @@ import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.MapEventsOverlay
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyDialogs
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.PlentyAlertBuilder
+import org.plentysoftware.ui.PlentyListItem
+import org.plentysoftware.ui.PlentyMenu
 import org.plentysoftware.ui.steps
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
@@ -98,9 +98,8 @@ class PlacesActivity : WeatherBaseActivity() {
                     WeatherPrefs(this).selected = i
                     finish()
                 }
-                if (i > 0) r.addView(small(R.drawable.w_ic_up, "Move ${p.name} up") { Places.move(this, i, i - 1); fixSelected(); draw() })
-                if (i < places.size - 1) r.addView(small(R.drawable.w_ic_down, "Move ${p.name} down") { Places.move(this, i, i + 1); fixSelected(); draw() })
-                r.addView(small(org.fossify.commons.R.drawable.ic_delete_vector, "Remove ${p.name}") { remove(p) })
+                // one ⋮ per place (Share, Move up, Move down, Remove): room for long names at every text size
+                r.addView(small(org.fossify.commons.R.drawable.ic_three_dots_vector, getString(R.string.w_place_menu, p.name)) { v -> placeMenu(v, p, i, places.size) })
                 box.addView(r)
             }
             list.addView(box)
@@ -158,8 +157,19 @@ class PlacesActivity : WeatherBaseActivity() {
         return r
     }
 
-    private fun small(icon: Int, description: String, onClick: () -> Unit) =
-        PlentyUi.iconButton(this, icon, description, muted) { onClick() }
+    private fun small(icon: Int, description: String, onClick: (View) -> Unit) =
+        PlentyUi.iconButton(this, icon, description, muted) { onClick(it) }
+
+    /** A place's ⋮ menu, in the Plenty menu look. */
+    private fun placeMenu(anchor: View, p: Place, i: Int, count: Int) {
+        val items = listOfNotNull(
+            PlentyListItem(getString(R.string.w_share_place), getString(R.string.w_share_place_info), icon = org.fossify.commons.R.drawable.ic_share_vector) { PlaceShare.send(this, p) },
+            if (i > 0) PlentyListItem(getString(R.string.w_move_up), icon = R.drawable.w_ic_up) { Places.move(this, i, i - 1); fixSelected(); draw() } else null,
+            if (i < count - 1) PlentyListItem(getString(R.string.w_move_down), icon = R.drawable.w_ic_down) { Places.move(this, i, i + 1); fixSelected(); draw() } else null,
+            PlentyListItem(getString(R.string.w_remove), icon = org.fossify.commons.R.drawable.ic_delete_vector, danger = true) { remove(p) },
+        )
+        PlentyMenu.show(anchor, items)
+    }
 
     private fun search() {
         val q = query
@@ -277,7 +287,7 @@ class PlacesActivity : WeatherBaseActivity() {
             override fun longPressHelper(p: GeoPoint) = singleTapConfirmedHelper(p)
         }))
         frame.addView(map, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(380)))
-        val d = AlertDialog.Builder(this)
+        PlentyAlertBuilder(this)
             .setTitle(R.string.w_pick_on_map)
             .setView(frame)
             .setPositiveButton(R.string.w_add) { _, _ ->
@@ -288,8 +298,8 @@ class PlacesActivity : WeatherBaseActivity() {
                 }
             }
             .setNegativeButton(android.R.string.cancel, null)
-            .showPlenty(this)
-        d.setOnDismissListener { map.onDetach() }
+            .setOnDismissListener { map.onDetach() }
+            .show()
     }
 
     /**

@@ -188,6 +188,9 @@ object MapLinks {
         repeat(6) {
             parse(url)?.let { return it }
             if (!url.startsWith("https://")) return null
+            // a short link may only lead out to the internet, never to something on your own network
+            val host = runCatching { java.net.URI(url).host }.getOrNull() ?: return null
+            if (org.plentysoftware.PlentyNet.isLocal(host)) return null
             val req = Request.Builder().url(url)
                 // a plain browser's request: some links only redirect for a browser
                 .header("User-Agent", "Mozilla/5.0 (Linux; Android 14) PlentyWeather")

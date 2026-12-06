@@ -158,12 +158,25 @@ object WidgetPrefs {
         p(c).edit().putString("place_$id", place).putString("style_$id", style).putString("bg_$id", background).putBoolean("updated_$id", updated).apply()
     fun forget(c: Context, id: Int) = p(c).edit().remove("place_$id").remove("style_$id").remove("bg_$id").remove("updated_$id").apply()
 
-    /** How often widgets fetch new weather by themselves, in minutes (0: only when the app is opened). */
-    fun every(c: Context) = p(c).getInt("every", 60)
-    fun setEvery(c: Context, minutes: Int) = p(c).edit().putInt("every", minutes).apply()
+    /**
+     * How often widgets fetch new weather by themselves, in minutes (0: only when the app is opened). Kept with
+     * Weather's settings since 0.20.0 (so it goes to a new phone); this file keeps only each widget's own choices.
+     */
+    fun every(c: Context): Int {
+        val old = p(c)
+        if (old.contains("every")) {
+            WeatherPrefs(c).widgetEvery = old.getInt("every", 60)
+            old.edit().remove("every").apply()
+        }
+        return WeatherPrefs(c).widgetEvery.takeIf { it == 0 || it >= 15 } ?: 60
+    }
+
+    fun setEvery(c: Context, minutes: Int) {
+        WeatherPrefs(c).widgetEvery = minutes
+    }
 }
 
-/** Keeps the widgets' places up to date in the background, at the interval picked in Settings › Widgets. */
+/** Keeps the widgets' places up to date in the background, at the interval picked in Settings › Make it yours › Widgets. */
 class WidgetWorker(context: Context, params: WorkerParameters) : Worker(context, params) {
     override fun doWork(): Result {
         val c = applicationContext

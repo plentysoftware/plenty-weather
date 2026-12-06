@@ -6,8 +6,9 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 /**
- * The units things are shown in. Each one defaults to the phone's region (Language and region › Units, metric or
- * imperial) and can be changed on its own in Settings › Weather units.
+ * The units things are shown in. Temperature, rain and visibility follow Settings › Format (the same in every Plenty
+ * app: Temperature, and Units metric or imperial). Wind and pressure have more choices than that, so they're in
+ * Settings › Weather units, each following Format until changed there.
  */
 class Units(
     val temp: String = C,
@@ -71,17 +72,58 @@ class Units(
         const val MI = "mi"
         const val DEFAULT = ""
 
-        /** The units chosen in Settings, each falling back to the phone's region. */
+        /** The units to show: Format's temperature and units, and Weather's own wind and pressure choices. */
         fun of(context: Context): Units {
             val p = WeatherPrefs(context)
-            val metric = PlentyRegion.metric(context)
-            return Units(
-                temp = p.unitTemp.ifEmpty { if (metric) C else F },
-                wind = p.unitWind.ifEmpty { if (metric) KMH else MPH },
-                rain = p.unitRain.ifEmpty { if (metric) MM else IN },
-                pressure = p.unitPressure.ifEmpty { if (metric) HPA else INHG },
-                distance = p.unitDistance.ifEmpty { if (metric) KM else MI },
-            )
+            return pick(PlentyRegion.metric(context), PlentyRegion.fahrenheit(context), p.unitWind, p.unitPressure)
+        }
+
+        /** The units from Format ([metric], [fahrenheit]) and Weather's wind and pressure choices ("" follows Format). */
+        fun pick(metric: Boolean, fahrenheit: Boolean, wind: String, pressure: String) = Units(
+            temp = if (fahrenheit) F else C,
+            wind = wind.ifEmpty { if (metric) KMH else MPH },
+            rain = if (metric) MM else IN,
+            pressure = pressure.ifEmpty { if (metric) HPA else INHG },
+            distance = if (metric) KM else MI,
+        )
+
+        /**
+         * Before 0.20.0 Weather had its own temperature, rain and visibility units. Once, a choice made there that
+         * Format doesn't already make is carried over to Format (temperature; metric or imperial when rain and
+         * visibility agree), and Weather's own copies are taken away.
+         */
+        fun moveToFormat(context: Context) {
+            val p = context.getSharedPreferences(WeatherPrefs.FILE, Context.MODE_PRIVATE)
+            if (p.getBoolean(MOVED, false)) return
+            val temp = p.getString("unit_temp", "") ?: ""
+            val rain = p.getString("unit_rain", "") ?: ""
+            val distance = p.getString("unit_distance", "") ?: ""
+            moved(temp, rain, distance, PlentyRegion.temperatureChoice(context), PlentyRegion.unitsChoice(context)).let { (t, u) ->
+                t?.let { PlentyRegion.setTemperatureChoice(context, it) }
+                u?.let { PlentyRegion.setUnitsChoice(context, it) }
+            }
+            p.edit().remove("unit_temp").remove("unit_rain").remove("unit_distance").putBoolean(MOVED, true).apply()
+        }
+
+        /** "was_": this phone only (never in a settings file or sent to another phone). */
+        private const val MOVED = "was_units_moved_to_format"
+
+        /**
+         * What Format should be set to from Weather's old choices ([temp] "c"/"f", [rain] "mm"/"in", [distance]
+         * "km"/"mi", "" for none), when Format hasn't been set ([formatTemp], [formatUnits] are Format's own choices):
+         * (temperature or null, units or null).
+         */
+        fun moved(temp: String, rain: String, distance: String, formatTemp: String, formatUnits: String): Pair<String?, String?> {
+            val t = if (formatTemp.isEmpty() && temp in setOf(C, F)) temp else null
+            val imperial = listOf(rain == IN, distance == MI)
+            val metric = listOf(rain == MM, distance == KM)
+            val u = when {
+                formatUnits.isNotEmpty() -> null
+                imperial.any { it } && metric.none { it } -> PlentyRegion.IMPERIAL
+                metric.any { it } && imperial.none { it } -> PlentyRegion.METRIC
+                else -> null
+            }
+            return t to u
         }
 
         fun fmt(v: Double, places: Int) = String.format(Locale.getDefault(), "%.${places}f", v)

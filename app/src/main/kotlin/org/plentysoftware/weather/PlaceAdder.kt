@@ -14,7 +14,7 @@ import org.plentysoftware.ui.PlentyChoice
 import org.plentysoftware.ui.PlentyDialogs
 import org.plentysoftware.ui.PlentyUi
 import org.plentysoftware.ui.choose
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.PlentyAlertBuilder
 
 /**
  * Adding a place, the same way from everywhere (0.2.0): My location with a progress window that says what it's doing,
@@ -41,9 +41,9 @@ object PlaceAdder {
             }
             box.addView(line)
             box.addView(bar, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(12) })
-            dialog = AlertDialog.Builder(activity).setTitle(title).setView(box).setCancelable(false)
+            dialog = PlentyAlertBuilder(activity).setTitle(title).setView(box).setCancelable(false)
                 .setNegativeButton(android.R.string.cancel) { _, _ -> cancelled = true; onCancel() }
-                .showPlenty(activity)
+                .show()
         }
 
         /** Step [step] of [of]: [words]. */
@@ -178,11 +178,22 @@ object PlaceAdder {
     /** "Enter coordinates or paste a map link", with the clipboard's link filled in if it has one. */
     fun paste(activity: Activity, added: (Place) -> Unit) {
         val dp = { v: Int -> PlentyUi.dp(activity, v) }
+        var dialog: AlertDialog? = null
         val field = android.widget.EditText(activity).apply {
             hint = activity.getString(R.string.w_paste_hint)
-            contentDescription = hint
+            contentDescription = activity.getString(R.string.w_paste_place)
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI
+            isSingleLine = true
+            minHeight = dp(52)
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
             setTextColor(activity.getProperTextColor())
+            PlentyUi.readableHint(this)
+            setOnEditorActionListener { v, action, _ ->
+                if (action != android.view.inputmethod.EditorInfo.IME_ACTION_DONE) return@setOnEditorActionListener false
+                dialog?.dismiss()
+                fromText(activity, v.text.toString(), added)
+                true
+            }
             val clip = (activity.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager)?.primaryClip?.getItemAt(0)?.text?.toString()
             if (clip != null && (MapLinks.parse(clip) != null || MapLinks.needsLookup(clip) != null)) setText(clip.trim())
         }
@@ -194,15 +205,15 @@ object PlaceAdder {
             addView(TextView(activity).apply {
                 text = activity.getString(R.string.w_paste_info)
                 textSize = 13f
-                alpha = 0.75f
                 gravity = Gravity.START
-                setTextColor(activity.getProperTextColor())
+                // readable on the card (WCAG AA), not see-through
+                setTextColor(PlentyTheme.readableHint(activity.getProperTextColor(), PlentyUi.cardColor(activity)))
                 setPadding(0, dp(10), 0, 0)
             })
         }
-        AlertDialog.Builder(activity).setTitle(R.string.w_paste_place).setView(box)
+        dialog = PlentyAlertBuilder(activity).setTitle(R.string.w_paste_place).setView(android.widget.ScrollView(activity).apply { addView(box) })
             .setPositiveButton(R.string.w_add) { _, _ -> fromText(activity, field.text.toString(), added) }
             .setNegativeButton(android.R.string.cancel, null)
-            .showPlenty(activity)
+            .show()
     }
 }

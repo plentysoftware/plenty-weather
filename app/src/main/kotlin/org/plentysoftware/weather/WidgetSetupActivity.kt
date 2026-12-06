@@ -10,7 +10,7 @@ import org.plentysoftware.settings.SettingsRow
 import org.plentysoftware.settings.SettingsSection
 
 /**
- * Setting up one widget (0.2.0): opens when a widget is added, and from Settings › Widgets › Change. Every change
+ * Setting up one widget (0.2.0): opens when a widget is added, and from Settings › Make it yours › Widgets. Every change
  * shows on the widget straight away; there's nothing to save. Going back keeps the widget as it is.
  */
 class WidgetSetupActivity : WeatherBaseActivity() {

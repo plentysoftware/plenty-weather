@@ -6,7 +6,7 @@ name: Screens
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'p1-*', 'p2-*']
 concurrency:
   group: screens-${{ github.ref }}
   cancel-in-progress: true
@@ -19,5 +19,6 @@ jobs:
       build: ':app:assembleFossDebug'
       apk: 'app/build/outputs/apk/foss/debug'
       dir: '.'
+      name: ${{ github.ref_name == 'main' && 'screens' || format('screens-{0}', github.ref_name) }}
       seed: 'tools/screens_seed.sh'
       variants: '["normal", "large-text", "small-phone", "tablet", "sideways", "dim-dark"]'

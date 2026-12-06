@@ -33,7 +33,8 @@ import java.util.concurrent.atomic.AtomicBoolean
  *                         (Make it yours, Accessibility, Language). Never your Open-Meteo key or server.
  *
  * The newest change wins (the server keeps the copy it replaced). The server needs to know the "weather"
- * collection (Plenty Connect 0.17 or newer); an older server is told about plainly and nothing is sent.
+ * collection: Weather asks the server what it can do (hello's features and collections, never a version number), and
+ * a server that doesn't have it yet is told about plainly ("needs an update") and nothing is sent.
  */
 object WeatherSync {
     const val COLL = "weather"
@@ -56,12 +57,21 @@ object WeatherSync {
         if (applying) return
         state(c).edit().putLong("places_changed", System.currentTimeMillis()).apply()
         ConnectSync.soon(c)
+        org.plentysoftware.sync.PlentySync.soon(c)
     }
 
+    /**
+     * Called when a setting changes on this phone. Android tells about a change a moment after it's made, so settings
+     * that just came from another phone would look like a change made here and go straight back (and back again):
+     * only settings that differ from what was last sent or taken count.
+     */
     fun settingsChanged(c: Context) {
         if (applying) return
-        state(c).edit().putLong("settings_changed", System.currentTimeMillis()).apply()
+        val sig = settingsSig(c)
+        if (sig == state(c).getString("settings_sig", null)) return
+        state(c).edit().putString("settings_sig", sig).putLong("settings_changed", System.currentTimeMillis()).apply()
         ConnectSync.soon(c, 10)
+        org.plentysoftware.sync.PlentySync.soon(c)
     }
 
     /** Settings that aren't sent: this phone's own (which place is showing) and secrets. */
@@ -79,7 +89,9 @@ object WeatherSync {
     /** Watches Weather's settings and the Plenty look for changes (from WeatherApp). */
     fun watch(c: Context) {
         appContext = c.applicationContext
-        c.getSharedPreferences("plenty_weather", Context.MODE_PRIVATE).registerOnSharedPreferenceChangeListener(listener)
+        // Android holds these listeners weakly: [listener] is kept by this object for as long as the app runs
+        c.getSharedPreferences(WeatherPrefs.FILE, Context.MODE_PRIVATE).registerOnSharedPreferenceChangeListener(listener)
+        c.getSharedPreferences(RadarPrefs.FILE, Context.MODE_PRIVATE).registerOnSharedPreferenceChangeListener(listener)
         c.getSharedPreferences("Prefs", Context.MODE_PRIVATE).registerOnSharedPreferenceChangeListener(listener)
     }
 
@@ -96,9 +108,28 @@ object WeatherSync {
             .put("kind", KIND_SETTINGS)
             .put("changed", state(c).getLong("settings_changed", 0))
             .put("weather", weather)
-            .put("look", PlentySettingsFile.toJson(c))
+            .put("look", look(c))
             .put("radarKm", RadarPrefs.km(c))
     }
+
+    /**
+     * The settings file's settings, but from the shared "Prefs" only the ones people choose (the look, region and
+     * format, privacy): not Fossify's own counters (how often the app was opened), which change on their own and
+     * would make every opening look like a change of settings.
+     */
+    private fun look(c: Context): JSONObject {
+        val all = PlentySettingsFile.toJson(c)
+        all.optJSONObject(PlentySettingsFile.MAIN_FILE)?.let { main ->
+            val keep = JSONObject()
+            main.keys().forEach { k -> if (k in org.plentysoftware.settings.PlentySettingsRules.SHARED_KINDS || k.startsWith("plenty_")) keep.put(k, main.get(k)) }
+            all.put(PlentySettingsFile.MAIN_FILE, keep)
+        }
+        return all
+    }
+
+    /** What Weather's settings are now, without when they changed: the same settings give the same answer. */
+    private fun settingsSig(c: Context): String =
+        settingsData(c).apply { remove("changed") }.toString().hashCode().toString(16)
 
     /** Puts places from the server in: theirs replace this phone's (My location stays first). */
     fun applyPlaces(c: Context, data: JSONObject) {
@@ -122,17 +153,14 @@ object WeatherSync {
     fun applySettings(c: Context, data: JSONObject) {
         applying = true
         try {
-            data.optJSONObject("weather")?.let { w ->
-                val allowed = JSONObject()
-                w.keys().forEach { k -> if (k !in LOCAL_KEYS && k.matches(Regex("[a-z_]{1,40}"))) allowed.put(k, w.get(k)) }
-                WeatherPrefs(c).fromJson(allowed)
-            }
+            // only Weather's own settings, as values it can use; never a key, a server or which place is showing
+            data.optJSONObject("weather")?.let { w -> WeatherPrefs(c).fromJson(w) }
             data.optJSONObject("look")?.let { runCatching { PlentySettingsFile.fromJson(c, it) } }
-            data.optInt("radarKm", 0).takeIf { it in listOf(64, 128, 256, 512) }?.let { RadarPrefs.setKm(c, it) }
+            data.optInt("radarKm", 0).takeIf { it in RadarPrefs.RANGES }?.let { RadarPrefs.setKm(c, it) }
         } finally {
             applying = false
         }
-        state(c).edit().putLong("settings_changed", data.optLong("changed")).apply()
+        state(c).edit().putLong("settings_changed", data.optLong("changed")).putString("settings_sig", settingsSig(c)).apply()
         AlertWorker.schedule(c, replace = true)
         WeatherWidget.updateAll(c)
     }
@@ -164,9 +192,7 @@ object WeatherSync {
 
     private fun syncOnce(c: Context, client: ConnectClient) {
         // an older server doesn't know Weather's collection yet: say so instead of failing quietly
-        val hello = client.hello()
-        val known = (hello["collections"] as? JsonArray)?.mapNotNull { it.jsonPrimitive.contentOrNull }.orEmpty()
-        if (COLL !in known) throw IllegalStateException(c.getString(R.string.w_sync_needs_server))
+        if (!serverHasWeather(client.hello())) throw IllegalStateException(c.getString(R.string.w_sync_needs_server))
         val me = client.personId ?: throw IllegalStateException("Not joined")
         val st = state(c)
         val ids = mapOf(KIND_PLACES to "$me.places", KIND_SETTINGS to "$me.settings")
@@ -208,18 +234,80 @@ object WeatherSync {
             }))
         }
         val results = client.call("POST", "/api/v1/sync", body).jsonObject["results"]?.jsonArray ?: JsonArray(emptyList())
+        var refused: String? = null
         results.forEachIndexed { i, e ->
             val r = e as? JsonObject ?: return@forEachIndexed
             val (kind, data) = out.getOrNull(i) ?: return@forEachIndexed
             if (r["ok"]?.jsonPrimitive?.booleanOrNull == true) {
                 st.edit().putLong("rev_$kind", r["rev"]?.jsonPrimitive?.longOrNull ?: 0).putLong("${kind}_sent", data.optLong("changed")).apply()
+            } else if (refused == null) {
+                refused = refusedWords(c, (r["error"] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull)
             }
         }
+        refused?.let { throw IllegalStateException(it) }
+    }
+
+    /** Why the server didn't keep something, in plain words (its error codes, 0.20.0). */
+    fun refusedWords(c: Context, error: String?): String = c.getString(
+        when (error) {
+            "full", "too-big" -> R.string.w_sync_full
+            "private-only" -> R.string.w_sync_private_only
+            "taken", "not-allowed", "forbidden" -> R.string.w_sync_not_yours
+            else -> R.string.w_sync_refused
+        },
+    )
+
+    /**
+     * Whether the server keeps Weather's places and settings: its hello lists "weather" in its features (Plenty
+     * Connect 0.20.0 and later) or its collections. Never a version number.
+     */
+    fun serverHasWeather(hello: JsonObject): Boolean {
+        fun list(key: String) = (hello[key] as? JsonArray)?.mapNotNull { (it as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull }.orEmpty()
+        return COLL in list("features") || COLL in list("collections")
     }
 
     /** After leaving the server: start again from nothing next time. */
     fun forget(c: Context) {
         state(c).edit().remove("rev_places").remove("rev_settings").remove("places_sent").remove("settings_sent").apply()
         ConnectPull(c, Connect.client(c), "weather").reset()
+    }
+}
+
+/**
+ * Sync with your other phone, or through a folder (0.20.0, Settings › Plenty Connect › Other ways to sync): the same
+ * two records as Plenty Connect's, your places and your settings, kept in step between your phones. Never the weather,
+ * never your Open-Meteo key or server, never which place a phone is showing. The newest change wins.
+ */
+object WeatherPhoneSync : org.plentysoftware.sync.PlentySyncSource {
+    override val collections = listOf(WeatherSync.COLL)
+
+    private val json = Json { ignoreUnknownKeys = true }
+
+    override fun records(context: Context, collection: String): Map<String, JsonObject> {
+        if (collection != WeatherSync.COLL) return emptyMap()
+        return mapOf(
+            WeatherSync.KIND_PLACES to json.parseToJsonElement(WeatherSync.placesData(context).toString()).jsonObject,
+            WeatherSync.KIND_SETTINGS to json.parseToJsonElement(WeatherSync.settingsData(context).toString()).jsonObject,
+        )
+    }
+
+    override fun write(context: Context, collection: String, localId: String?, data: JsonObject): String? {
+        if (collection != WeatherSync.COLL) return null
+        val o = JSONObject(data.toString())
+        return when (o.optString("kind")) {
+            WeatherSync.KIND_PLACES -> WeatherSync.KIND_PLACES.also { WeatherSync.applyPlaces(context, o) }
+            WeatherSync.KIND_SETTINGS -> WeatherSync.KIND_SETTINGS.also { WeatherSync.applySettings(context, o) }
+            else -> null
+        }
+    }
+
+    /** Your places and settings are never deleted by another phone: the next change on either phone sends them again. */
+    override fun delete(context: Context, collection: String, localId: String) {}
+
+    /** One record each, with the same id on every phone, so both phones' places are one record (newest wins). */
+    override fun sharedIdOf(context: Context, collection: String, localId: String, data: JsonObject) = localId
+
+    override fun synced(context: Context, changed: Int) {
+        if (changed > 0) WeatherWidget.updateAll(context)
     }
 }

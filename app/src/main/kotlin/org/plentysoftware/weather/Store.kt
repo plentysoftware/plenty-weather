@@ -4,23 +4,23 @@ import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 import org.plentysoftware.bin.PlentyBin
+import org.plentysoftware.settings.PlentySettingsFile
 import java.io.File
 import java.util.UUID
 
 /** Everything Weather keeps that isn't the weather itself: settings, in one place. */
 class WeatherPrefs(context: Context) {
-    private val p = context.applicationContext.getSharedPreferences("plenty_weather", Context.MODE_PRIVATE)
+    private val p = context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
     private fun str(k: String, d: String) = p.getString(k, d) ?: d
     private fun put(k: String, v: String) = p.edit().putString(k, v).apply()
     private fun bool(k: String, d: Boolean) = p.getBoolean(k, d)
     private fun putBool(k: String, v: Boolean) = p.edit().putBoolean(k, v).apply()
 
-    var unitTemp get() = str("unit_temp", Units.DEFAULT); set(v) = put("unit_temp", v)
+    // Temperature, rain and visibility follow Settings › Format (0.20.0); wind and pressure have more choices than
+    // metric or imperial, so Weather keeps those two, each following Format until changed.
     var unitWind get() = str("unit_wind", Units.DEFAULT); set(v) = put("unit_wind", v)
-    var unitRain get() = str("unit_rain", Units.DEFAULT); set(v) = put("unit_rain", v)
     var unitPressure get() = str("unit_pressure", Units.DEFAULT); set(v) = put("unit_pressure", v)
-    var unitDistance get() = str("unit_distance", Units.DEFAULT); set(v) = put("unit_distance", v)
 
     /** Forecast and written outlook: "bom" (Australia; Open-Meteo elsewhere) or "om". */
     var srcForecast get() = str("src_forecast", BOM); set(v) = put("src_forecast", v)
@@ -60,28 +60,83 @@ class WeatherPrefs(context: Context) {
     /** Which places notify: "all" or "first". */
     var notifyPlaces get() = str("n_places", "all"); set(v) = put("n_places", v)
     /** How often warnings are checked, in minutes. */
-    var checkEvery get() = p.getInt("n_every", 30); set(v) = p.edit().putInt("n_every", v).apply()
+    var checkEvery get() = p.getInt("n_every", 30).coerceIn(15, 24 * 60); set(v) = p.edit().putInt("n_every", v).apply()
+
+    /** Other Plenty apps on this phone (Plenty Clock's morning read-out) may read today's forecast ([TodayProvider]). */
+    var shareToday get() = bool(SHARE_TODAY, true); set(v) = putBool(SHARE_TODAY, v)
+
+    /** How often widgets fetch new weather by themselves, in minutes (0: only when the app is opened). */
+    var widgetEvery get() = p.getInt("widget_every", 60); set(v) = p.edit().putInt("widget_every", v).apply()
 
     var selected get() = p.getInt("selected", 0); set(v) = p.edit().putInt("selected", v).apply()
 
-    fun toJson(): JSONObject = JSONObject().apply { p.all.forEach { (k, v) -> put(k, v) } }
+    /** Weather's settings as they are now: only the ones people choose ([DEFAULTS]), never the key or server. */
+    fun toJson(): JSONObject = JSONObject().apply { p.all.toSortedMap().forEach { (k, v) -> if (k in DEFAULTS && v != null) put(k, v) } }
 
-    fun fromJson(o: JSONObject) {
-        val e = p.edit()
-        o.keys().forEach { k ->
-            when (val v = o.opt(k)) {
-                is Boolean -> e.putBoolean(k, v)
-                is Int -> e.putInt(k, v)
-                is Long -> e.putInt(k, v.toInt())
-                is String -> e.putString(k, v)
-            }
-        }
-        e.apply()
+    /**
+     * Takes settings from another phone, a Weather file or a settings file: only Weather's own settings, each as the
+     * right kind and a value Weather can use ([PlentySettingsFile.applyTo] with [DEFAULTS], [rules] and [GUARDED]).
+     * Returns how many changed.
+     */
+    fun fromJson(o: JSONObject): Int {
+        val incoming = LinkedHashMap<String, org.plentysoftware.settings.PlentySettingsRules.Value>()
+        o.keys().forEach { k -> if (k in DEFAULTS) PlentySettingsFile.plainValue(o.opt(k))?.let { incoming[k] = it } }
+        return PlentySettingsFile.applyTo(p, incoming, anyKeys = false, defaults = DEFAULTS, guarded = GUARDED)
     }
 
     companion object {
         const val BOM = "bom"
         const val OM = "om"
+        const val FILE = "plenty_weather"
+        const val SHARE_TODAY = "share_today"
+
+        /**
+         * Every setting people can change in Weather, with its default (and so its kind), so a settings file, Move your
+         * data or another phone gives a new phone all of them. The Open-Meteo key and server are never among them.
+         */
+        val DEFAULTS: Map<String, Any> = mapOf(
+            "unit_wind" to Units.DEFAULT, "unit_pressure" to Units.DEFAULT,
+            "src_forecast" to BOM, "src_now" to BOM, "src_warnings" to BOM, "src_radar" to BOM, "src_air" to OM,
+            "om_model" to "best_match", "om_mode" to "public",
+            "tiles" to Tiles.ALL.joinToString(","),
+            "n_warnings" to true, "n_urgent" to true, "n_rain" to true, "n_daily" to -1, "n_places" to "all", "n_every" to 30,
+            SHARE_TODAY to true, "widget_every" to 60,
+        )
+
+        /**
+         * Settings a file may not set: "how Open-Meteo is reached" only back to the free service (the key or server
+         * that goes with the others never travels), and which place is showing (this phone's).
+         */
+        val GUARDED: Map<String, Any?> = mapOf("om_mode" to "public", "selected" to null)
+
+        /** The values each text setting may have. */
+        fun rules(): Map<String, (String) -> Boolean> {
+            val src = setOf(BOM, OM)
+            val onOff = setOf(BOM, "off")
+            return mapOf(
+                "unit_wind" to { v: String -> v in setOf(Units.DEFAULT, Units.KMH, Units.MS, Units.KN, Units.MPH, Units.BFT) },
+                "unit_pressure" to { v: String -> v in setOf(Units.DEFAULT, Units.HPA, Units.INHG, Units.MMHG) },
+                "src_forecast" to { v: String -> v in src }, "src_now" to { v: String -> v in src },
+                "src_warnings" to { v: String -> v in onOff }, "src_radar" to { v: String -> v in onOff },
+                "src_air" to { v: String -> v in setOf(OM, "off") },
+                "om_model" to { v: String -> OpenMeteo.models.any { it.first == v } },
+                "om_mode" to { v: String -> v in setOf("public", "key", "own") },
+                "tiles" to { v: String -> v.isEmpty() || v.split(",").all { it in Tiles.ALL } },
+                "n_places" to { v: String -> v in setOf("all", "first") },
+            )
+        }
+
+        /**
+         * Registers Weather's settings files with the shared code (from [WeatherApp]): Weather's settings and the
+         * radar's range and picks go in settings files, Move your data, Export everything and phone sync, with their
+         * defaults; the widgets' own choices (tied to this phone's home screen) and Weather's sync state stay here.
+         */
+        fun register() {
+            PlentySettingsFile.addFile(FILE, DEFAULTS)
+            GUARDED.forEach { (k, safe) -> PlentySettingsFile.protect(FILE, k, safe) }
+            PlentySettingsFile.addFile(RadarPrefs.FILE, mapOf("km" to 128))
+            org.plentysoftware.settings.PlentySettingsRules.appTextRules = org.plentysoftware.settings.PlentySettingsRules.appTextRules + rules()
+        }
     }
 }
 

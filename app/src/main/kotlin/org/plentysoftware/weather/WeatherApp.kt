@@ -11,13 +11,16 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Plenty Weather's application. The weather comes straight from the weather services; Plenty Connect (0.2.0) keeps
- * your places and settings, never the weather ([WeatherSync]).
+ * Plenty Weather's application. The weather comes straight from the weather services; Plenty Connect (0.2.0) and
+ * your other phone (0.20.0, [WeatherPhoneSync]) get your places and settings, never the weather ([WeatherSync]).
  */
 class WeatherApp : org.fossify.commons.FossifyApp() {
     override fun onCreate() {
         super.onCreate()
         Net.userAgent = "PlentyWeather/${BuildConfig.VERSION_NAME} (+https://apps.plentysoftware.org/weather/)"
+        // Weather's own settings files, with every setting's default, for settings files, Move your data and sync
+        WeatherPrefs.register()
+        Units.moveToFormat(this)
         org.plentysoftware.share.PlentyData.app = WeatherData
         org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf(
             WeatherSync.KIND_PLACES to getString(R.string.w_sync_places),
@@ -26,6 +29,8 @@ class WeatherApp : org.fossify.commons.FossifyApp() {
         org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> WeatherSync.maybeSync(c, force, done) }
         org.plentysoftware.connect.Connect.onLeft = { c -> WeatherSync.forget(c) }
         WeatherSync.watch(this)
+        // Settings › Plenty Connect › Other ways to sync: your places and settings with your other phone, or a folder
+        org.plentysoftware.sync.PlentySync.register(this, WeatherPhoneSync)
         org.plentysoftware.welcome.PlentyWelcome.privacyNote = getString(R.string.w_privacy_title) to getString(R.string.w_privacy)
         PlentyBin.restorers[Places.BIN_KIND] = { c, e -> Places.restore(c, e.data) }
         Notify.channels(this)
@@ -44,7 +49,7 @@ object WeatherData : PlentyDataSource {
         JSONObject()
             .put("app", "weather").put("version", 1)
             .put("places", JSONArray(Places.all(context).filter { !it.mine }.map(Places::toJson)))
-            .put("settings", WeatherPrefs(context).toJson().apply { remove("om_key"); remove("selected") })
+            .put("settings", WeatherPrefs(context).toJson())
             .toString(2).toByteArray(),
     )
 
@@ -66,12 +71,8 @@ object WeatherData : PlentyDataSource {
                 added++
             }
         }
-        o.optJSONObject("settings")?.let { s ->
-            // only Weather's own settings keys, nothing else
-            val allowed = JSONObject()
-            s.keys().forEach { k -> if (k.matches(Regex("(unit|src|om|n|tiles)_?[a-z_]*")) && k != "om_key") allowed.put(k, s.get(k)) }
-            WeatherPrefs(context).fromJson(allowed)
-        }
+        // only Weather's own settings, as values it can use (never a key, a server or which place is showing)
+        o.optJSONObject("settings")?.let { s -> WeatherPrefs(context).fromJson(s) }
         return context.resources.getQuantityString(R.plurals.w_imported, added, added)
     }
 }
