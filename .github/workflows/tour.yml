@@ -5,7 +5,7 @@ name: Tour
 on:
   workflow_dispatch:
   push:
-    branches: [dev, main, 'p1-*', 'p2-*']
+    branches: [dev, main, 'p1-*', 'p2-*', 'p3-*']
 concurrency:
   group: tour-${{ github.ref }}
   cancel-in-progress: true

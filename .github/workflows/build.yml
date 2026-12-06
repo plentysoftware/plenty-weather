@@ -41,7 +41,7 @@ jobs:
       # on the round's work branches (p1-..., p2-...) the result, errors and test counts included, also goes to the
       # ci-results branch (folder build-<branch>, latest.md)
       - name: Save the report to ci-results
-        if: always() && github.event_name == 'push' && (startsWith(github.ref_name, 'p1-') || startsWith(github.ref_name, 'p2-'))
+        if: always() && github.event_name == 'push' && (startsWith(github.ref_name, 'p1-') || startsWith(github.ref_name, 'p2-') || startsWith(github.ref_name, 'p3-'))
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |

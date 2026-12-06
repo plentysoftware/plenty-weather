@@ -134,6 +134,8 @@ class WeatherPrefs(context: Context) {
         fun register() {
             PlentySettingsFile.addFile(FILE, DEFAULTS)
             GUARDED.forEach { (k, safe) -> PlentySettingsFile.protect(FILE, k, safe) }
+            // this phone's own: the place showing, and how this phone reaches Open-Meteo with a key or its own server
+            PlentySettingsFile.phoneOnly(FILE, "selected", "om_key", "om_server")
             PlentySettingsFile.addFile(RadarPrefs.FILE, mapOf("km" to 128))
             org.plentysoftware.settings.PlentySettingsRules.appTextRules = org.plentysoftware.settings.PlentySettingsRules.appTextRules + rules()
         }
