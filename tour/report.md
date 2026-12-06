@@ -168,62 +168,64 @@ Places: everything added
 ![Places, lower](054-places-lower.png)  
 Places, lower
 
-![Places: Cairns moved up](055-places-cairns-moved-up.png)  
+![Places: a place's menu](055-places-a-place-s-menu.png)  
+Places: a place's menu
+
+![Places: Cairns moved up](056-places-cairns-moved-up.png)  
 Places: Cairns moved up
 
-![Settings](056-settings.png)  
+![Share a place: QR code](057-share-a-place-qr-code.png)  
+Share a place: QR code
+
+- Today's forecast to adb's shell: refused
+
+![Settings](058-settings.png)  
 Settings
 
-![Settings, lower](057-settings-lower.png)  
+![Settings, lower](059-settings-lower.png)  
 Settings, lower
 
-![Settings, bottom](058-settings-bottom.png)  
+![Settings, bottom](060-settings-bottom.png)  
 Settings, bottom
 
-![Settings › Not connected](059-settings-not-connected.png)  
-Settings › Not connected
+![Settings › Plenty Connect](061-settings-plenty-connect.png)  
+Settings › Plenty Connect
 
-![Settings › Not connected, lower](060-settings-not-connected-lower.png)  
-Settings › Not connected, lower
+![Settings › Plenty Connect, lower](062-settings-plenty-connect-lower.png)  
+Settings › Plenty Connect, lower
 
-![Settings › Weather sources](061-settings-weather-sources.png)  
+![Settings › Weather sources](063-settings-weather-sources.png)  
 Settings › Weather sources
 
-![Settings › Weather sources, lower](062-settings-weather-sources-lower.png)  
+![Settings › Weather sources, lower](064-settings-weather-sources-lower.png)  
 Settings › Weather sources, lower
 
-![Settings › Weather units](063-settings-weather-units.png)  
+![Weather sources › How to reach Open-Meteo](065-weather-sources-how-to-reach-open-meteo.png)  
+Weather sources › How to reach Open-Meteo
+
+![Settings › Weather units](066-settings-weather-units.png)  
 Settings › Weather units
 
-![Settings › Weather units, lower](064-settings-weather-units-lower.png)  
+![Settings › Weather units, lower](067-settings-weather-units-lower.png)  
 Settings › Weather units, lower
 
-![Weather units › Temperature](065-weather-units-temperature.png)  
-Weather units › Temperature
+![Weather units › Wind](068-weather-units-wind.png)  
+Weather units › Wind
 
-![Settings › Today screen](066-settings-today-screen.png)  
+![Settings › Today screen](069-settings-today-screen.png)  
 Settings › Today screen
 
-![Settings › Today screen, lower](067-settings-today-screen-lower.png)  
+![Settings › Today screen, lower](070-settings-today-screen-lower.png)  
 Settings › Today screen, lower
 
-![Settings › Widgets](068-settings-widgets.png)  
-Settings › Widgets
+![Settings › Notifications](071-settings-notifications.png)  
+Settings › Notifications
 
-![Settings › Widgets, lower](069-settings-widgets-lower.png)  
-Settings › Widgets, lower
+![Settings › Notifications, lower](072-settings-notifications-lower.png)  
+Settings › Notifications, lower
 
-![Widgets › Update widgets](070-widgets-update-widgets.png)  
-Widgets › Update widgets
-
-![Settings › Notification settings](071-settings-notification-settings.png)  
-Settings › Notification settings
-
-![Settings › Notification settings, lower](072-settings-notification-settings-lower.png)  
-Settings › Notification settings, lower
-
-![Notification settings › Check every](073-notification-settings-check-every.png)  
-Notification settings › Check every
+![Notifications › Check every](073-notifications-check-every.png)  
+Notifications › Check every
 
 ![Settings › Permissions](074-settings-permissions.png)  
 Settings › Permissions
@@ -231,8 +233,8 @@ Settings › Permissions
 ![Settings › Permissions, lower](075-settings-permissions-lower.png)  
 Settings › Permissions, lower
 
-![Permissions › Location (rough)](076-permissions-location-rough.png)  
-Permissions › Location (rough)
+![Permissions › Location](076-permissions-location.png)  
+Permissions › Location
 
 ![Permissions › Notifications](077-permissions-notifications.png)  
 Permissions › Notifications
@@ -240,29 +242,29 @@ Permissions › Notifications
 ![Permissions › Through Do Not Disturb](078-permissions-through-do-not-disturb.png)  
 Permissions › Through Do Not Disturb
 
-![Permissions › Unrestricted battery use](079-permissions-unrestricted-battery-use.png)  
-Permissions › Unrestricted battery use
-
-![Permissions › Internet](080-permissions-internet.png)  
+![Permissions › Internet](079-permissions-internet.png)  
 Permissions › Internet
 
-![Settings › Your data](081-settings-your-data.png)  
+![Settings › Make it yours](080-settings-make-it-yours.png)  
+Settings › Make it yours
+
+![Settings › Make it yours, lower](081-settings-make-it-yours-lower.png)  
+Settings › Make it yours, lower
+
+![Make it yours › Widgets](082-make-it-yours-widgets.png)  
+Make it yours › Widgets
+
+![Settings › Your data](083-settings-your-data.png)  
 Settings › Your data
 
-![Settings › Your data, lower](082-settings-your-data-lower.png)  
+![Settings › Your data, lower](084-settings-your-data-lower.png)  
 Settings › Your data, lower
 
-![Settings › Privacy and security](083-settings-privacy-and-security.png)  
+![Settings › Privacy and security](085-settings-privacy-and-security.png)  
 Settings › Privacy and security
 
-![Settings › Privacy and security, lower](084-settings-privacy-and-security-lower.png)  
+![Settings › Privacy and security, lower](086-settings-privacy-and-security-lower.png)  
 Settings › Privacy and security, lower
-
-![Settings › Advanced](085-settings-advanced.png)  
-Settings › Advanced
-
-![Settings › Advanced, lower](086-settings-advanced-lower.png)  
-Settings › Advanced, lower
 
 ![Settings › About](087-settings-about.png)  
 Settings › About
