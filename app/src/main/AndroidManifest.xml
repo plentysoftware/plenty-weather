@@ -28,9 +28,10 @@
         android:label="@string/app_launcher_name"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
-        android:usesCleartextTraffic="false"
-        android:theme="@style/AppTheme"
-        tools:replace="android:usesCleartextTraffic">
+        android:theme="@style/AppTheme">
+        <!-- Plain http is left to the shared code's rule (only to a Plenty Connect server on your own network,
+             checked by PlentyNet): Weather's own requests (weather services, map links, map pictures) are https only,
+             checked in Net and MapLinks. BOM's radar pictures come over BOM's anonymous FTP (BomFtp). -->
 
         <activity android:label="@string/app_home_name"
             android:name=".MainActivity"
