@@ -1,9 +1,9 @@
 # screens-large-text: success
 
-- commit: eba4378bd18bf1d7c82532783d1eee03fb2566f5
+- commit: 039a93bc2b4e8d91f973a401174c515dc01abc46
 - ref: main
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/47689563721
-- time: 2026-12-06T22:24:16Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/48148019016
+- time: 2026-12-08T20:31:37Z
 
 ## Errors
 ```
@@ -19,7 +19,7 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/sr
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
+w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:332:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
@@ -59,7 +59,7 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/or
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796585119685.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796759836322.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/build/reports/problems/problems-report.html
 
@@ -69,7 +69,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 9s
+BUILD SUCCESSFUL in 2m 18s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: large-text, 1080x2400, text 1.5x
@@ -78,7 +78,7 @@ Screen: large-text, 1080x2400, text 1.5x
 
 - test data from tools/screens_seed.sh: added
 - light: main screen: opened Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
-- light: tab Week, tab 3 of 5: opened Today: Light showers, low 75°, high 85°, 100% chance of rain
+- light: tab Week, tab 3 of 5: opened Today: Cloudy, low 72°, high 88°, 2% chance of rain
 - light: tab Alerts, tab 5 of 5: opened STORM
 - Settings > Plenty Connect: opened a new screen
 - Settings > Plenty Connect > Scan the QR code: opened a dialog
@@ -106,7 +106,7 @@ Screen: large-text, 1080x2400, text 1.5x
 
 - test data from tools/screens_seed.sh: added
 - dark (true black): main screen: opened Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
-- dark (true black): tab Week, tab 3 of 5: opened Today: Light showers, low 75°, high 85°, 100% chance of rain
+- dark (true black): tab Week, tab 3 of 5: opened Today: Cloudy, low 72°, high 88°, 2% chance of rain
 - dark (true black): tab Alerts, tab 5 of 5: opened STORM
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
