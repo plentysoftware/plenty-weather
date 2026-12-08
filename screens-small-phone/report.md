@@ -2,6 +2,7 @@
 
 ## Problems
 
+- The screenshot for **light: tab Radar, tab 4 of 5** came out empty
 - The screenshot for **light: tab Alerts, tab 5 of 5** came out empty
 - The screenshot for **light: settings** came out empty
 - The screenshot for **dark (true black): main screen** came out empty
@@ -53,19 +54,19 @@ light: tab Hourly, tab 2 of 5
 ![light: tab Week, tab 3 of 5](shots/012-light-tab-week-tab-3-of-5.png)  
 light: tab Week, tab 3 of 5
 
-![light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain](shots/013-light-tab-week-tab-3-of-5-today-light-showers-low-75-high-85.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain
+![light: tab Week, tab 3 of 5: Today: Cloudy, low 72°, high 88°, 2% chance of rain](shots/013-light-tab-week-tab-3-of-5-today-cloudy-low-72-high-88-2-chan.png)  
+light: tab Week, tab 3 of 5: Today: Cloudy, low 72°, high 88°, 2% chance of rain
 
-- light: tab Week, tab 3 of 5: opened Today: Light showers, low 75°, high 85°, 100% chance of rain
+- light: tab Week, tab 3 of 5: opened Today: Cloudy, low 72°, high 88°, 2% chance of rain
 
-![light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Cairns](shots/014-light-tab-week-tab-3-of-5-today-light-showers-low-75-high-85.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Cairns
+![light: tab Week, tab 3 of 5: Today: Cloudy, low 72°, high 88°, 2% chance of rain > Cairns](shots/014-light-tab-week-tab-3-of-5-today-cloudy-low-72-high-88-2-chan.png)  
+light: tab Week, tab 3 of 5: Today: Cloudy, low 72°, high 88°, 2% chance of rain > Cairns
 
-![light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Settings](shots/015-light-tab-week-tab-3-of-5-today-light-showers-low-75-high-85.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Settings
+![light: tab Week, tab 3 of 5: Today: Cloudy, low 72°, high 88°, 2% chance of rain > Settings](shots/015-light-tab-week-tab-3-of-5-today-cloudy-low-72-high-88-2-chan.png)  
+light: tab Week, tab 3 of 5: Today: Cloudy, low 72°, high 88°, 2% chance of rain > Settings
 
-![light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Bohle Plains (changed)](shots/016-light-tab-week-tab-3-of-5-today-light-showers-low-75-high-85.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 75°, high 85°, 100% chance of rain > Bohle Plains (changed)
+![light: tab Week, tab 3 of 5: Today: Cloudy, low 72°, high 88°, 2% chance of rain > Bohle Plains (changed)](shots/016-light-tab-week-tab-3-of-5-today-cloudy-low-72-high-88-2-chan.png)  
+light: tab Week, tab 3 of 5: Today: Cloudy, low 72°, high 88°, 2% chance of rain > Bohle Plains (changed)
 
 ![light: tab Radar, tab 4 of 5](shots/017-light-tab-radar-tab-4-of-5.png)  
 light: tab Radar, tab 4 of 5
