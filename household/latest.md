@@ -1,9 +1,9 @@
 # household: success
 
-- commit: eba4378bd18bf1d7c82532783d1eee03fb2566f5
+- commit: 039a93bc2b4e8d91f973a401174c515dc01abc46
 - ref: main
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/47689563570
-- time: 2026-12-06T20:27:13Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/48148018916
+- time: 2026-12-08T20:27:21Z
 
 ## Errors
 ```
@@ -42,7 +42,7 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-conn
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796587290280.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796760004641.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -52,7 +52,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 51s
+BUILD SUCCESSFUL in 2m 28s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -63,13 +63,13 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## light
 
-- light: tab Week, tab 3 of 5: opened Today: Light showers, low 77°, high 85°, 79% chance of rain
+- light: tab Week, tab 3 of 5: opened Today: Partly cloudy, low 76°, high 87°, 2% chance of rain
 - Settings > Plenty Connect: opened a new screen
 - Settings > Plenty Connect > Sync now: changed something on the page
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
 - Settings > Plenty Connect > About Sync in the background: opened a dialog
 - Settings > Plenty Connect > About Encrypted link: opened a dialog
-- Settings > Plenty Connect > Sync now, Synced: **nothing happened**
+- Settings > Plenty Connect > Sync now, Synced: synced (the row may already read Synced)
 - Settings > Plenty Connect > Your places: changed something on the page
 - Settings > Plenty Connect > Settings and colours: changed something on the page
 - Settings > Other ways to sync: opened a new screen
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:9OqsFavD9mZpqg8ceeRbP-Yh4t7qpWkhp3C6ywjgytxHOjxabQ", "dev_i-FpxEhC.", "removed", null], ["s1:wWeQjQrvXhPdTDxEsYK8HZfv21PeSn8VKVD51aa5pusqRiki4as", "dev_XXIX6IEM.", "on", null], ["s1:N2gzlQgMOL0LMuyoGn4fYn-vuyMQHD9zbqTu7lUhIycH-lNaH5cIIkKU-2VJRqaAKOosdam_", "dev_otJrk2af.", "on", null]], "records": {"weather": {"per_jKdq7md8.": 2}}}
-- uninstalled and installed again: {"devices": [["s1:9OqsFavD9mZpqg8ceeRbP-Yh4t7qpWkhp3C6ywjgytxHOjxabQ", "dev_i-FpxEhC.", "removed", null], ["s1:wWeQjQrvXhPdTDxEsYK8HZfv21PeSn8VKVD51aa5pusqRiki4as", "dev_XXIX6IEM.", "on", null], ["s1:N2gzlQgMOL0LMuyoGn4fYn-vuyMQHD9zbqTu7lUhIycH-lNaH5cIIkKU-2VJRqaAKOosdam_", "dev_otJrk2af.", "removed", "dev_jHU4MZzz_mmN"], ["s1:N2gzlQgMOL0LMuyoGn4fYn-vuyMQHD9zbqTu7lUhIycH-lNaH5cIIkKU-2VJRqaAKOosdam_", "dev_jHU4MZzz.", "on", null]], "records": {"weather": {"per_jKdq7md8.": 2}}}
-- left and joined again: {"devices": [["s1:9OqsFavD9mZpqg8ceeRbP-Yh4t7qpWkhp3C6ywjgytxHOjxabQ", "dev_i-FpxEhC.", "removed", null], ["s1:wWeQjQrvXhPdTDxEsYK8HZfv21PeSn8VKVD51aa5pusqRiki4as", "dev_XXIX6IEM.", "on", null], ["s1:N2gzlQgMOL0LMuyoGn4fYn-vuyMQHD9zbqTu7lUhIycH-lNaH5cIIkKU-2VJRqaAKOosdam_", "dev_otJrk2af.", "removed", "dev_jHU4MZzz_mmN"], ["s1:N2gzlQgMOL0LMuyoGn4fYn-vuyMQHD9zbqTu7lUhIycH-lNaH5cIIkKU-2VJRqaAKOosdam_", "dev_jHU4MZzz.", "on", null]], "records": {"weather": {"per_jKdq7md8.": 2}}}
-1 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:i7djNeWpZ4iuctg81Ygd15sqebhG1m3qlpxOCElztlmYiuvMUA", "dev__Cd8vtFI.", "removed", null], ["s1:Q6xwO4J8Smjo6XRxDuUPL8GLH5uA45Gt3JF7llNkWBqyHaww53M", "dev_FKq3DIX5.", "on", null], ["s1:rFz6x8Af2PRXjdd6QRJ08eagJvxYf_YDM6pQ-mvO8VInyVegIWT_M0myWMdqcBhWvt7FBPL6", "dev_thTJHxhw.", "on", null]], "records": {"weather": {"per_b-32s_nY.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:i7djNeWpZ4iuctg81Ygd15sqebhG1m3qlpxOCElztlmYiuvMUA", "dev__Cd8vtFI.", "removed", null], ["s1:Q6xwO4J8Smjo6XRxDuUPL8GLH5uA45Gt3JF7llNkWBqyHaww53M", "dev_FKq3DIX5.", "on", null], ["s1:rFz6x8Af2PRXjdd6QRJ08eagJvxYf_YDM6pQ-mvO8VInyVegIWT_M0myWMdqcBhWvt7FBPL6", "dev_thTJHxhw.", "removed", "dev_RHcjm89gPTOm"], ["s1:rFz6x8Af2PRXjdd6QRJ08eagJvxYf_YDM6pQ-mvO8VInyVegIWT_M0myWMdqcBhWvt7FBPL6", "dev_RHcjm89g.", "on", null]], "records": {"weather": {"per_b-32s_nY.": 2}}}
+- left and joined again: {"devices": [["s1:i7djNeWpZ4iuctg81Ygd15sqebhG1m3qlpxOCElztlmYiuvMUA", "dev__Cd8vtFI.", "removed", null], ["s1:Q6xwO4J8Smjo6XRxDuUPL8GLH5uA45Gt3JF7llNkWBqyHaww53M", "dev_FKq3DIX5.", "on", null], ["s1:rFz6x8Af2PRXjdd6QRJ08eagJvxYf_YDM6pQ-mvO8VInyVegIWT_M0myWMdqcBhWvt7FBPL6", "dev_thTJHxhw.", "removed", "dev_RHcjm89gPTOm"], ["s1:rFz6x8Af2PRXjdd6QRJ08eagJvxYf_YDM6pQ-mvO8VInyVegIWT_M0myWMdqcBhWvt7FBPL6", "dev_RHcjm89g.", "on", null]], "records": {"weather": {"per_b-32s_nY.": 2}}}
+0 problems
 ```
