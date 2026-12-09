@@ -1,3 +1,4 @@
-**Plenty Weather 0.20.3 (beta)**
+**Plenty Weather  0.20.4 (beta)**
 
-- Built on the newest shared Plenty code, so it lines up with Plenty Connect 0.20.3 (Plenty Budget is in its list of apps; Plenty Camera, which has no sync, is not). Nothing else changes.
+- About has a Privacy row, the same in every Plenty app (it replaces Weather's own privacy policy row).
+- Sync now says when it's done, and big moves to a new phone go a piece at a time.
