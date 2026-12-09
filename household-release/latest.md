@@ -1,19 +1,15 @@
 # household-release: success
 
-- commit: 039a93bc2b4e8d91f973a401174c515dc01abc46
+- commit: 2cd10cbef6aefa02bec5ac087741153a2628bae5
 - ref: main
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/48148018916
-- time: 2026-12-08T20:30:27Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/48354698409
+- time: 2026-12-09T18:03:30Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:436:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -27,6 +23,10 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-conn
 > Task :plenty-apps:commons:bundleLibCompileToJarRelease
 
 > Task :app:compileFossReleaseKotlin
+w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:114:19 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:116:112 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:124:51 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
+w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:127:53 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/JoinQr.kt:167:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/SignInActivity.kt:35:50 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
 
@@ -42,7 +42,7 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-conn
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796760114125.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796837786628.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -52,7 +52,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 14s
+BUILD SUCCESSFUL in 3m 3s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -63,7 +63,7 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## light
 
-- light: tab Week, tab 3 of 5: opened Today: Partly cloudy, low 76°, high 87°, 2% chance of rain
+- light: tab Week, tab 3 of 5: opened Today: Cloudy, low 79°, high 87°, 1% chance of rain
 - Settings > Plenty Connect: opened a new screen
 - Settings > Plenty Connect > Sync now: changed something on the page
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:5Jz1GaF3ENk5fUHbw9lznJ_kglxaCEmTFgFG9qIVTBNe5lKS-w", "dev_hHXnX7f0.", "removed", null], ["s1:XusU1Rw4W6v6qdt0OgkpH_QmTsgxfJdPM5KiGP13-bzyB67YvHc", "dev_di_-XDBO.", "on", null], ["s1:pLdkUp018wmjcywZM-hZ9NOMyBLDA78JHemp0K4hbRVgC-Ue476oFx2dR3BXSmxE0NDRik7Y", "dev_AmCAb38X.", "on", null]], "records": {"weather": {"per_g1_aWvwT.": 2}}}
-- uninstalled and installed again: {"devices": [["s1:5Jz1GaF3ENk5fUHbw9lznJ_kglxaCEmTFgFG9qIVTBNe5lKS-w", "dev_hHXnX7f0.", "removed", null], ["s1:XusU1Rw4W6v6qdt0OgkpH_QmTsgxfJdPM5KiGP13-bzyB67YvHc", "dev_di_-XDBO.", "on", null], ["s1:pLdkUp018wmjcywZM-hZ9NOMyBLDA78JHemp0K4hbRVgC-Ue476oFx2dR3BXSmxE0NDRik7Y", "dev_AmCAb38X.", "removed", "dev_ucr4H1ZldY0E"], ["s1:pLdkUp018wmjcywZM-hZ9NOMyBLDA78JHemp0K4hbRVgC-Ue476oFx2dR3BXSmxE0NDRik7Y", "dev_ucr4H1Zl.", "on", null]], "records": {"weather": {"per_g1_aWvwT.": 2}}}
-- left and joined again: {"devices": [["s1:5Jz1GaF3ENk5fUHbw9lznJ_kglxaCEmTFgFG9qIVTBNe5lKS-w", "dev_hHXnX7f0.", "removed", null], ["s1:XusU1Rw4W6v6qdt0OgkpH_QmTsgxfJdPM5KiGP13-bzyB67YvHc", "dev_di_-XDBO.", "on", null], ["s1:pLdkUp018wmjcywZM-hZ9NOMyBLDA78JHemp0K4hbRVgC-Ue476oFx2dR3BXSmxE0NDRik7Y", "dev_AmCAb38X.", "removed", "dev_ucr4H1ZldY0E"], ["s1:pLdkUp018wmjcywZM-hZ9NOMyBLDA78JHemp0K4hbRVgC-Ue476oFx2dR3BXSmxE0NDRik7Y", "dev_ucr4H1Zl.", "on", null]], "records": {"weather": {"per_g1_aWvwT.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:Yht_AnCcwcF174ALuwMcw5iqaoDym8ja0KfFm5AgBr_gPObneA", "dev_LrXZjGk0.", "removed", null], ["s1:eH_TYtgK-TxCl8jHBXdvP7uo_uCJpzmkyBq7d64LkkkCyFpBNo8", "dev_vH5gPqu1.", "on", null], ["s1:mijVk-W3Cp-qK0qh5zOdPHtzqvEe8_6Wsn7rkQBcJJMxf5V3ivkb5ZzouKy7KhL41__aQqJi", "dev_KFiUoGdv.", "on", null]], "records": {"weather": {"per_xKwEkVre.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:Yht_AnCcwcF174ALuwMcw5iqaoDym8ja0KfFm5AgBr_gPObneA", "dev_LrXZjGk0.", "removed", null], ["s1:eH_TYtgK-TxCl8jHBXdvP7uo_uCJpzmkyBq7d64LkkkCyFpBNo8", "dev_vH5gPqu1.", "on", null], ["s1:mijVk-W3Cp-qK0qh5zOdPHtzqvEe8_6Wsn7rkQBcJJMxf5V3ivkb5ZzouKy7KhL41__aQqJi", "dev_KFiUoGdv.", "removed", "dev_1gquQGHikQPN"], ["s1:mijVk-W3Cp-qK0qh5zOdPHtzqvEe8_6Wsn7rkQBcJJMxf5V3ivkb5ZzouKy7KhL41__aQqJi", "dev_1gquQGHi.", "on", null]], "records": {"weather": {"per_xKwEkVre.": 2}}}
+- left and joined again: {"devices": [["s1:Yht_AnCcwcF174ALuwMcw5iqaoDym8ja0KfFm5AgBr_gPObneA", "dev_LrXZjGk0.", "removed", null], ["s1:eH_TYtgK-TxCl8jHBXdvP7uo_uCJpzmkyBq7d64LkkkCyFpBNo8", "dev_vH5gPqu1.", "on", null], ["s1:mijVk-W3Cp-qK0qh5zOdPHtzqvEe8_6Wsn7rkQBcJJMxf5V3ivkb5ZzouKy7KhL41__aQqJi", "dev_KFiUoGdv.", "removed", "dev_1gquQGHikQPN"], ["s1:mijVk-W3Cp-qK0qh5zOdPHtzqvEe8_6Wsn7rkQBcJJMxf5V3ivkb5ZzouKy7KhL41__aQqJi", "dev_1gquQGHi.", "on", null]], "records": {"weather": {"per_xKwEkVre.": 2}}}
 0 problems
 ```
