@@ -109,9 +109,6 @@ class WeatherSettingsActivity : WeatherBaseActivity() {
                     s(R.string.w_credit_socket) to "https://github.com/chris-horner/SocketWeather",
                     s(R.string.w_credit_okhttp) to "https://square.github.io/okhttp/",
                 ),
-                extra = listOf(
-                    SettingsRow.Action(s(R.string.w_privacy_policy)) { a -> SharedPages.openLink(a, org.plentysoftware.welcome.PlentyWelcome.PRIVACY_URL) },
-                ),
             ),
         )
     }

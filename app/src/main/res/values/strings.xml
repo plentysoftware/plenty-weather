@@ -128,7 +128,6 @@
     <string name="w_n_rain_info">A notification when rain is about to start at a place, once per wet spell.</string>
     <string name="w_n_daily">Daily forecast</string>
     <string name="w_n_daily_info">The day\'s forecast for your first place each morning.</string>
-    <string name="w_privacy_policy">Privacy policy</string>
     <string name="w_credit_bom">Forecasts, observations, warnings and radar pictures: Bureau of Meteorology, for personal use</string>
     <string name="w_credit_open_meteo">Models, air quality and place search: Open-Meteo (CC BY 4.0)</string>
     <string name="w_credit_osm">The map for picking a place: OpenStreetMap contributors, shown with osmdroid (Apache-2.0)</string>

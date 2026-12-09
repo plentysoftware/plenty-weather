@@ -22,6 +22,8 @@ class WeatherApp : org.fossify.commons.FossifyApp() {
         WeatherPrefs.register()
         Units.moveToFormat(this)
         org.plentysoftware.share.PlentyData.app = WeatherData
+        // Weather keeps its places and settings on Plenty Connect its own way ("<person>.settings" in weather)
+        org.plentysoftware.connect.ConnectSettingsCopy.enabled = false
         org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf(
             WeatherSync.KIND_PLACES to getString(R.string.w_sync_places),
             WeatherSync.KIND_SETTINGS to getString(R.string.w_sync_settings),
