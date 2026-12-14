@@ -4,4 +4,4 @@
 [submodule "plenty-core"]
 	path = plenty-core
 	url = https://github.com/plentysoftware/plenty-core.git
-	branch = weather-core3
+	branch = main

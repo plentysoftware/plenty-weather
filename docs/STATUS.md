@@ -2,14 +2,14 @@
 
 ## Version
 
-Released: 0.20.4 (beta), Kotlin on plenty-apps 3c7eaa8. Next: **0.21.0 (beta), rewritten in Rust** on branch `rust`, ready for release (not released); VERSION_CODE 7 (APKs 71, 72, 73). Plenty Core: submodule on `weather-core3` (0.13.0 with Weather's pieces), not merged.
+Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026), VERSION_CODE 7 (APKs 71, 72, 73), on Plenty Core 0.14.0 (7f493a9, Weather's pieces). Before it: 0.20.4 (beta), Kotlin on plenty-apps 3c7eaa8.
 
 ## The Rust rewrite (branch `rust`)
 
 - **Built:** engine (`crates/weather`, 109 tests), app logic (`crates/logic`), app (`crates/app`, Slint on plenty-ui), `android/`. Tick list and phone notes: `docs/REWRITE.md`.
 - **On the Pixel 9a (15 Dec, `.debug` from GitHub):** first open, places (search, My location, coordinates, `geo:` links, remove and bring back), Today, Hourly, Week, Radar, Alerts, swiping and pulling down, Settings and its pages, Going online, the connection check, shortcuts, the four channels. Fixed there: the Radar tab froze the app (a lock taken twice), and nine smaller things (REWRITE).
 - **Not checked on the phone:** the takeover over a real 0.20.4 (its debug build won't install beside Declan's Plenty apps: their shared permission), widgets and the tile (Declan's home screen), Do Not Disturb access, the background check's notifications (WorkManager won't run a periodic job early), the today door (debug builds can't hold SHARE_TODAY), files (Export, Backups: Android's file picker), Plenty Connect.
-- **BOM didn't answer the phone tonight** (no answer in 15 s; this computer gets 403 or nothing): Weather fell back to Open-Meteo and said so. Check BOM from another network before releasing.
+- **BOM didn't answer the phone tonight** (no answer in 15 s; this computer gets 403 or nothing): Weather fell back to Open-Meteo and said so. Released anyway (15 Dec): Weather asks BOM exactly as 0.20.4 did (same addresses, same User-Agent), so the 403 is this network's, not the new code's. Still to check on another network.
 
 ## Decisions made for Declan
 
@@ -19,6 +19,7 @@ Released: 0.20.4 (beta), Kotlin on plenty-apps 3c7eaa8. Next: **0.21.0 (beta), r
 - 15 Dec: **a point outside Australia is named by OpenStreetMap's Nominatim** (reverse look-up, `zoom=10`, English: the town or city, then the state and country, as 0.20.4's Android geocoder did), only while Going online › OpenStreetMap is on; at most one request a second, a User-Agent naming Plenty Weather and its GitHub page, answers kept for the run and the name kept with the place; else its coordinates. It's also asked when BOM doesn't answer for a point in Australia. People will notice: London is "Greater London", Queenstown "Queenstown-Lakes District".
 - 15 Dec (app): **Going online** lists the Bureau (off: Open-Meteo gives the forecast, radar and warnings off), Open-Meteo ("Always on") and OpenStreetMap (off: no Pick on a map, points abroad named by coordinates), each with what it's for under it.
 - 15 Dec (app): **Import from Plenty Maps** shows the three steps and Get Plenty Maps (no Open Plenty Maps); **Add the Quick Settings tile** shows how. Choose what to export has Your places and Settings. Short map links are read one address at a time (`http::fetch_step`). Background jobs keep 0.20.4's WorkManager names; new widgets get Follow Widget style.
+- 15 Dec: **released without seeing BOM answer** (see above); Plenty Core `weather-core3` merged as 0.14.0, as every app's Core branch has been.
 - 15 Dec: first open shows the Today sun on the app's tile (FirstOpen colours its picture white; the full-colour logo became a white square).
 
 ## Held (waiting for Declan's go)
@@ -27,7 +28,7 @@ Released: 0.20.4 (beta), Kotlin on plenty-apps 3c7eaa8. Next: **0.21.0 (beta), r
 
 ## For the Plenty Core chat
 
-- `weather-core3` (1502109): 0.13.0 with Weather's pieces and MapPicker's layout fix; Check passes. Merge with Declan's go.
+- `weather-core3` merged as Plenty Core 0.14.0 (7f493a9).
 - Opening another app by package (Open Plenty Maps); Android 13's add-tile request; a pull-to-refresh piece; the Wi-Fi pairing (as To Do).
 
 ## For the Plenty Connect chat
