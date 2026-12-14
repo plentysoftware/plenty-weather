@@ -104,3 +104,29 @@ Each line of the inventory as the app now has it. A line gets its tick only once
 - **Shortcuts and the tile:** Radar (`radar`), Alerts (`alerts`), Add a place (`add_place`); RadarTile opens the Radar tab.
 - **Today door:** TodayProvider at `${applicationId}.today`, SHARE_TODAY, 0.20.4's type and columns (nulls where 0.20.4 had them), nothing when Share today's forecast is off.
 - **Data:** the takeover in `Kept::open_on`, Plenty Connect's two records (`connect::round`), Weather's file both ways and Export everything, the settings file, Backups to a folder and Plenty Connect, Transfer between devices, the folder sync.
+
+## On the Pixel 9a (15 Dec, `.debug` from GitHub's build)
+
+Thirteen checks. Passed: 1 first open (Start fresh; Hide from screenshots is on until the one-time question is
+answered, so the screen can't be captured until then) · 2 places: search (Open-Meteo's answered; BOM's didn't),
+Use my location with the progress window, coordinates, a `geo:` link, Pick on a map with its pin and name · 3 a
+point abroad named by Nominatim ("Greater London", "England, United Kingdom"), and by coordinates with OpenStreetMap
+off · 4 Today (next hour, 24 hours, 7 days, tiles, problems line, credits) · 5 Hourly (chips, 48-hour chart, list,
+pull down) · 6 Week (a day open) · 7 Radar over BOM's FTP (picture, place's dot, ranges, timeline, play) and
+Radar isn't on outside Australia · 8 Alerts (none, Notify me about) · 9 sideways swipes between places · 10
+Settings in the fixed order, Weather sources, Privacy and security with Going online (OpenStreetMap off hides Pick on
+a map), Your data, Recycle bin (remove, bring back) · 11 the connection check · 12 the Alerts shortcut and the four
+channels with 0.20.4's ids · 13 places, settings and the last weather kept across a restart.
+
+Fixed from the phone: the Radar tab froze the app (the kept lock taken twice in `radar::show_frame`); an open day on
+Week didn't push the next down; the problems line ran off both sides; a tab opened where the last one was scrolled;
+the connection check's ✕ was a box (not in the font); first open's logo was a white square (the fix not seen yet: a fresh first open hides from screenshots); Going online's switches
+didn't say what they're for; Use my location stalled when location was allowed meanwhile; "0 of 0 weather services"
+before the asking starts; Pick on a map's zoom buttons half off screen and Add below it (Plenty Core, weather-core3).
+
+Not checked: the takeover over a real 0.20.4 (its debug build won't install beside Declan's Plenty apps, which own
+the shared SHARE_PAIR permission) · widgets and the Quick Settings tile (Declan's home screen) · Do Not Disturb
+access · the background check's notifications (WorkManager won't run its periodic job early) · the today door
+(debug builds can't hold SHARE_TODAY) · Export, Backups, the folder sync (Android's file picker would write to
+Declan's storage) · Plenty Connect · BOM's own answers (BOM didn't answer this house tonight; Weather fell back to
+Open-Meteo and said so) · pinch on the radar and the map (adb can't pinch).
