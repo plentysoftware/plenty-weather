@@ -1,4 +1,1 @@
-**Plenty Weather  0.20.4 (beta)**
-
-- About has a Privacy row, the same in every Plenty app (it replaces Weather's own privacy policy row).
-- Sync now says when it's done, and big moves to a new phone go a piece at a time.
+Rewritten in Rust on Plenty Core. Everything is where it was, plus: tap the place's name to switch places, a 48-hour chart, buttons on warning and rain notifications, shortcuts and a Quick Settings tile for the radar, and scheduled backups.

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The names and icon colour Android shows (0.20.4's), the only words Android needs outside Rust -->
+<resources>
+    <string name="app_name">Plenty Weather</string>
+    <string name="app_home_name">Weather</string>
+    <string name="settings">Settings</string>
+    <string name="wx_tile_radar">Radar</string>
+    <string name="wx_widgets_desc">The weather on your home screen.</string>
+    <color name="weather_icon_background">#FF1D5FA6</color>
+</resources>

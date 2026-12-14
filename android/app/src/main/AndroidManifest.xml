@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- the weather services (BOM, Open-Meteo), BOM's radar FTP, OpenStreetMap's map while Pick on a map is open,
+         a short map link's own host after yes, and your Plenty Connect server -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- My location: rough location only (about a suburb), only while Weather is open -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- warnings, rain starting soon, the daily forecast -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- emergency warnings may sound through Do Not Disturb, once you allow it -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <!-- Today's forecast for other Plenty apps (Plenty Clock's morning read-out): declared exactly as in 0.20.4 -->
+    <permission android:name="org.plentysoftware.permission.SHARE_TODAY" android:protectionLevel="signature" />
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false" android:extractNativeLibs="false" android:appCategory="productivity">
+        <!-- the Rust library plenty-shell loads when the app isn't open (the background check, widgets, the door, sync) -->
+        <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_weather" />
+        <activity android:name="android.app.NativeActivity" android:exported="true" android:label="@string/app_home_name"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_weather" />
+        </activity>
+        <!-- 0.20.4's main activity's name, kept so home-screen icons keep working; a place from another app comes in
+             here: Plenty Maps' Share, any geo: link, or a map link shared as text -->
+        <activity-alias android:name="org.plentysoftware.weather.MainActivity" android:exported="true"
+            android:label="@string/app_home_name" android:targetActivity="android.app.NativeActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_weather" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter android:label="@string/app_home_name">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="geo" />
+            </intent-filter>
+            <intent-filter android:label="@string/app_home_name">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity-alias>
+        <!-- Android's app-settings button: 0.20.4's alias name -->
+        <activity-alias android:name="org.plentysoftware.weather.SettingsEntry" android:exported="true"
+            android:label="@string/settings" android:targetActivity="android.app.NativeActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_weather" />
+            <intent-filter>
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+        <!-- the widget: 0.20.4's class name and info, so placed widgets survive; plenty-shell's PlentyWidget inside -->
+        <receiver android:name="org.plentysoftware.weather.WeatherWidget" android:exported="false" android:label="@string/app_home_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/weather_widget_info" />
+        </receiver>
+        <!-- a widget's setup as it's added: 0.20.4's class name, plenty-shell's PlentyWidgetSetup inside -->
+        <activity android:name="org.plentysoftware.weather.WidgetSetupActivity" android:exported="true"
+            android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity>
+        <!-- today's forecast (read only), for Plenty apps holding SHARE_TODAY: 0.20.4's address, type and permission -->
+        <provider android:name="org.plentysoftware.weather.TodayProvider" android:authorities="${applicationId}.today"
+            android:exported="true"
+            android:readPermission="org.plentysoftware.permission.SHARE_TODAY"
+            android:writePermission="org.plentysoftware.permission.SHARE_TODAY">
+            <meta-data android:name="org.plentysoftware.table_type"
+                android:value="vnd.android.cursor.item/vnd.org.plentysoftware.today" />
+        </provider>
+        <!-- the Quick Settings tile "Radar" (new in 0.21.0) -->
+        <service android:name="org.plentysoftware.weather.RadarTile" android:exported="true"
+            android:icon="@drawable/wx_tile_radar" android:label="@string/wx_tile_radar"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="org.plentysoftware.tile_open" android:value="radar" />
+        </service>
+    </application>
+</manifest>

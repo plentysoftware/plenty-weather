@@ -345,19 +345,23 @@ In **Places**, tap **⋮** next to the place, then **Share with someone**. Their
 
 ## Credits
 
-Built on [Bureau of Meteorology](https://www.bom.gov.au/), [Open-Meteo](https://open-meteo.com/), [Socket Weather (how the BOM data is read)](https://github.com/chris-horner/SocketWeather), [osmdroid](https://github.com/osmdroid/osmdroid), [OkHttp](https://github.com/square/okhttp), [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and [Fossify Commons](https://github.com/FossifyOrg/Commons). Thank you to everyone who made them.
+Built on [Bureau of Meteorology](https://www.bom.gov.au/) (forecasts, observations, warnings and radar pictures, for personal use), [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (the map for picking a place), and how to read BOM's data learned from [Socket Weather](https://github.com/chris-horner/SocketWeather) by Chris Horner. Written in Rust on Plenty Core. Thank you to everyone who made them.
 
 | Also uses | Licence |
 |---|---|
-| [osmdroid](https://github.com/osmdroid/osmdroid) | Apache-2.0 |
-
-And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://apps.plentysoftware.org/credits/).
+| [Slint](https://slint.dev/) | GPL-3.0 (community licence) |
+| [jiff](https://github.com/BurntSushi/jiff) | MIT or Unlicense |
+| [serde_json](https://github.com/serde-rs/json) | MIT or Apache-2.0 |
+| [png](https://github.com/image-rs/image-png) | MIT or Apache-2.0 |
+| [ureq](https://github.com/algesten/ureq) and [rustls](https://github.com/rustls/rustls) | MIT or Apache-2.0 |
+| [zip](https://github.com/zip-rs/zip2) | MIT |
+| [zxing-android-embedded](https://github.com/journeyapps/zxing-android-embedded) | Apache-2.0 |
 
 ## Privacy
 
 No ads, no account, no analytics, no tracking. Your data stays on your phone, on your own Plenty Connect server if you join one (only you can see Weather's records there), and on your other phone if you pair it.
 
-Weather asks the Bureau of Meteorology and Open-Meteo about the places you add, straight from your phone: only the place is sent, nothing about you. BOM's radar pictures come from BOM's public radar server, which only offers them unencrypted (only which radar is asked for). A short map link (like `maps.app.goo.gl`) is only opened after you say yes. Picking a place on a map loads OpenStreetMap's map pictures. Other Plenty apps on your phone can read today's forecast for your first place, unless you turn that off.
+Weather asks the Bureau of Meteorology and Open-Meteo about the places you add, straight from your phone: only the place is sent, nothing about you. BOM's radar pictures come from BOM's public radar server, which only offers them unencrypted (only which radar is asked for). A short map link (like `maps.app.goo.gl`) is only opened after you say yes. Picking a place on a map loads OpenStreetMap's map pictures (tile.openstreetmap.org), only while it's open. Settings › Privacy and security › Going online lists every service Weather reaches. Other Plenty apps on your phone can read today's forecast for your first place, unless you turn that off.
 
 ## Part of Plenty Apps
 
