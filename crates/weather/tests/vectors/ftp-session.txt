@@ -1,0 +1,27 @@
+> USER anonymous
+< 331 Please specify the password.
+> PASS ftp@example.com
+< 230 Login successful.
+> PWD
+< 257 "/"
+> CWD anon
+< 250 Directory successfully changed.
+> CWD gen
+< 250 Directory successfully changed.
+> CWD radar
+< 250 Directory successfully changed.
+> PASV
+< 227 Entering Passive Mode (134,178,253,145,180,209).
+> TYPE I
+< 200 Switching to Binary mode.
+> SIZE IDR1063.T.202612140814.png
+< 213 1705
+> RETR IDR1063.T.202612140814.png
+< 150 Opening BINARY mode data connection for IDR1063.T.202612140814.png (1705 bytes).
+< 226 Transfer complete.
+> PASV
+< 227 Entering Passive Mode (134,178,253,145,46,4).
+> TYPE I
+< 200 Switching to Binary mode.
+> SIZE IDR1063.nothere.png
+< 550 Could not get file size.

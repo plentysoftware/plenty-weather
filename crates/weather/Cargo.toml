@@ -1,0 +1,13 @@
+[package]
+name = "weather"
+description = "Plenty Weather's engine: places, settings, units, BOM's and Open-Meteo's requests and answers, the forecast put together, warnings, radar maths, notifications, the today door, import and export, sync records, and the words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[lints]
+workspace = true
