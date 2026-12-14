@@ -275,6 +275,7 @@ fn set_value(
             let mut t = st.t();
             t.own.backup_every = text(v);
             t.save_app();
+            weather_logic::alerts::schedule(phone, &t);
             return;
         }
         "keep" => {
@@ -947,6 +948,7 @@ fn settings_action(
                 let _ = slint::invoke_from_event_loop(move || {
                     if let Some(win) = w3.upgrade() {
                         win.invoke_tick();
+                        win.invoke_reschedule();
                     }
                 });
             }));
@@ -1358,6 +1360,10 @@ fn wire_dialogs(win: &WeatherWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPho
             take_copy(&win, &s, phone.as_ref(), &kind, None);
         }
         s.locked_file = None;
+    });
+    on!(win, st, phone, on_reschedule, || {
+        let s = st.borrow();
+        weather_logic::alerts::schedule(phone.as_ref(), &s.t());
     });
     on!(win, st, phone, on_tick, || {
         let mut s = st.borrow_mut();
