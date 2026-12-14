@@ -33,10 +33,17 @@ pub fn fetch(url: &str) -> Result<String, String> {
         .map_err(|e| why(&e))
 }
 
-/// When Nominatim was last asked, and its answers this run (by address), so it's asked at most once a second and
+/// When Nominatim was last asked, and its answers this run (address, text), so it's asked at most once a second and
 /// never twice about the same point.
-static NOMINATIM: std::sync::Mutex<(Option<std::time::Instant>, Vec<(String, String)>)> =
-    std::sync::Mutex::new((None, Vec::new()));
+struct Nominatim {
+    last: Option<std::time::Instant>,
+    answers: Vec<(String, String)>,
+}
+
+static NOMINATIM: std::sync::Mutex<Nominatim> = std::sync::Mutex::new(Nominatim {
+    last: None,
+    answers: Vec::new(),
+});
 
 /// Asks OpenStreetMap's Nominatim (its own User-Agent, at most one request a second, one at a time; the last 32
 /// answers kept): its text, or why not.
@@ -48,23 +55,23 @@ pub fn fetch_nominatim(url: &str) -> Result<String, String> {
     let mut kept = NOMINATIM
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
-    if let Some((_, t)) = kept.1.iter().find(|(u, _)| u == url) {
+    if let Some((_, t)) = kept.answers.iter().find(|(u, _)| u == url) {
         return Ok(t.clone());
     }
     let gap = Duration::from_millis(nominatim::GAP_MS);
-    if let Some(wait) = kept.0.and_then(|last| gap.checked_sub(last.elapsed())) {
+    if let Some(wait) = kept.last.and_then(|last| gap.checked_sub(last.elapsed())) {
         std::thread::sleep(wait);
     }
     let ua = nominatim::user_agent(crate::VERSION);
     let got = plenty_sync::http::fetch_limited(url, FetchLimits::WEATHER, &[("User-Agent", &ua)])
         .map(|b| String::from_utf8_lossy(&b).into_owned())
         .map_err(|e| why(&e));
-    kept.0 = Some(std::time::Instant::now());
+    kept.last = Some(std::time::Instant::now());
     if let Ok(t) = &got {
-        if kept.1.len() >= 32 {
-            kept.1.remove(0);
+        if kept.answers.len() >= 32 {
+            kept.answers.remove(0);
         }
-        kept.1.push((url.to_string(), t.clone()));
+        kept.answers.push((url.to_string(), t.clone()));
     }
     got
 }
