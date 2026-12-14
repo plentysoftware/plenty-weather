@@ -1,0 +1,30 @@
+220-Welcome to the Bureau of Meteorology FTP service.
+220-
+220-                              Disclaimer
+220-
+220-You accept all risks and responsibility for losses, damages, costs and
+220-other consequences resulting directly or indirectly from using this site and
+220-any information or material available from it.
+220-
+220-To the maximum permitted by law, the Bureau of Meteorology excludes all
+220-liability to any person arising directly or indirectly from using this
+220-site and any information or material available from it.
+220-
+220-Always Check the Information
+220-
+220-Information at this site:
+220-
+220-. is general information provided as part of the Bureau of Meteorology's
+220-  statutory role in the dissemination of information relating to
+220-  meteorology.
+220-. is subject to the uncertainties of scientific and technical research
+220-. may not be accurate, current or complete
+220-. is subject to change without notice
+220-. is not a substitute for independent professional advice and users
+220-  should obtain any appropriate professional advice relevant to their
+220-  particular circumstances
+220-. the material on this web site may include the views or recommendations
+220-  of third parties, which do not necessarily reflect the views of the
+220-  Bureau of Meteorology or indicate its commitment to a particular course of
+220-  action.
+220 
