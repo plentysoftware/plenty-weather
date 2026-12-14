@@ -95,7 +95,12 @@ pub fn is_door_path(segments: &[&str]) -> bool {
 }
 
 /// The row for `place` (the first place) and its kept weather, or `None` (sharing off, nothing yet).
-pub fn row(sharing: bool, place: Option<&Place>, weather: Option<&Weather>, fahrenheit: bool) -> Option<Row> {
+pub fn row(
+    sharing: bool,
+    place: Option<&Place>,
+    weather: Option<&Weather>,
+    fahrenheit: bool,
+) -> Option<Row> {
     if !sharing {
         return None;
     }
@@ -192,10 +197,17 @@ mod tests {
 
     #[test]
     fn one_row_in_celsius() {
-        let w = weather(Some(now(Some(31.4))), vec![day(Some(24.0), Some(70))], vec![]);
+        let w = weather(
+            Some(now(Some(31.4))),
+            vec![day(Some(24.0), Some(70))],
+            vec![],
+        );
         let r = row(true, Some(&place()), Some(&w), false).unwrap();
         assert_eq!(r.cell("place"), Some(Cell::Text("Aitkenvale".into())));
-        assert_eq!((r.temp, r.high, r.low, r.rain), (Some(31), Some(33), Some(24), Some(70)));
+        assert_eq!(
+            (r.temp, r.high, r.low, r.rain),
+            (Some(31), Some(33), Some(24), Some(70))
+        );
         assert_eq!(r.summary.as_deref(), Some("partly cloudy"));
         assert_eq!(r.unit, "C");
         assert_eq!(r.updated, 1_700_000_000_000);
@@ -211,11 +223,18 @@ mod tests {
             title: "Severe Thunderstorm Warning for Townsville".into(),
             ..Warning::default()
         };
-        let w = weather(Some(now(Some(31.4))), vec![day(Some(24.0), Some(70))], vec![x]);
+        let w = weather(
+            Some(now(Some(31.4))),
+            vec![day(Some(24.0), Some(70))],
+            vec![x],
+        );
         let r = row(true, Some(&place()), Some(&w), true).unwrap();
         assert_eq!((r.temp, r.high, r.low), (Some(89), Some(91), Some(75)));
         assert_eq!(r.unit, "F");
-        assert_eq!(r.warning.as_deref(), Some("Severe Thunderstorm Warning for Townsville"));
+        assert_eq!(
+            r.warning.as_deref(),
+            Some("Severe Thunderstorm Warning for Townsville")
+        );
     }
 
     #[test]
@@ -225,17 +244,31 @@ mod tests {
         assert_eq!((r.temp, r.low, r.rain), (None, None, None));
         assert_eq!(r.summary.as_deref(), Some("storms"));
         assert_eq!(r.updated, 1_699_999_000_000);
-        assert_eq!(row(true, Some(&place()), Some(&weather(None, vec![], vec![])), false), None);
+        assert_eq!(
+            row(
+                true,
+                Some(&place()),
+                Some(&weather(None, vec![], vec![])),
+                false
+            ),
+            None
+        );
         assert_eq!(row(false, Some(&place()), Some(&w), false), None);
         assert_eq!(row(true, None, Some(&w), false), None);
         let wet = weather(Some(now(None)), vec![day(None, Some(140))], vec![]);
-        assert_eq!(row(true, Some(&place()), Some(&wet), false).unwrap().rain, Some(100));
+        assert_eq!(
+            row(true, Some(&place()), Some(&wet), false).unwrap().rain,
+            Some(100)
+        );
     }
 
     #[test]
     fn the_door() {
         assert_eq!(projection(None), COLUMNS.to_vec());
-        assert_eq!(projection(Some(&["temp", "nope", "place"])), vec!["temp", "place"]);
+        assert_eq!(
+            projection(Some(&["temp", "nope", "place"])),
+            vec!["temp", "place"]
+        );
         assert_eq!(projection(Some(&["nope"])), COLUMNS.to_vec());
         assert!(is_door_path(&["today"]));
         assert!(!is_door_path(&["today", "x"]));

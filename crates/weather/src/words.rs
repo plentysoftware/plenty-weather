@@ -81,11 +81,12 @@ pub fn count(key: &str, n: i64) -> String {
     fill(&k, &[&n.to_string()])
 }
 
-
 /// "a, b and c" (one item is itself; none is "").
 pub fn list(parts: &[String]) -> String {
     match parts.split_last() {
-        Some((last, rest)) if !rest.is_empty() => format!("{} {} {last}", rest.join(", "), w("w_and")),
+        Some((last, rest)) if !rest.is_empty() => {
+            format!("{} {} {last}", rest.join(", "), w("w_and"))
+        }
         Some((last, _)) => last.clone(),
         None => String::new(),
     }
@@ -106,7 +107,10 @@ mod tests {
         );
         assert_eq!(count("w_imported", 1), "Added 1 place");
         assert_eq!(count("w_imported", 3), "Added 3 places");
-        assert_eq!(fill("w_step_of", &["1", "2", "Finding where you are…"]), "Step 1 of 2: Finding where you are…");
+        assert_eq!(
+            fill("w_step_of", &["1", "2", "Finding where you are…"]),
+            "Step 1 of 2: Finding where you are…"
+        );
     }
 
     #[test]
@@ -117,6 +121,26 @@ mod tests {
         for k in new.keys() {
             assert!(!old.contains_key(k), "{k} is already one of 0.20.4's words");
         }
+    }
+
+    #[test]
+    fn every_word_the_engine_asks_for_is_there() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+        let mut missing = Vec::new();
+        for entry in std::fs::read_dir(dir).unwrap() {
+            let text = std::fs::read_to_string(entry.unwrap().path()).unwrap();
+            for (i, _) in text.match_indices("\"w_") {
+                let key: String = text[i + 1..]
+                    .chars()
+                    .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
+                    .collect();
+                // a key made with format! ("w_tile_{id}") ends with "_"
+                if !key.ends_with('_') && !has(&key) && !has(&format!("{key}#other")) {
+                    missing.push(key);
+                }
+            }
+        }
+        assert!(missing.is_empty(), "no words for {missing:?}");
     }
 
     #[test]

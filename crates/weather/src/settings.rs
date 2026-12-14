@@ -123,14 +123,18 @@ pub fn ok_tiles(v: &str) -> bool {
 /// Every setting people choose, in 0.20.4's `DEFAULTS` order, then this phone's own.
 pub const SETTINGS: &[Setting] = &[
     t("unit_wind", "", |v| units::WIND_CHOICES.contains(&v)),
-    t("unit_pressure", "", |v| units::PRESSURE_CHOICES.contains(&v)),
+    t("unit_pressure", "", |v| {
+        units::PRESSURE_CHOICES.contains(&v)
+    }),
     t("src_forecast", BOM, |v| v == BOM || v == OM),
     t("src_now", BOM, |v| v == BOM || v == OM),
     t("src_warnings", BOM, |v| v == BOM || v == OFF),
     t("src_radar", BOM, |v| v == BOM || v == OFF),
     t("src_air", OM, |v| v == OM || v == OFF),
     t("om_model", "best_match", |v| openmeteo::MODELS.contains(&v)),
-    t("om_mode", "public", |v| ["public", "key", "own"].contains(&v)),
+    t("om_mode", "public", |v| {
+        ["public", "key", "own"].contains(&v)
+    }),
     t(
         "tiles",
         "wind,rain,air,humidity,uv,visibility,pressure,feels,sun,moon,fire,pollen",
@@ -214,7 +218,9 @@ pub fn is_secret(name: &str) -> bool {
         "passkey",
         "apikey",
     ];
-    const WORDS: [&str; 8] = ["pin", "pins", "key", "keys", "hash", "hashes", "url", "urls"];
+    const WORDS: [&str; 8] = [
+        "pin", "pins", "key", "keys", "hash", "hashes", "url", "urls",
+    ];
     let lower = name.to_lowercase();
     if ANYWHERE.iter().any(|s| lower.contains(s)) {
         return true;
@@ -235,7 +241,9 @@ pub fn is_secret(name: &str) -> bool {
         cur.push(c);
     }
     words.push(cur);
-    words.iter().any(|w| WORDS.contains(&w.to_lowercase().as_str()))
+    words
+        .iter()
+        .any(|w| WORDS.contains(&w.to_lowercase().as_str()))
         || WORDS.iter().any(|w| lower.ends_with(w))
 }
 
@@ -265,7 +273,10 @@ fn whole(v: &Value) -> Option<i64> {
 pub fn check(key: &str, value: &Value) -> Result<Value, SettingError> {
     let s = find(key).ok_or(SettingError::Unknown)?;
     match s.kind {
-        Kind::Bool(_) => value.as_bool().map(Value::from).ok_or(SettingError::WrongKind),
+        Kind::Bool(_) => value
+            .as_bool()
+            .map(Value::from)
+            .ok_or(SettingError::WrongKind),
         Kind::Int { min, max, .. } => {
             let n = whole(value).ok_or(SettingError::WrongKind)?;
             if (min..=max).contains(&n) {
@@ -397,7 +408,13 @@ impl Settings {
             let Some(ok) = accept(k, v) else { continue };
             if let Some((_, safe)) = GUARDED.iter().find(|(g, _)| g == k) {
                 let Some(safe) = safe else { continue };
-                if ok.as_str() != Some(*safe) || self.get(k).and_then(|c| c.as_str().map(str::to_string)).as_deref() == Some(*safe) {
+                if ok.as_str() != Some(*safe)
+                    || self
+                        .get(k)
+                        .and_then(|c| c.as_str().map(str::to_string))
+                        .as_deref()
+                        == Some(*safe)
+                {
                     continue;
                 }
             }
@@ -478,14 +495,10 @@ pub fn tile_name(id: &str) -> String {
 /// A setting's choices on its page, as (value, words), in the page's order. `metric` and `h24` come from Format.
 pub fn choices(key: &str, metric: bool, h24: bool) -> Vec<(Value, String)> {
     let text = |list: &[(&str, &str)]| -> Vec<(Value, String)> {
-        list.iter()
-            .map(|(v, k)| (Value::from(*v), w(k)))
-            .collect()
+        list.iter().map(|(v, k)| (Value::from(*v), w(k))).collect()
     };
     let ints = |list: &[(i64, &str)]| -> Vec<(Value, String)> {
-        list.iter()
-            .map(|(v, k)| (Value::from(*v), w(k)))
-            .collect()
+        list.iter().map(|(v, k)| (Value::from(*v), w(k))).collect()
     };
     match key {
         "src_forecast" => text(&[(BOM, "w_opt_bom"), (OM, "w_opt_open_meteo")]),
@@ -748,7 +761,9 @@ mod tests {
         assert_eq!(s.text("om_model"), "best_match");
         assert_eq!(s.text("om_mode"), "public");
         assert_eq!(s.tiles(), TILES.to_vec());
-        assert!(s.bool("n_warnings") && s.bool("n_urgent") && s.bool("n_rain") && s.bool("share_today"));
+        assert!(
+            s.bool("n_warnings") && s.bool("n_urgent") && s.bool("n_rain") && s.bool("share_today")
+        );
         assert_eq!(s.int("n_daily"), -1);
         assert_eq!(s.text("n_places"), "all");
         assert_eq!(s.int("n_every"), 30);
@@ -777,7 +792,10 @@ mod tests {
         assert_eq!(check("n_every", &json!(10)), Err(SettingError::OutOfRange));
         assert_eq!(check("n_every", &json!("30")), Err(SettingError::WrongKind));
         assert_eq!(check("n_daily", &json!(390)), Ok(json!(390)));
-        assert_eq!(check("om_server", &json!("http://x")), Err(SettingError::NotAllowed));
+        assert_eq!(
+            check("om_server", &json!("http://x")),
+            Err(SettingError::NotAllowed)
+        );
         assert_eq!(check("x", &json!(1)), Err(SettingError::Unknown));
         assert_eq!(accept("n_every", &json!(5)), Some(json!(15)));
         assert_eq!(accept("n_every", &json!(99999)), Some(json!(1440)));
@@ -805,8 +823,14 @@ mod tests {
         s.set("om_mode", &json!("own")).unwrap();
         s.set("unit_wind", &json!("kn")).unwrap();
         let snap = s.snapshot();
-        assert_eq!(snap.keys().collect::<Vec<_>>(), vec!["om_mode", "unit_wind"]);
-        assert_eq!(s.sync_values().keys().collect::<Vec<_>>(), vec!["unit_wind"]);
+        assert_eq!(
+            snap.keys().collect::<Vec<_>>(),
+            vec!["om_mode", "unit_wind"]
+        );
+        assert_eq!(
+            s.sync_values().keys().collect::<Vec<_>>(),
+            vec!["unit_wind"]
+        );
         assert_eq!(s.open_meteo().base, "https://om.example");
         s.reset_all();
         assert_eq!(s.text("om_key"), "k");
@@ -837,8 +861,10 @@ mod tests {
 
     #[test]
     fn the_takeover_keeps_this_phones_own() {
-        let old = obj(json!({"selected": 2, "om_key": "abc", "om_mode": "key", "n_every": 60,
-            "was_units_moved_to_format": true, "unit_temp": "f", "tiles": "wind,moon"}));
+        let old = obj(
+            json!({"selected": 2, "om_key": "abc", "om_mode": "key", "n_every": 60,
+            "was_units_moved_to_format": true, "unit_temp": "f", "tiles": "wind,moon"}),
+        );
         let s = Settings::from_map(&old);
         assert_eq!(s.int("selected"), 2);
         assert_eq!(s.text("om_key"), "abc");
@@ -850,7 +876,10 @@ mod tests {
 
     #[test]
     fn stays_on_this_phone_agrees_with_phone_only() {
-        let mut said: Vec<&str> = STAYS_PARTS.iter().flat_map(|(_, k)| k.iter().copied()).collect();
+        let mut said: Vec<&str> = STAYS_PARTS
+            .iter()
+            .flat_map(|(_, k)| k.iter().copied())
+            .collect();
         said.sort_unstable();
         let mut phone = PHONE_ONLY.to_vec();
         phone.sort_unstable();
@@ -874,9 +903,20 @@ mod tests {
         assert_eq!(choices("om_model", true, false).len(), 10);
         assert_eq!(choices("unit_wind", false, false)[0].1, "From Format: mph");
         assert_eq!(choices("src_now", true, false)[0].1, "Nearest BOM station");
-        assert_eq!(choices("widget_every", true, false)[4], (json!(0), "Only when Weather is opened".to_string()));
+        assert_eq!(
+            choices("widget_every", true, false)[4],
+            (json!(0), "Only when Weather is opened".to_string())
+        );
         assert!(choices("nope", true, false).is_empty());
-        for k in ["src_forecast", "src_radar", "src_air", "om_mode", "unit_pressure", "n_places", "n_every"] {
+        for k in [
+            "src_forecast",
+            "src_radar",
+            "src_air",
+            "om_mode",
+            "unit_pressure",
+            "n_places",
+            "n_every",
+        ] {
             for (v, _) in choices(k, true, true) {
                 assert!(check(k, &v).is_ok(), "{k} {v}");
             }
@@ -886,7 +926,10 @@ mod tests {
         assert_eq!(server_value("https://om.example"), "om.example");
         assert_eq!(server_value(""), "Not set");
         assert_eq!(server_entry("https://"), Ok(String::new()));
-        assert_eq!(server_entry("http://x"), Err("The address must start with https://".into()));
+        assert_eq!(
+            server_entry("http://x"),
+            Err("The address must start with https://".into())
+        );
         assert_eq!(tile_name("sun"), "Sunrise and sunset");
         assert_eq!(Settings::new().units(true, false).wind, units::KMH);
         let mut s = Settings::new();
@@ -896,7 +939,9 @@ mod tests {
 
     #[test]
     fn radar_and_widgets() {
-        let r = RadarPrefs::from_map(&obj(json!({"km": 256, "radar_p1": "19", "radar_": "x", "other": 1})));
+        let r = RadarPrefs::from_map(&obj(
+            json!({"km": 256, "radar_p1": "19", "radar_": "x", "other": 1}),
+        ));
         assert_eq!(r.range(), 256);
         assert_eq!(r.pick("p1"), Some("19"));
         assert_eq!(r.pick("p2"), None);
@@ -908,10 +953,20 @@ mod tests {
         r2.set_pick("a", Some("106"));
         r2.set_pick("a", None);
         assert_eq!((r2.range(), r2.pick("a")), (64, None));
-        let w = obj(json!({"place_12": "mine", "style_12": "forecast", "bg_12": "clear", "updated_12": true, "place_30": "first"}));
+        let w = obj(
+            json!({"place_12": "mine", "style_12": "forecast", "bg_12": "clear", "updated_12": true, "place_30": "first"}),
+        );
         assert_eq!(WidgetPrefs::ids(&w), vec![12, 30]);
         let a = WidgetPrefs::from_map(&w, 12).unwrap();
-        assert_eq!((a.place.as_str(), a.style.as_str(), a.background.as_str(), a.updated), ("mine", "forecast", "clear", true));
+        assert_eq!(
+            (
+                a.place.as_str(),
+                a.style.as_str(),
+                a.background.as_str(),
+                a.updated
+            ),
+            ("mine", "forecast", "clear", true)
+        );
         // a carried-over widget with no background keeps 0.20.4's app colour; new ones follow Widget style
         assert_eq!(WidgetPrefs::from_map(&w, 30).unwrap().background, "app");
         assert_eq!(WidgetPrefs::new_widget().background, "style");

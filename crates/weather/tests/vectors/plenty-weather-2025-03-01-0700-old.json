@@ -1,0 +1,43 @@
+{
+  "app": "weather",
+  "version": 1,
+  "places": [
+    {
+      "id": "mine",
+      "name": "My location",
+      "area": "QLD 4814",
+      "lat": -19.26,
+      "lon": 146.82,
+      "mine": true,
+      "geohash": "rk86kvu",
+      "tz": "Australia\/Brisbane"
+    },
+    {
+      "id": "",
+      "name": "",
+      "area": "",
+      "lat": "-27.4698",
+      "lon": 153.0251
+    },
+    {
+      "id": "dup",
+      "name": "Brisbane again",
+      "lat": -27.47,
+      "lon": 153.03
+    },
+    {
+      "id": "bad",
+      "name": "Nowhere",
+      "lat": 0,
+      "lon": 0
+    }
+  ],
+  "settings": {
+    "om_key": "should-never-come-in",
+    "om_mode": "own",
+    "om_server": "https:\/\/evil.example",
+    "selected": 3,
+    "src_forecast": "om",
+    "unit_temp": "f"
+  }
+}

@@ -261,7 +261,6 @@
     "w_n_read_warning": "Read the warning",
     "w_n_open_radar": "Open radar",
 
-    "w_import_too_big": "That file is too big to be a Weather file",
     "w_settings_line": "How Weather looks, where its weather comes from, and what it tells you",
     "w_promise": "Your places and settings stay on this phone. Weather asks the Bureau of Meteorology and Open-Meteo about the places you add, straight from your phone. No account, no ads and no tracking.",
     "w_your_places": "Your places",
@@ -280,6 +279,15 @@
     "w_hourly_chip_uv": "UV",
     "w_hourly_chip_humidity": "Humidity",
     "w_hourly_chip_feels": "Feels like",
-    "w_widget_bg_style": "Follow Widget style"
+    "w_widget_bg_style": "Follow Widget style",
+    "w_sum_places": "warnings for your places",
+    "w_sum_first": "warnings for your first place",
+    "w_sum_urgent": "emergencies get through Do Not Disturb",
+    "w_sum_rain": "rain starting soon",
+    "w_sum_daily": "the day's forecast each morning",
+    "w_sum_nothing": "Nothing: notifications are off",
+    "w_radar_showing": "%s (showing)",
+    "w_radar_away": "%1$s km away · %2$s km views",
+    "w_radar_spoken": "BOM rain radar, %1$s, %2$d km, %3$s"
   }
 }

@@ -113,6 +113,7 @@ fn ok(spot: Option<Spot>) -> Option<Spot> {
 }
 
 type Pattern = fn(&[u8]) -> Vec<Spot>;
+type Between = dyn Fn(&[u8], usize) -> Option<usize>;
 
 fn after_each(s: &[u8], marker: &str, f: impl Fn(&[u8], usize) -> Option<Spot>) -> Vec<Spot> {
     finds(s, marker)
@@ -149,7 +150,16 @@ const PATTERNS: [Pattern; 13] = [
     // q, ll, query, center, daddr, destination, sll, saddr, pin (OsmAnd), map= (HERE: map=lat,lon,zoom)
     |s| {
         let keys = [
-            "q", "ll", "query", "center", "daddr", "destination", "sll", "saddr", "map", "pin",
+            "q",
+            "ll",
+            "query",
+            "center",
+            "daddr",
+            "destination",
+            "sll",
+            "saddr",
+            "map",
+            "pin",
         ];
         let mut out = Vec::new();
         for (i, b) in s.iter().enumerate() {
@@ -377,7 +387,13 @@ const GE0_CHARS: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0
 /// (comaps.at, comaps.app) and ge0.me. One character for the zoom, then 9 for the spot.
 pub fn ge0(t: &str) -> Option<Spot> {
     let mut code = None;
-    for m in ["ge0://", "omaps.app/", "comaps.at/", "comaps.app/", "ge0.me/"] {
+    for m in [
+        "ge0://",
+        "omaps.app/",
+        "comaps.at/",
+        "comaps.app/",
+        "ge0.me/",
+    ] {
         for (p, _) in t.match_indices(m) {
             let rest = t.get(p + m.len()..).unwrap_or_default();
             let c: String = rest.chars().take(10).collect();
@@ -407,7 +423,8 @@ pub fn ge0(t: &str) -> Option<Spot> {
         lon |= lo << shift;
         shift -= 3;
     }
-    let middle = 1i64 << (3 * (10 - 9) - 1);
+    // half the last step: 1 << (3 × (10 − 9) − 1)
+    let middle = 1i64 << 2;
     lat += middle;
     lon += middle;
     let max = (1i64 << bits) - 1;
@@ -439,9 +456,14 @@ pub fn needs_lookup(text: &str) -> Option<&'static str> {
         for (p, _) in t.match_indices(scheme) {
             let rest = t.get(p + scheme.len()..).unwrap_or_default();
             let line = rest.lines().next().unwrap_or_default();
-            let google = ["maps.app.goo.gl/", "goo.gl/maps/", "g.co/kgs/", "share.google/"]
-                .iter()
-                .any(|h| rest.starts_with(h))
+            let google = [
+                "maps.app.goo.gl/",
+                "goo.gl/maps/",
+                "g.co/kgs/",
+                "share.google/",
+            ]
+            .iter()
+            .any(|h| rest.starts_with(h))
                 || rest.strip_prefix("maps.google.").is_some_and(|r| {
                     let end = r
                         .find(|c: char| !(c.is_ascii_lowercase() || c == '.'))
@@ -567,7 +589,7 @@ pub fn from_page(html: &str) -> Option<Spot> {
             None
         }
     };
-    let lists: [(&[&str], &dyn Fn(&[u8], usize) -> Option<usize>); 5] = [
+    let lists: [(&[&str], &Between); 5] = [
         (&["!3d"], &|s, e| lit(s, e, "!4d")),
         (&["center="], &sep),
         (&["@"], &|s, e| lit(s, e, ",")),
@@ -654,7 +676,10 @@ pub fn label(text: &str) -> Option<String> {
         }
         if let Some(v) = found.last() {
             let name = decode(&v.replace('+', " ")).trim().to_string();
-            if !name.is_empty() && parse(&name).is_none() && !name.eq_ignore_ascii_case("Dropped Pin") {
+            if !name.is_empty()
+                && parse(&name).is_none()
+                && !name.eq_ignore_ascii_case("Dropped Pin")
+            {
                 return Some(name);
             }
         }
@@ -704,76 +729,143 @@ mod tests {
         n((-19.26, 146.82), "geo:-19.26,146.82?z=12");
         n((-19.26, 146.82), "geo:0,0?q=-19.26,146.82(Home)");
         n((-19.26, 146.82), "geo:0,0?q=-19.26%2C146.82(Aitkenvale)");
-        assert_eq!(label("geo:0,0?q=-19.26,146.82(Home)").as_deref(), Some("Home"));
+        assert_eq!(
+            label("geo:0,0?q=-19.26,146.82(Home)").as_deref(),
+            Some("Home")
+        );
     }
 
     #[test]
     fn google() {
-        n((-27.47, 153.02), "https://www.google.com/maps/place/Brisbane/@-27.47,153.02,12z");
+        n(
+            (-27.47, 153.02),
+            "https://www.google.com/maps/place/Brisbane/@-27.47,153.02,12z",
+        );
         n(
             (-27.4698, 153.0251),
             "https://www.google.com/maps/place/Brisbane/@-27.3,152.9,10z/data=!3m1!4b1!4m6!3m5!1s0x0:0x0!8m2!3d-27.4698!4d153.0251",
         );
-        n((-33.8688, 151.2093), "https://maps.google.com/?q=-33.8688,151.2093");
+        n(
+            (-33.8688, 151.2093),
+            "https://maps.google.com/?q=-33.8688,151.2093",
+        );
         n(
             (-33.8688, 151.2093),
             "https://www.google.com/maps/search/?api=1&query=-33.8688%2C151.2093",
         );
-        n((-33.8688, 151.2093), "https://www.google.com/maps/dir//-33.8688,151.2093");
-        n((-33.8688, 151.2093), "https://www.google.com/maps/search/-33.8688,+151.2093");
+        n(
+            (-33.8688, 151.2093),
+            "https://www.google.com/maps/dir//-33.8688,151.2093",
+        );
+        n(
+            (-33.8688, 151.2093),
+            "https://www.google.com/maps/search/-33.8688,+151.2093",
+        );
     }
 
     #[test]
     fn apple() {
-        n((-19.26, 146.82), "https://maps.apple.com/?ll=-19.26,146.82&q=Dropped%20Pin");
-        n((-19.26, 146.82), "https://maps.apple.com/place?coordinate=-19.26,146.82&name=Home");
-        n((-19.26, 146.82), "https://maps.apple.com/?address=Aitkenvale&sll=-19.26,146.82");
-        n((-19.26, 146.82), "http://maps.apple.com/?daddr=-19.26,146.82");
+        n(
+            (-19.26, 146.82),
+            "https://maps.apple.com/?ll=-19.26,146.82&q=Dropped%20Pin",
+        );
+        n(
+            (-19.26, 146.82),
+            "https://maps.apple.com/place?coordinate=-19.26,146.82&name=Home",
+        );
+        n(
+            (-19.26, 146.82),
+            "https://maps.apple.com/?address=Aitkenvale&sll=-19.26,146.82",
+        );
+        n(
+            (-19.26, 146.82),
+            "http://maps.apple.com/?daddr=-19.26,146.82",
+        );
     }
 
     #[test]
     fn open_street_map() {
-        n((-27.4698, 153.0251), "https://www.openstreetmap.org/#map=12/-27.4698/153.0251");
+        n(
+            (-27.4698, 153.0251),
+            "https://www.openstreetmap.org/#map=12/-27.4698/153.0251",
+        );
         n(
             (-19.26, 146.82),
             "https://www.openstreetmap.org/?mlat=-19.26&mlon=146.82#map=15/-19.26/146.82",
         );
         near((-19.26, 146.82), parse("https://osm.org/go/vJBpb_Qb"), 0.01);
-        near((-27.4698, 153.0251), parse("https://osm.org/go/ueD2VmL?m="), 0.05);
+        near(
+            (-27.4698, 153.0251),
+            parse("https://osm.org/go/ueD2VmL?m="),
+            0.05,
+        );
     }
 
     #[test]
     fn other_apps() {
-        n((-19.26, 146.82), "https://waze.com/ul?ll=-19.26%2C146.82&navigate=yes");
-        n((-19.26, 146.82), "https://www.waze.com/live-map/directions?to=ll.-19.26%2C146.82");
+        n(
+            (-19.26, 146.82),
+            "https://waze.com/ul?ll=-19.26%2C146.82&navigate=yes",
+        );
+        n(
+            (-19.26, 146.82),
+            "https://www.waze.com/live-map/directions?to=ll.-19.26%2C146.82",
+        );
         n((-19.26, 146.82), "https://waze.com/ul/hrk86kvz43");
-        n((-19.26, 146.82), "https://www.bing.com/maps?cp=-19.26~146.82&lvl=11");
-        n((-19.26, 146.82), "https://share.here.com/l/-19.26,146.82,Home");
-        n((-19.26, 146.82), "https://wego.here.com/?map=-19.26,146.82,15,normal");
-        n((-19.26, 146.82), "https://osmand.net/map?pin=-19.26,146.82#15/-19.26/146.82");
-        n((-19.26, 146.82), "https://osmand.net/go.html?lat=-19.26&lon=146.82&z=15");
+        n(
+            (-19.26, 146.82),
+            "https://www.bing.com/maps?cp=-19.26~146.82&lvl=11",
+        );
+        n(
+            (-19.26, 146.82),
+            "https://share.here.com/l/-19.26,146.82,Home",
+        );
+        n(
+            (-19.26, 146.82),
+            "https://wego.here.com/?map=-19.26,146.82,15,normal",
+        );
+        n(
+            (-19.26, 146.82),
+            "https://osmand.net/map?pin=-19.26,146.82#15/-19.26/146.82",
+        );
+        n(
+            (-19.26, 146.82),
+            "https://osmand.net/go.html?lat=-19.26&lon=146.82&z=15",
+        );
         n((-19.26, 146.82), "ge0://ofGCWn9gn_/Home");
         n((-33.8688, 151.2093), "https://omaps.app/odO_iNNuqB/Sydney");
-        n((-33.8688, 151.2093), "Sydney https://comaps.at/odO_iNNuqB/Sydney");
+        n(
+            (-33.8688, 151.2093),
+            "Sydney https://comaps.at/odO_iNNuqB/Sydney",
+        );
     }
 
     #[test]
     fn short_links_need_a_look() {
-        assert_eq!(needs_lookup("https://maps.app.goo.gl/AbCdEf123"), Some("Google"));
+        assert_eq!(
+            needs_lookup("https://maps.app.goo.gl/AbCdEf123"),
+            Some("Google")
+        );
         assert_eq!(
             needs_lookup("Aitkenvale\nhttps://maps.app.goo.gl/AbCdEf123"),
             Some("Google")
         );
         assert_eq!(needs_lookup("https://maps.apple/p/AbCdEf"), Some("Apple"));
         assert_eq!(needs_lookup("https://bit.ly/x1"), Some("the link's owner"));
-        assert_eq!(needs_lookup("https://maps.apple.com/?ll=-19.26,146.82"), None);
+        assert_eq!(
+            needs_lookup("https://maps.apple.com/?ll=-19.26,146.82"),
+            None
+        );
         assert_eq!(needs_lookup("hello"), None);
         assert_eq!(
             first_link("Aitkenvale https://maps.app.goo.gl/AbCdEf123").as_deref(),
             Some("https://maps.app.goo.gl/AbCdEf123")
         );
         assert_eq!(first_link("nothing here"), None);
-        assert_eq!(lookup_start("http://goo.gl/maps/x"), "https://goo.gl/maps/x");
+        assert_eq!(
+            lookup_start("http://goo.gl/maps/x"),
+            "https://goo.gl/maps/x"
+        );
         assert_eq!(
             label("Aitkenvale\nhttps://maps.app.goo.gl/AbCdEf123").as_deref(),
             Some("Aitkenvale")
@@ -786,7 +878,10 @@ mod tests {
             label("https://maps.apple.com/?ll=-20.07,146.26&q=Charters%20Towers").as_deref(),
             Some("Charters Towers")
         );
-        assert_eq!(label("https://maps.apple.com/?ll=-19.26,146.82&q=Dropped%20Pin"), None);
+        assert_eq!(
+            label("https://maps.apple.com/?ll=-19.26,146.82&q=Dropped%20Pin"),
+            None
+        );
         assert_eq!(label("https://maps.apple.com/?q=-19.26,146.82"), None);
     }
 
@@ -794,12 +889,16 @@ mod tests {
     fn pages() {
         near(
             (-19.26, 146.82),
-            from_page(r#"<meta property="place:location:latitude" content="-19.26"><meta property="place:location:longitude" content="146.82">"#),
+            from_page(
+                r#"<meta property="place:location:latitude" content="-19.26"><meta property="place:location:longitude" content="146.82">"#,
+            ),
             0.001,
         );
         near(
             (-19.26, 146.82),
-            from_page(r#"<a href="https://maps.google.com/maps/api/staticmap?center=-19.26%2C146.82&amp;zoom=15">"#),
+            from_page(
+                r#"<a href="https://maps.google.com/maps/api/staticmap?center=-19.26%2C146.82&amp;zoom=15">"#,
+            ),
             0.001,
         );
         assert_eq!(from_page("<script>var a = foo@2,3;</script>"), None);

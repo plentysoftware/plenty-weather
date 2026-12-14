@@ -86,7 +86,13 @@ impl Units {
 
     /// The temperature as a whole number in the chosen unit.
     pub fn temp_value(&self, c: Option<f64>) -> Option<i64> {
-        c.map(|c| round(if self.temp == F { c * 9.0 / 5.0 + 32.0 } else { c }))
+        c.map(|c| {
+            round(if self.temp == F {
+                c * 9.0 / 5.0 + 32.0
+            } else {
+                c
+            })
+        })
     }
 
     /// "31°", or "–".
@@ -316,11 +322,20 @@ mod tests {
     #[test]
     fn follows_format() {
         let m = Units::pick(true, false, "", "");
-        assert_eq!((m.temp, m.wind, m.rain, m.pressure, m.distance), (C, KMH, MM, HPA, KM));
+        assert_eq!(
+            (m.temp, m.wind, m.rain, m.pressure, m.distance),
+            (C, KMH, MM, HPA, KM)
+        );
         let i = Units::pick(false, true, "", "");
-        assert_eq!((i.temp, i.wind, i.rain, i.pressure, i.distance), (F, MPH, IN, INHG, MI));
+        assert_eq!(
+            (i.temp, i.wind, i.rain, i.pressure, i.distance),
+            (F, MPH, IN, INHG, MI)
+        );
         let mixed = Units::pick(true, true, KN, MMHG);
-        assert_eq!((mixed.temp, mixed.wind, mixed.rain, mixed.pressure), (F, KN, MM, MMHG));
+        assert_eq!(
+            (mixed.temp, mixed.wind, mixed.rain, mixed.pressure),
+            (F, KN, MM, MMHG)
+        );
         assert_eq!(Units::pick(true, false, "furlongs", "").wind, KMH);
         assert_eq!(follow_format(true, true), "From Format: km/h");
         assert_eq!(follow_format(false, false), "From Format: inHg");
@@ -331,8 +346,14 @@ mod tests {
     fn old_choices_move_to_format_once() {
         let s = |a: &str| Some(a.to_string());
         assert_eq!(moved_to_format("f", "", "", "", ""), (s("f"), None));
-        assert_eq!(moved_to_format("f", "in", "mi", "c", "metric"), (None, None));
-        assert_eq!(moved_to_format("", "in", "mi", "", ""), (None, s("imperial")));
+        assert_eq!(
+            moved_to_format("f", "in", "mi", "c", "metric"),
+            (None, None)
+        );
+        assert_eq!(
+            moved_to_format("", "in", "mi", "", ""),
+            (None, s("imperial"))
+        );
         assert_eq!(moved_to_format("", "mm", "", "", ""), (None, s("metric")));
         assert_eq!(moved_to_format("", "in", "km", "", ""), (None, None));
         assert_eq!(moved_to_format("", "", "", "", ""), (None, None));

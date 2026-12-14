@@ -78,7 +78,9 @@ pub fn safe_name(name: &str) -> bool {
 pub fn safe_dir(dir: &str) -> bool {
     dir.len() > 1
         && dir.starts_with('/')
-        && dir.bytes().all(|b| b.is_ascii_lowercase() || b == b'_' || b == b'/')
+        && dir
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b == b'_' || b == b'/')
 }
 
 /// One reply: its code and text (lines of a long reply joined with new lines).
@@ -193,10 +195,16 @@ pub fn pasv_port(reply: &Reply) -> Result<u16, FtpError> {
                 nums.push(cur.parse().unwrap_or(u32::MAX));
             }
             if nums.len() == 6 {
-                let (p1, p2) = (nums.get(4).copied().unwrap_or(0), nums.get(5).copied().unwrap_or(0));
+                let (p1, p2) = (
+                    nums.get(4).copied().unwrap_or(0),
+                    nums.get(5).copied().unwrap_or(0),
+                );
                 return u16::try_from(p1 * 256 + p2).map_err(|_| FtpError::Odd);
             }
-            i += rest.find(|c: char| !c.is_ascii_digit()).unwrap_or(rest.len()).max(1);
+            i += rest
+                .find(|c: char| !c.is_ascii_digit())
+                .unwrap_or(rest.len())
+                .max(1);
         } else {
             i += 1;
         }
@@ -464,7 +472,10 @@ mod tests {
 
     #[test]
     fn replies_over_several_lines() {
-        let all = replies("220-Welcome\r\n220-\r\n220-more\r\n220 \r\n331 Please specify the password.\r\n").unwrap();
+        let all = replies(
+            "220-Welcome\r\n220-\r\n220-more\r\n220 \r\n331 Please specify the password.\r\n",
+        )
+        .unwrap();
         assert_eq!(all.len(), 2);
         assert_eq!(all[0].code, 220);
         // as 0.20.4: the later lines are kept whole
@@ -478,16 +489,34 @@ mod tests {
         }
         assert!(rr.line("more").unwrap().is_some());
         assert_eq!(rr.closed(), FtpError::Closed);
-        assert_eq!(r(550, "x").expect(250), Err(FtpError::Said(550, "x".into())));
-        assert_eq!(FtpError::Said(550, "No such file".into()).words(), "BOM's radar server said: No such file");
-        assert_eq!(FtpError::TooBig.words(), "BOM's radar server sent far too much");
+        assert_eq!(
+            r(550, "x").expect(250),
+            Err(FtpError::Said(550, "x".into()))
+        );
+        assert_eq!(
+            FtpError::Said(550, "No such file".into()).words(),
+            "BOM's radar server said: No such file"
+        );
+        assert_eq!(
+            FtpError::TooBig.words(),
+            "BOM's radar server sent far too much"
+        );
     }
 
     #[test]
     fn passive_mode() {
-        assert_eq!(pasv_port(&r(227, "Entering Passive Mode (134,178,253,145,180,209).")), Ok(180 * 256 + 209));
-        assert_eq!(pasv_port(&r(227, "=134,178,253,145,46,4")), Ok(46 * 256 + 4));
-        assert_eq!(pasv_port(&r(227, "Entering Passive Mode")), Err(FtpError::Odd));
+        assert_eq!(
+            pasv_port(&r(227, "Entering Passive Mode (134,178,253,145,180,209).")),
+            Ok(180 * 256 + 209)
+        );
+        assert_eq!(
+            pasv_port(&r(227, "=134,178,253,145,46,4")),
+            Ok(46 * 256 + 4)
+        );
+        assert_eq!(
+            pasv_port(&r(227, "Entering Passive Mode")),
+            Err(FtpError::Odd)
+        );
         assert_eq!(pasv_port(&r(227, "(1,2,3,4,999,999)")), Err(FtpError::Odd));
         assert_eq!(pasv_port(&r(500, "no")), Err(FtpError::NoData));
     }
@@ -495,28 +524,52 @@ mod tests {
     #[test]
     fn logging_in() {
         let mut l = Login::new();
-        assert_eq!(l.on_reply(r(220, "")), Ok(Action::Send("USER anonymous".into())));
-        assert_eq!(l.on_reply(r(331, "")), Ok(Action::Send("PASS plenty-weather@".into())));
+        assert_eq!(
+            l.on_reply(r(220, "")),
+            Ok(Action::Send("USER anonymous".into()))
+        );
+        assert_eq!(
+            l.on_reply(r(331, "")),
+            Ok(Action::Send("PASS plenty-weather@".into()))
+        );
         assert_eq!(l.on_reply(r(230, "")), Ok(Action::Send("TYPE I".into())));
         assert_eq!(l.on_reply(r(200, "")), Ok(Action::Ready));
         assert!(l.on_reply(r(200, "")).is_err());
         let mut quick = Login::new();
         quick.on_reply(r(220, "")).unwrap();
-        assert_eq!(quick.on_reply(r(230, "")), Ok(Action::Send("TYPE I".into())));
+        assert_eq!(
+            quick.on_reply(r(230, "")),
+            Ok(Action::Send("TYPE I".into()))
+        );
         let mut busy = Login::new();
-        assert_eq!(busy.on_reply(r(421, "Too many users")), Err(FtpError::Said(421, "Too many users".into())));
+        assert_eq!(
+            busy.on_reply(r(421, "Too many users")),
+            Err(FtpError::Said(421, "Too many users".into()))
+        );
     }
 
     #[test]
     fn transfers() {
         let mut t = Transfer::get("IDR1063.T.202612140814.png").unwrap();
         assert_eq!(t.start(), Action::Send("PASV".into()));
-        assert_eq!(t.on_reply(r(227, "(1,2,3,4,1,1)")), Ok(Action::OpenData(257)));
-        assert_eq!(t.data_opened(), Ok(Action::Send("RETR IDR1063.T.202612140814.png".into())));
-        assert_eq!(t.on_reply(r(150, "Opening")), Ok(Action::ReadData { max: MAX_FILE }));
+        assert_eq!(
+            t.on_reply(r(227, "(1,2,3,4,1,1)")),
+            Ok(Action::OpenData(257))
+        );
+        assert_eq!(
+            t.data_opened(),
+            Ok(Action::Send("RETR IDR1063.T.202612140814.png".into()))
+        );
+        assert_eq!(
+            t.on_reply(r(150, "Opening")),
+            Ok(Action::ReadData { max: MAX_FILE })
+        );
         t.data(b"\x89PNG").unwrap();
         assert_eq!(t.data_done(), Ok(Action::AwaitReply));
-        assert_eq!(t.on_reply(r(226, "Transfer complete.")), Ok(Action::Finished(b"\x89PNG".to_vec())));
+        assert_eq!(
+            t.on_reply(r(226, "Transfer complete.")),
+            Ok(Action::Finished(b"\x89PNG".to_vec()))
+        );
         // too big
         let mut big = Transfer::get("IDR1063.background.png").unwrap();
         big.on_reply(r(227, "(1,2,3,4,1,1)")).unwrap();
@@ -527,12 +580,18 @@ mod tests {
         let mut missing = Transfer::get("IDR1063.nothere.png").unwrap();
         missing.on_reply(r(227, "(1,2,3,4,1,1)")).unwrap();
         missing.data_opened().unwrap();
-        assert_eq!(missing.on_reply(r(550, "Failed to open file.")), Err(FtpError::Said(550, "Failed to open file.".into())));
+        assert_eq!(
+            missing.on_reply(r(550, "Failed to open file.")),
+            Err(FtpError::Said(550, "Failed to open file.".into()))
+        );
         for code in [450, 550] {
             let mut l = Transfer::list("IDR999.T.*").unwrap();
             l.on_reply(r(227, "(1,2,3,4,1,1)")).unwrap();
             l.data_opened().unwrap();
-            assert_eq!(l.on_reply(r(code, "No files")), Ok(Action::Finished(vec![])));
+            assert_eq!(
+                l.on_reply(r(code, "No files")),
+                Ok(Action::Finished(vec![]))
+            );
         }
         assert!(Transfer::get("IDR*.png").is_err());
         assert!(Transfer::list("../x").is_err());
@@ -545,7 +604,10 @@ mod tests {
     #[test]
     fn listings_and_time() {
         let names = parse_listing(b"IDR1063.T.202612140814.png\r\n/anon/gen/radar/IDR1063.T.202612140819.png\r\nbad name\r\n\xff\r\n");
-        assert_eq!(names, vec!["IDR1063.T.202612140814.png", "IDR1063.T.202612140819.png"]);
+        assert_eq!(
+            names,
+            vec!["IDR1063.T.202612140814.png", "IDR1063.T.202612140819.png"]
+        );
         let d = Deadline::new(1000, 60_000);
         assert!(d.check(61_000).is_ok());
         assert_eq!(d.check(61_001), Err(FtpError::TooLong));

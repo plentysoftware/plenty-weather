@@ -153,9 +153,7 @@ pub fn day_words(day: &Day, fire_tile_on: bool) -> (Option<String>, Option<Strin
     let fire = if fire_tile_on {
         None
     } else {
-        day.fire_danger
-            .as_ref()
-            .map(|f| fill("w_fire_line", &[f]))
+        day.fire_danger.as_ref().map(|f| fill("w_fire_line", &[f]))
     };
     (text, fire)
 }
@@ -191,7 +189,10 @@ pub fn next_hour(wx: &Weather, now: i64, tz: &TimeZone, h24: bool) -> Option<Nex
     let max = q.iter().map(|q| q.rain_mm).fold(1.0_f64, f64::max);
     Some(NextHour {
         title,
-        bars: q.iter().map(|q| (q.rain_mm / max).clamp(0.0, 1.0)).collect(),
+        bars: q
+            .iter()
+            .map(|q| (q.rain_mm / max).clamp(0.0, 1.0))
+            .collect(),
         labels: [w("w_hour_now"), w("w_nh_plus_30"), w("w_nh_plus_60")],
     })
 }
@@ -270,13 +271,24 @@ fn tile(id: &'static str, value: String, line: String, fill: f64) -> Option<Tile
         id,
         title: crate::settings::tile_name(id),
         value,
-        fill: if fill.is_nan() { 0.0 } else { fill.clamp(0.0, 1.0) },
+        fill: if fill.is_nan() {
+            0.0
+        } else {
+            fill.clamp(0.0, 1.0)
+        },
         line,
     })
 }
 
 /// One tile, or `None` when no source has that for this place (it's left out, not shown empty).
-pub fn tile_for(id: &str, wx: &Weather, u: &Units, now: i64, tz: &TimeZone, h24: bool) -> Option<Tile> {
+pub fn tile_for(
+    id: &str,
+    wx: &Weather,
+    u: &Units,
+    now: i64,
+    tz: &TimeZone,
+    h24: bool,
+) -> Option<Tile> {
     let n = wx.now.as_ref();
     let d = wx.days.first();
     match id {
@@ -372,7 +384,12 @@ pub fn tile_for(id: &str, wx: &Weather, u: &Units, now: i64, tz: &TimeZone, h24:
         }
         "pressure" => {
             let p = n?.pressure_hpa?;
-            tile("pressure", u.pressure(Some(p)), String::new(), (p - 980.0) / 60.0)
+            tile(
+                "pressure",
+                u.pressure(Some(p)),
+                String::new(),
+                (p - 980.0) / 60.0,
+            )
         }
         "feels" => {
             let n = n?;
@@ -398,7 +415,11 @@ pub fn tile_for(id: &str, wx: &Weather, u: &Units, now: i64, tz: &TimeZone, h24:
                 time::time(set, tz, h24),
                 fill(
                     "w_tile_sunrise",
-                    &[&time::time(rise, tz, h24), &whole.to_string(), &mins.to_string()],
+                    &[
+                        &time::time(rise, tz, h24),
+                        &whole.to_string(),
+                        &mins.to_string(),
+                    ],
                 ),
                 if set > rise {
                     (now - rise) as f64 / (set - rise) as f64
@@ -452,7 +473,14 @@ pub fn tile_for(id: &str, wx: &Weather, u: &Units, now: i64, tz: &TimeZone, h24:
 }
 
 /// The tiles to show, in the order of Settings › Today screen, those with nothing left out.
-pub fn tiles(order: &[&str], wx: &Weather, u: &Units, now: i64, tz: &TimeZone, h24: bool) -> Vec<Tile> {
+pub fn tiles(
+    order: &[&str],
+    wx: &Weather,
+    u: &Units,
+    now: i64,
+    tz: &TimeZone,
+    h24: bool,
+) -> Vec<Tile> {
     order
         .iter()
         .filter_map(|id| tile_for(id, wx, u, now, tz, h24))
@@ -554,13 +582,26 @@ mod tests {
     fn the_next_hour() {
         let tz = zone("Australia/Brisbane").unwrap();
         let now = instant("2026-12-14T05:00:00Z").unwrap();
-        let q = |m: i64, mm: f64| Quarter { at: now + m * 60_000, rain_mm: mm };
+        let q = |m: i64, mm: f64| Quarter {
+            at: now + m * 60_000,
+            rain_mm: mm,
+        };
         let mut w = Weather {
             next_hour: vec![q(-30, 3.0), q(0, 0.0), q(15, 0.0), q(30, 0.0), q(45, 0.0)],
             ..Weather::default()
         };
-        assert_eq!(next_hour(&w, now, &tz, false).unwrap().title, "No rain in the next hour");
-        w.next_hour = vec![q(0, 0.0), q(15, 0.0), q(30, 0.6), q(45, 2.0), q(60, 1.0), q(75, 9.0)];
+        assert_eq!(
+            next_hour(&w, now, &tz, false).unwrap().title,
+            "No rain in the next hour"
+        );
+        w.next_hour = vec![
+            q(0, 0.0),
+            q(15, 0.0),
+            q(30, 0.6),
+            q(45, 2.0),
+            q(60, 1.0),
+            q(75, 9.0),
+        ];
         let nh = next_hour(&w, now, &tz, false).unwrap();
         assert_eq!(nh.title, "Rain from about 3:30 pm");
         assert_eq!(nh.bars, vec![0.0, 0.0, 0.3, 1.0, 0.5]);
@@ -590,7 +631,11 @@ mod tests {
             is_night: false,
         };
         assert_eq!(hour_line(&h, &u), "0.4 mm · 26 km/h NE · UV 9 · 62%");
-        let dry = Hour { rain_mm: Some(0.0), uv: Some(0.4), ..h };
+        let dry = Hour {
+            rain_mm: Some(0.0),
+            uv: Some(0.4),
+            ..h
+        };
         assert_eq!(hour_line(&dry, &u), "26 km/h NE · 62%");
         assert_eq!(week_range(&[day()]), (24.0, 34.0));
         assert_eq!(week_range(&[]), (0.0, 1.0));
@@ -604,26 +649,90 @@ mod tests {
         let all = tiles(&crate::settings::TILES, &wx(), &u, now, &tz, false);
         let ids: Vec<&str> = all.iter().map(|t| t.id).collect();
         // no pollen (outside Europe)
-        assert_eq!(ids, vec!["wind", "rain", "air", "humidity", "uv", "visibility", "pressure", "feels", "sun", "moon", "fire"]);
+        assert_eq!(
+            ids,
+            vec![
+                "wind",
+                "rain",
+                "air",
+                "humidity",
+                "uv",
+                "visibility",
+                "pressure",
+                "feels",
+                "sun",
+                "moon",
+                "fire"
+            ]
+        );
         let get = |id: &str| all.iter().find(|t| t.id == id).unwrap().clone();
-        assert_eq!((get("wind").value, get("wind").line), ("22 km/h NE".into(), "Gusts 35 km/h".into()));
-        assert_eq!((get("rain").value, get("rain").line), ("1–5 mm".into(), "60% chance today · 0.4 mm since 9 am".into()));
-        assert_eq!((get("air").value, get("air").line), ("18 · Good".into(), "PM2.5 6 µg/m³".into()));
-        assert_eq!((get("humidity").value, get("humidity").line), ("68%".into(), "Dew point 26°".into()));
-        assert_eq!((get("uv").value, get("uv").line), ("13 · Extreme".into(), "Protect 8:10 am–4:40 pm".into()));
-        assert_eq!((get("visibility").value, get("visibility").line), ("10+ km".into(), "Clear".into()));
+        assert_eq!(
+            (get("wind").value, get("wind").line),
+            ("22 km/h NE".into(), "Gusts 35 km/h".into())
+        );
+        assert_eq!(
+            (get("rain").value, get("rain").line),
+            (
+                "1–5 mm".into(),
+                "60% chance today · 0.4 mm since 9 am".into()
+            )
+        );
+        assert_eq!(
+            (get("air").value, get("air").line),
+            ("18 · Good".into(), "PM2.5 6 µg/m³".into())
+        );
+        assert_eq!(
+            (get("humidity").value, get("humidity").line),
+            ("68%".into(), "Dew point 26°".into())
+        );
+        assert_eq!(
+            (get("uv").value, get("uv").line),
+            ("13 · Extreme".into(), "Protect 8:10 am–4:40 pm".into())
+        );
+        assert_eq!(
+            (get("visibility").value, get("visibility").line),
+            ("10+ km".into(), "Clear".into())
+        );
         assert_eq!(get("pressure").value, "1009 hPa");
-        assert_eq!((get("feels").value, get("feels").line), ("38°".into(), "Humidity makes it warmer".into()));
-        assert_eq!((get("sun").value, get("sun").line), ("6:52 pm".into(), "Sunrise 5:39 am · 13 h 13 min of light".into()));
-        assert_eq!((get("fire").value, get("fire").line, get("fire").fill), ("Moderate".into(), "From BOM".into(), 0.3));
+        assert_eq!(
+            (get("feels").value, get("feels").line),
+            ("38°".into(), "Humidity makes it warmer".into())
+        );
+        assert_eq!(
+            (get("sun").value, get("sun").line),
+            (
+                "6:52 pm".into(),
+                "Sunrise 5:39 am · 13 h 13 min of light".into()
+            )
+        );
+        assert_eq!(
+            (get("fire").value, get("fire").line, get("fire").fill),
+            ("Moderate".into(), "From BOM".into(), 0.3)
+        );
         assert_eq!(get("wind").spoken(), "Wind: 22 km/h NE. Gusts 35 km/h");
         assert!(all.iter().all(|t| (0.0..=1.0).contains(&t.fill)));
         let mut europe = wx();
-        europe.air = Some(Air { pollen_grass: Some(60.0), pollen_tree: Some(3.0), ..Air::default() });
+        europe.air = Some(Air {
+            pollen_grass: Some(60.0),
+            pollen_tree: Some(3.0),
+            ..Air::default()
+        });
         let p = tile_for("pollen", &europe, &u, now, &tz, false).unwrap();
-        assert_eq!((p.value.as_str(), p.line.as_str()), ("High", "Grass High · trees Low"));
+        assert_eq!(
+            (p.value.as_str(), p.line.as_str()),
+            ("High", "Grass High · trees Low")
+        );
         assert!(tile_for("air", &europe, &u, now, &tz, false).is_none());
         assert!(tile_for("nope", &europe, &u, now, &tz, false).is_none());
-        assert!(tiles(&crate::settings::TILES, &Weather::default(), &u, now, &tz, false).iter().all(|t| t.id == "moon"));
+        assert!(tiles(
+            &crate::settings::TILES,
+            &Weather::default(),
+            &u,
+            now,
+            &tz,
+            false
+        )
+        .iter()
+        .all(|t| t.id == "moon"));
     }
 }

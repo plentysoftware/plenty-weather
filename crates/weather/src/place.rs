@@ -111,12 +111,8 @@ impl Place {
             lat,
             lon,
             mine: opt_bool(o, "mine", false),
-            geohash: opt_text(o, "geohash").map(|g| {
-                g.chars()
-                    .filter(|c| c.is_alphanumeric())
-                    .take(9)
-                    .collect()
-            }),
+            geohash: opt_text(o, "geohash")
+                .map(|g| g.chars().filter(|c| c.is_alphanumeric()).take(9).collect()),
             timezone: opt_text(o, "tz"),
         })
     }
@@ -134,7 +130,10 @@ impl Place {
 /// Reads `places.json` (a JSON array). Anything broken gives no places, as 0.20.4.
 pub fn read_list(text: &str, new_id: &mut dyn FnMut() -> String) -> Vec<Place> {
     match serde_json::from_str::<Value>(text) {
-        Ok(Value::Array(a)) => a.iter().filter_map(|v| Place::from_json(v, new_id)).collect(),
+        Ok(Value::Array(a)) => a
+            .iter()
+            .filter_map(|v| Place::from_json(v, new_id))
+            .collect(),
         _ => Vec::new(),
     }
 }
@@ -223,7 +222,11 @@ pub fn move_place(list: &mut Vec<Place>, from: usize, to: usize) {
 }
 
 /// Brings a place back from the recycle bin (its JSON), added as usual; `None` when the data isn't a place.
-pub fn restore(list: &mut Vec<Place>, data: &str, new_id: &mut dyn FnMut() -> String) -> Option<Added> {
+pub fn restore(
+    list: &mut Vec<Place>,
+    data: &str,
+    new_id: &mut dyn FnMut() -> String,
+) -> Option<Added> {
     let v: Value = serde_json::from_str(data).ok()?;
     let p = Place::from_json(&v, new_id)?;
     Some(add(list, p, new_id))
@@ -267,7 +270,10 @@ pub fn geo_link(p: &Place) -> String {
         crate::json::fixed(p.lon, 5)
     );
     let name = p.name.replace(['(', ')'], "");
-    format!("geo:{at}?q={at}({})", crate::bom::enc(&name).replace('+', "%20"))
+    format!(
+        "geo:{at}?q={at}({})",
+        crate::bom::enc(&name).replace('+', "%20")
+    )
 }
 
 /// What the share sheet sends: the name (and area), the `geo:` link and an OpenStreetMap link anyone can open.
@@ -329,7 +335,11 @@ mod tests {
         assert!(Place::from_json(&json!({"lat": 0, "lon": 0}), &mut new).is_none());
         assert!(Place::from_json(&json!({"lat": 1}), &mut new).is_none());
         assert!(Place::from_json(&json!([1]), &mut new).is_none());
-        let long = Place::from_json(&json!({"lat": 1, "lon": 1, "name": "x".repeat(200), "area": "y".repeat(200)}), &mut new).unwrap();
+        let long = Place::from_json(
+            &json!({"lat": 1, "lon": 1, "name": "x".repeat(200), "area": "y".repeat(200)}),
+            &mut new,
+        )
+        .unwrap();
         assert_eq!((long.name.len(), long.area.len()), (80, 120));
     }
 
@@ -344,9 +354,17 @@ mod tests {
         );
         assert_eq!(list.len(), 1);
         // the same spot again isn't added
-        let again = add(&mut list, Place::new("", "Cairns City", "", -16.925, 145.775), &mut new);
+        let again = add(
+            &mut list,
+            Place::new("", "Cairns City", "", -16.925, 145.775),
+            &mut new,
+        );
         assert!(matches!(again, Added::Already(ref p) if p.id == "a"));
-        let added = add(&mut list, Place::new("", "Townsville", "QLD", -19.26, 146.81), &mut new);
+        let added = add(
+            &mut list,
+            Place::new("", "Townsville", "QLD", -19.26, 146.81),
+            &mut new,
+        );
         assert!(matches!(added, Added::New(ref p) if p.id == "id1"));
         // My location goes first, as "mine"
         let mut mine = Place::new("x", "My location", "", -16.92, 145.77);
@@ -360,7 +378,10 @@ mod tests {
         assert_eq!(list[1].name, "Townsville");
         move_place(&mut list, 9, 0);
         let sig = signature(&list);
-        assert_eq!(sig, "id1;Townsville;QLD;-19.26;146.81|a;Cairns;QLD;-16.92;145.77");
+        assert_eq!(
+            sig,
+            "id1;Townsville;QLD;-19.26;146.81|a;Cairns;QLD;-16.92;145.77"
+        );
         let bin = remove(&mut list, "id1").unwrap();
         assert!(remove(&mut list, MINE).is_none());
         assert_eq!(list.len(), 1);
@@ -379,7 +400,11 @@ mod tests {
     fn lines_and_moving() {
         let mut mine = Place::new(MINE, "My location", "QLD 4814", -19.26, 146.82);
         mine.mine = true;
-        let list = vec![mine.clone(), Place::new("a", "Cairns", "QLD", -16.9, 145.7), Place::new("b", "Hobart", "TAS", -42.9, 147.3)];
+        let list = vec![
+            mine.clone(),
+            Place::new("a", "Cairns", "QLD", -16.9, 145.7),
+            Place::new("b", "Hobart", "TAS", -42.9, 147.3),
+        ];
         assert_eq!(position_line(&list, 0), "My location · 1 of 3");
         assert_eq!(position_line(&list, 1), "2 of 3");
         assert_eq!(position_line(&list[..1], 0), "QLD 4814");
@@ -393,12 +418,24 @@ mod tests {
 
     #[test]
     fn a_shared_place_comes_back_whole() {
-        let p = Place::new("x", "Magnetic Island (Picnic Bay)", "QLD", -19.17865, 146.84321);
+        let p = Place::new(
+            "x",
+            "Magnetic Island (Picnic Bay)",
+            "QLD",
+            -19.17865,
+            146.84321,
+        );
         let geo = geo_link(&p);
-        assert_eq!(geo, "geo:-19.17865,146.84321?q=-19.17865,146.84321(Magnetic%20Island%20Picnic%20Bay)");
+        assert_eq!(
+            geo,
+            "geo:-19.17865,146.84321?q=-19.17865,146.84321(Magnetic%20Island%20Picnic%20Bay)"
+        );
         let back = maplinks::parse(&geo).unwrap();
         assert!((back.0 + 19.17865).abs() < 1e-5 && (back.1 - 146.84321).abs() < 1e-5);
-        assert_eq!(maplinks::label(&geo).as_deref(), Some("Magnetic Island Picnic Bay"));
+        assert_eq!(
+            maplinks::label(&geo).as_deref(),
+            Some("Magnetic Island Picnic Bay")
+        );
         let text = share_text(&p);
         assert!(text.starts_with("Magnetic Island (Picnic Bay), QLD\n"));
         assert!(text.contains("https://www.openstreetmap.org/?mlat=-19.17865&mlon=146.84321#map=12/-19.17865/146.84321"));

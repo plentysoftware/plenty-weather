@@ -169,11 +169,14 @@ pub fn for_place(lat: f64, lon: f64, picked: Option<&str>) -> Option<&'static Ra
 pub fn picker_row(r: &Radar, km_away: f64, showing: bool) -> (String, String) {
     let views: Vec<String> = r.views.iter().map(|v| v.km.to_string()).collect();
     (
-        format!("{}{}", r.name, if showing { " (showing)" } else { "" }),
-        format!(
-            "{} km away · {} km views",
-            crate::json::round(km_away),
-            views.join(", ")
+        if showing {
+            fill("w_radar_showing", &[&r.name])
+        } else {
+            r.name.clone()
+        },
+        fill(
+            "w_radar_away",
+            &[&crate::json::round(km_away).to_string(), &views.join(", ")],
         ),
     )
 }
@@ -202,14 +205,15 @@ pub fn time_of(name: &str) -> Option<i64> {
         i8::try_from(n(6, 8)?).ok()?,
     )
     .ok()?;
-    let dt = date
-        .to_datetime(jiff::civil::Time::new(
+    let dt = date.to_datetime(
+        jiff::civil::Time::new(
             i8::try_from(n(8, 10)?).ok()?,
             i8::try_from(n(10, 12)?).ok()?,
             0,
             0,
         )
-        .ok()?);
+        .ok()?,
+    );
     dt.to_zoned(jiff::tz::TimeZone::UTC)
         .ok()
         .map(|z| z.timestamp().as_millisecond())
@@ -275,12 +279,21 @@ pub fn is_png(bytes: &[u8]) -> bool {
 
 /// Whether a kept file is too old to use (pictures 3 hours, layers 30 days).
 pub fn stale(saved_at: i64, now: i64, layer: bool) -> bool {
-    saved_at < now - if layer { LAYERS_KEEP_MS } else { FRAMES_KEEP_MS }
+    saved_at
+        < now
+            - if layer {
+                LAYERS_KEEP_MS
+            } else {
+                FRAMES_KEEP_MS
+            }
 }
 
 /// "Getting the radar pictures: 3 of 15".
 pub fn loading_words(done: usize, total: usize) -> String {
-    fill("w_radar_loading_n", &[&done.to_string(), &total.to_string()])
+    fill(
+        "w_radar_loading_n",
+        &[&done.to_string(), &total.to_string()],
+    )
 }
 
 /// The gnomonic projection of a point, centred on (lat0, lon0); `None` on the far side of the earth.
@@ -333,7 +346,10 @@ mod tests {
         assert!(all().len() > 50);
         let tsv = by_id("106").unwrap();
         assert_eq!(tsv.name, "Townsville");
-        assert_eq!(tsv.views.iter().map(|v| v.km).collect::<Vec<_>>(), vec![64, 128, 256, 512]);
+        assert_eq!(
+            tsv.views.iter().map(|v| v.km).collect::<Vec<_>>(),
+            vec![64, 128, 256, 512]
+        );
         assert_eq!(tsv.product(3), "IDR1063");
         assert!(by_id("73").is_none());
         assert_eq!(by_id("19").unwrap().product(3), "IDR193");
@@ -380,12 +396,18 @@ mod tests {
 
     #[test]
     fn picture_times_and_files() {
-        assert_eq!(time_of("IDR1063.T.202612051349.png"), crate::time::instant("2026-12-05T13:49:00Z"));
+        assert_eq!(
+            time_of("IDR1063.T.202612051349.png"),
+            crate::time::instant("2026-12-05T13:49:00Z")
+        );
         assert_eq!(time_of("IDR1063.background.png"), None);
         assert_eq!(time_of("IDR1063.T.202613051349.png"), None);
         assert_eq!(listing_pattern("IDR1063"), "IDR1063.T.*");
         let (under, over) = layer_names("IDR1063");
-        assert_eq!(under, vec!["IDR1063.background.png", "IDR1063.topography.png"]);
+        assert_eq!(
+            under,
+            vec!["IDR1063.background.png", "IDR1063.topography.png"]
+        );
         assert_eq!(over, vec!["IDR1063.locations.png", "IDR1063.range.png"]);
         assert!(is_png(b"\x89PNG\r\n\x1a\n...."));
         assert!(!is_png(b"<html>"));

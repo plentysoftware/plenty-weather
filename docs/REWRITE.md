@@ -1,0 +1,82 @@
+# Plenty Weather in Rust: the definition of done
+
+Copied from `20261214 Plenty Weather design handover 1.1.0.md` §10. Tick each one off against the new app. A line is
+ticked only when the whole of it works in the new app; what the engine (`crates/weather`) already does for a line is
+noted under it as "Engine:". The app (screens, the shell, Plenty Core's pieces) isn't built yet.
+
+## Screens
+
+- the main screen: the top bar, big and small
+  - Engine: [x] "33" · "Partly cloudy · feels like 38°" · "High 34° · Low 24° · Updated 8 min ago" ("Updating…") · the small bar · "My location · 1 of 3" / "2 of 3" / the area (`screen::top_bar`, `place::position_line`)
+- Today, with warnings, loading and nothing-came states
+  - Engine: [x] warning cards, at most 3 (`warnings::card`) · "Today: …" and "Fire danger: …" · the next hour (title, 5 bars, labels) · 24 hours ("Now", chance from 5%) · 7 days with the week's range · the 12 tiles, those with nothing left out (`screen::tiles`) · the problems line · "2 of 5 weather services answered" · retry after 20 s (`forecast::RETRY_MS`) · the credits
+- Hourly (48 hours) · Week (14 days, a day open) · Radar (with Which radar?, loading, off and outside Australia) · Alerts (with none and off)
+  - Engine: [x] 48 hours from an hour ago (`forecast::combine`) · the muted line ("0.4 mm · 26 km/h NE · UV 9 · 62%") · 14 days, BOM's 7 then the models' · the day's source and the model's name · Which radar? rows, "Townsville · 128 km", the loading count, the radar's words · Alerts' count line, "Issued … · until …", the phase, the full text or its problem
+- No places yet · First open (and "Use Plenty Connect?")
+  - Engine: [x] the words (en.json, new.json)
+- Your places (new) · Settings › Places with its ⋮ menu · Pick on a map
+  - Engine: [x] the list: add (the same spot within 2 km once), My location first, move, remove to the bin, bring back · search through BOM and Open-Meteo (`bom::parse_search`, `openmeteo::parse_search`)
+- Enter coordinates or paste a map link · Look up this short link? · Import from Plenty Maps · Use your location? and the progress window · Share with someone (QR and Send another way)
+  - Engine: [x] every map-link form, short links that need a look and whose they are, a spot in a page, names in links (`maplinks`) · My location moves after 2 km, fix ages · the `geo:` link and share text (`place::geo_link`, `share_text`)
+- Connection check · Settings and every page in §7 · Weather widgets · Set up the widget · Recycle bin
+  - Engine: [x] the seven services, marks, details, summary, Copy results (`check`) · every setting, its choices and words (`settings::choices`) · the widgets' choices (`settings::WidgetPrefs`) · the bin kind `weather_place`
+
+## Features (from the website listing, checked against the code)
+
+- [ ] Today: the next hour, the next 24 hours, the week ahead, the tiles (§5.3)
+  - Engine: [x] all of it, from saved answers
+- [ ] Hourly chart and list; Week with every day's rain, wind, UV, humidity, sun and fire danger
+  - Engine: [x] the hours and days with every value (the chart is Plenty Core's)
+- [ ] Live radar from BOM: nearest or picked radar, 64/128/256/512 km, BOM's map, towns and rings, an hour played back, pinch to zoom
+  - Engine: [x] the 67 radars and their corners (`data/bom_radars.tsv`) · nearest within 600 km or the one picked · the ranges · an hour of pictures, at most 12, newest fetched first · the layers' names · where a place is on the picture (gnomonic) · keep 3 hours / 30 days · BOM's FTP as our own client without sockets (`ftp`: login, passive mode, listing, file, 450/550, size and time limits)
+- [ ] Warnings for your places, notified when issued, emergencies through Do Not Disturb
+  - Engine: [x] BOM's warnings, cancelled and expired left out, most serious first · the three levels · emergencies · told once per issue (`notify`)
+- [ ] Places: My location, search, a point on a map, from Plenty Maps or any map app, coordinates; swipe between them; reorder, remove to the bin
+  - Engine: [x] everything but the map and the swipe
+- [ ] Share a place: QR code or the share sheet, nothing through a server
+  - Engine: [x] the `geo:` link and the share text
+- [ ] Sources: BOM first in Australia, then Open-Meteo (free, own key, own server), the model
+  - Engine: [x] the requests for each choice (`forecast::requests`), the endpoints, the ten models, coordinates to 4 decimals, the key added only with My API key, an own server only on https
+- [ ] Widgets: each with its place, now or 5 days, its background, kept up to date
+  - Engine: [x] each widget's choices, 0.20.4's carried across exactly, Follow Widget style for new ones · `widget_every`
+- [ ] Today's forecast for Plenty Clock (the provider), with its switch
+  - Engine: [x] the row, columns, authority, permission and type exactly as 0.20.4 (`today`)
+- [ ] Like the family: look, Settings order, bin, export, Permissions page, connection check; units from Format
+  - Engine: [x] units from Format with Weather's wind and pressure (`units`) · the connection check · export
+- [ ] Plenty Connect: places and settings, private, synced every 15 minutes and soon after a change
+  - Engine: [x] both records both ways, `om_key`, `om_server`, `om_mode`, `selected` never sent · settings that just came aren't sent back · the marks · the server's hello · the refusals' words (`sync`)
+- [ ] Sync with another device; folder sync
+  - Engine: [x] the same two records, one id each (`sync::phone_records`)
+- [ ] App lock, Hide from screenshots
+- [ ] For tinkerers: settings as readable JSON, What's stored
+  - Engine: [x] the settings' snapshot and rules (a file may only set `om_mode` back to public; this phone's keys never leave)
+- [ ] Rain soon and the daily forecast notifications
+  - Engine: [x] rain once per wet spell (dry 3 hours), the daily forecast in its 3-hour window, forgotten after 10 days, the words
+- [ ] **New:** Backups · Your places from the title · notification buttons · shortcuts (Radar, Alerts, Add a place) and the Radar tile · the 48-hour chart · Widget style with Follow Widget style per widget
+  - Engine: [x] the backup's content is Weather's own file (`data::export`; how many are kept is Plenty Core's) · Read the warning and Open radar on the notices · 48 hours · Follow Widget style
+
+**Permissions:** `INTERNET`, `ACCESS_COARSE_LOCATION`, `POST_NOTIFICATIONS`, `ACCESS_NOTIFICATION_POLICY`, plus what Plenty Core's background work needs; the camera only if Transfer scans a code. No fine location and no storage permission.
+
+**Notifications:** the four channels in §7.3, with the buttons in §6.2.
+- Engine: [x] the four ids, names, descriptions, importance, Do Not Disturb (`notify::Channel`) · the buttons
+
+**Home screen:** two widget looks with five backgrounds; three shortcuts; one tile.
+
+**Import and export:** Weather's file (§9), the shared export with tick boxes, the settings file, Backups, Transfer.
+- Engine: [x] Weather's file both ways, byte for byte with 0.20.4 (`tests/vectors/`) · 2 MB, 200 places, 2 km, never My location · the takeover (`takeover`)
+
+**What syncs:** places (not My location) and settings (never the key, the server or the place showing). **What stays on the phone:** the weather, the radar pictures, My location, widgets, warnings already told, which place is showing.
+- Engine: [x] "What this app sends" (Your places, Settings and colours) and the filter every sync path uses (`sync::Sends`) · the "Stays on this phone" note made from `phoneOnly` (a test checks they agree)
+
+## The engine (§13 step 3, §14 unit tests)
+
+- [x] Every reader against saved answers: real Open-Meteo forecast, air quality and search; BOM-shaped search, observations, daily, hourly, warnings and a warning's text (BOM refused this computer; see `tests/vectors/README.md`)
+- [x] Putting the sources together, with one or more failing, broken answers, nothing yet
+- [x] Map links: every app's form, short links needing a look-up, pages
+- [x] Units, the words (every key the engine asks for exists; new words never replace 0.20.4's)
+- [x] The radar picture corners and where a place falls
+- [x] The FTP replies: the real 220 over 30 lines, the real session, 450/550, too big, too long
+- [x] The takeover
+- [x] Weather's file both ways
+- [x] The settings rules (protected `om_mode`; this phone's keys never leave)
+- [x] The today provider's row

@@ -345,7 +345,10 @@ mod tests {
     #[test]
     fn conditions() {
         assert_eq!(Condition::from_bom(Some("sunny")), Condition::Clear);
-        assert_eq!(Condition::from_bom(Some(" Heavy_Shower ")), Condition::HeavyRain);
+        assert_eq!(
+            Condition::from_bom(Some(" Heavy_Shower ")),
+            Condition::HeavyRain
+        );
         assert_eq!(Condition::from_bom(None), Condition::Unknown);
         assert_eq!(Condition::from_wmo(Some(95)), Condition::Storm);
         assert_eq!(Condition::from_wmo(Some(99)), Condition::Hail);

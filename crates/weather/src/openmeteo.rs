@@ -92,9 +92,11 @@ impl Endpoint {
     }
 }
 
-const CURRENT: &str = "temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,is_day,precipitation,\
+const CURRENT: &str =
+    "temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,is_day,precipitation,\
 weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility";
-const HOURLY: &str = "temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,\
+const HOURLY: &str =
+    "temperature_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,\
 wind_speed_10m,wind_direction_10m,wind_gusts_10m,relative_humidity_2m,uv_index,is_day";
 const DAILY: &str = "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,\
 uv_index_max,wind_speed_10m_max,wind_direction_10m_dominant,sunrise,sunset,relative_humidity_2m_min,relative_humidity_2m_max";
@@ -369,8 +371,14 @@ mod tests {
         ));
         let own = Endpoint::from_settings("own", "", "https://om.example/");
         assert!(forecast_url(&own, 1.0, 1.0, "").starts_with("https://om.example/v1/forecast?"));
-        assert_eq!(Endpoint::from_settings("own", "", "http://om.example"), Endpoint::public());
-        assert_eq!(Endpoint::from_settings("weird", "k", "s"), Endpoint::public());
+        assert_eq!(
+            Endpoint::from_settings("own", "", "http://om.example"),
+            Endpoint::public()
+        );
+        assert_eq!(
+            Endpoint::from_settings("weird", "k", "s"),
+            Endpoint::public()
+        );
         assert_eq!(
             search_url("Aitkenvale"),
             "https://geocoding-api.open-meteo.com/v1/search?name=Aitkenvale&count=12&language=en&format=json"
@@ -382,7 +390,10 @@ mod tests {
 
     #[test]
     fn missing_parts_are_none() {
-        let f = parse_forecast(r#"{"current":{"temperature_2m":null},"hourly":{"time":[1],"temperature_2m":[null]}}"#).unwrap();
+        let f = parse_forecast(
+            r#"{"current":{"temperature_2m":null},"hourly":{"time":[1],"temperature_2m":[null]}}"#,
+        )
+        .unwrap();
         assert_eq!(f.now.unwrap().temp_c, None);
         assert_eq!(f.hours[0].temp_c, None);
         assert_eq!(f.hours[0].at, 1000);
@@ -393,7 +404,9 @@ mod tests {
 
     #[test]
     fn search_and_air() {
-        let p = parse_search(r#"{"results":[{"id":2146142,"name":"Townsville","latitude":-19.26,"longitude":146.81,"admin1":"Queensland","country":"Australia","timezone":"Australia/Brisbane"},{"name":"No point"},{"name":"Singapore","latitude":1.29,"longitude":103.85,"admin1":"Singapore","country":"Singapore"}]}"#);
+        let p = parse_search(
+            r#"{"results":[{"id":2146142,"name":"Townsville","latitude":-19.26,"longitude":146.81,"admin1":"Queensland","country":"Australia","timezone":"Australia/Brisbane"},{"name":"No point"},{"name":"Singapore","latitude":1.29,"longitude":103.85,"admin1":"Singapore","country":"Singapore"}]}"#,
+        );
         assert_eq!(p.len(), 2);
         assert_eq!(p[0].name, "Townsville");
         assert_eq!(p[0].area, "Queensland, Australia");
