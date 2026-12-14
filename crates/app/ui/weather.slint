@@ -186,6 +186,7 @@ export component WeatherWindow inherits PlentyWindow {
     in property <string> w-settings: "Settings";
     in property <string> w-back: "Back";
     callback tick();
+    callback reschedule();
 
     // ---- the main screen
     in property <[Tab]> tabs;
