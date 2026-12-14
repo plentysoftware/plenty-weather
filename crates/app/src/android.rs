@@ -145,7 +145,7 @@ impl Phone for Android<'_> {
         plenty_shell::notify::policy_access(self.0)
     }
     fn widgets_changed(&self) {
-        let _ = plenty_shell::widget::refresh(self.0);
+        let _ = plenty_shell::widget::refresh_all(self.0);
     }
     fn set_shortcuts(&self, list: &[(String, String, String, String)]) {
         let l: Vec<(&str, &str, &str, &str)> = list

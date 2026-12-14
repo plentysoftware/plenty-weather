@@ -36,7 +36,7 @@
     "wa_online_om": "Open-Meteo",
     "wa_online_om_info": "Hourly detail, the 14 days, the next hour, air quality and place search (api.open-meteo.com, or your own key or server). The weather can't be shown without it.",
     "wa_online_osm": "OpenStreetMap",
-    "wa_online_osm_info": "The map for Pick on a map (tile.openstreetmap.org), only while it's open. Off: Pick on a map isn't offered.",
+    "wa_online_osm_info": "The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates.",
     "wa_back": "Back",
     "wa_switch_place": "Switch place",
     "wa_empty_line": "Use where you are, or search for a town, suburb or postcode.",

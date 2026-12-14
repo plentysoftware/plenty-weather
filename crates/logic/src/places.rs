@@ -97,25 +97,41 @@ fn bom_area(f: &bom::Found) -> String {
     }
 }
 
-/// Names a point (0.20.4's `Here.named`): BOM's nearest place in Australia (its name, state and geohash), else its
-/// coordinates. `label` is a name from a map link, kept with the place it's in under it.
-pub fn name_point(phone: &dyn Phone, lat: f64, lon: f64, label: Option<&str>) -> Place {
-    let named = if geo::in_australia(lat, lon) {
+/// Names a point (0.20.4's `Here.named`): BOM's nearest place in Australia (its name, state and geohash), else
+/// OpenStreetMap's name for it (Nominatim, only while `osm`, Going online › OpenStreetMap, is on; 0.20.4 asked the
+/// phone's geocoder), else its coordinates. `label` is a name from a map link, kept with the place it's in under it.
+pub fn name_point(phone: &dyn Phone, lat: f64, lon: f64, label: Option<&str>, osm: bool) -> Place {
+    let mut geohash = None;
+    let named: Option<(String, String)> = if geo::in_australia(lat, lon) {
         phone
             .fetch(&bom::nearest_url(lat, lon))
             .ok()
             .and_then(|t| bom::parse_search(&t).into_iter().next())
+            .map(|n| {
+                geohash = Some(n.geohash);
+                (n.name, n.state)
+            })
     } else {
         None
     };
+    let named = named.or_else(|| {
+        if osm {
+            phone
+                .fetch_nominatim(&weather::nominatim::reverse_url(lat, lon))
+                .ok()
+                .and_then(|t| weather::nominatim::parse_reverse(&t))
+        } else {
+            None
+        }
+    });
     let name = label
         .map(str::to_string)
-        .or_else(|| named.as_ref().map(|n| n.name.clone()))
+        .or_else(|| named.as_ref().map(|n| n.0.clone()))
         .unwrap_or_else(|| geo::describe(lat, lon));
     let area = match (&named, label) {
-        (Some(n), Some(l)) if !n.name.eq_ignore_ascii_case(l) => n.name.clone(),
+        (Some(n), Some(l)) if !n.0.eq_ignore_ascii_case(l) => n.0.clone(),
         (Some(_), Some(_)) => String::new(),
-        (Some(n), None) => n.state.clone(),
+        (Some(n), None) => n.1.clone(),
         (None, _) => String::new(),
     };
     let mut p = Place::new(
@@ -125,7 +141,7 @@ pub fn name_point(phone: &dyn Phone, lat: f64, lon: f64, label: Option<&str>) ->
         lat,
         lon,
     );
-    p.geohash = named.map(|n| n.geohash);
+    p.geohash = geohash;
     p
 }
 
@@ -216,13 +232,19 @@ pub fn shift(k: &mut Kept, id: &str, by: i64, now: i64) {
 
 /// My location from where the phone is: added (or moved, when it's more than 2 km away) and named. Gives the place
 /// and whether it changed.
-pub fn mine_at(phone: &dyn Phone, k_mine: Option<&Place>, lat: f64, lon: f64) -> Option<Place> {
+pub fn mine_at(
+    phone: &dyn Phone,
+    k_mine: Option<&Place>,
+    lat: f64,
+    lon: f64,
+    osm: bool,
+) -> Option<Place> {
     if let Some(m) = k_mine {
         if !place::mine_moved(m, lat, lon) {
             return None;
         }
     }
-    let mut p = name_point(phone, lat, lon, None);
+    let mut p = name_point(phone, lat, lon, None, osm);
     p.mine = true;
     p.id = place::MINE.into();
     Some(p)
@@ -285,12 +307,31 @@ mod tests {
             "https://api.weather.bom.gov.au/v1/locations?search=",
             &vector("bom-search-aitkenvale.json"),
         );
-        let p = name_point(&f, -19.26, 146.82, None);
+        let p = name_point(&f, -19.26, 146.82, None, true);
         assert!(p.geohash.is_some());
-        let far = name_point(&f, 51.5, -0.12, Some("Home"));
+        let far = name_point(&f, 51.5, -0.12, Some("Home"), false);
         assert_eq!(far.name, "Home");
-        let none = name_point(&f, 51.5, -0.12, None);
-        assert_eq!(none.name, "51.50° N, 0.12° W");
+        let none = name_point(&f, 51.5, -0.12, None, true);
+        assert_eq!(none.name, "51.50° N, 0.12° W", "Nominatim didn't answer");
+        f.answer(
+            "https://nominatim.openstreetmap.org/reverse?",
+            &vector("osm-reverse-london.json"),
+        );
+        let off = name_point(&f, 51.5, -0.12, None, false);
+        assert_eq!(off.name, "51.50° N, 0.12° W", "OpenStreetMap is off");
+        let asked = f.asked.borrow().len();
+        let london = name_point(&f, 51.5, -0.12, None, true);
+        assert_eq!(
+            (london.name.as_str(), london.area.as_str()),
+            ("Greater London", "England, United Kingdom")
+        );
+        assert!(london.geohash.is_none());
+        assert_eq!(f.asked.borrow().len(), asked + 1);
+        let home = name_point(&f, 51.5, -0.12, Some("Home"), true);
+        assert_eq!(
+            (home.name.as_str(), home.area.as_str()),
+            ("Home", "Greater London")
+        );
         let mut k = Kept::default();
         let (id, said) = add(&mut k, p.clone(), 5);
         assert!(said.starts_with("Added "));
@@ -307,7 +348,7 @@ mod tests {
         set_mine(&mut k, m, false);
         assert!(k.places[0].mine);
         assert_eq!(k.place().map(|p| p.name.as_str()), Some("Home"));
-        assert!(mine_at(&f, k.places.first(), -27.4701, 153.0201).is_none());
+        assert!(mine_at(&f, k.places.first(), -27.4701, 153.0201, false).is_none());
         let bin = remove(&mut k, &id, 9);
         assert!(bin.is_some());
         assert!(

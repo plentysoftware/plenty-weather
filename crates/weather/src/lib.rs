@@ -35,6 +35,7 @@ pub mod geo;
 pub mod json;
 pub mod maplinks;
 pub mod model;
+pub mod nominatim;
 pub mod notify;
 pub mod openmeteo;
 pub mod place;
