@@ -669,19 +669,30 @@ pub(crate) fn open_at(win: &WeatherWindow, st: &mut Ui, phone: &dyn AppPhone, pl
 }
 
 /// Runs the app in `win`. `opened_at`: where it was opened (a widget, a notification, the tile, a shortcut).
+/// A step of starting, in the phone's log (steps only, nothing personal): for finding where a start stops.
+pub(crate) fn trace(step: &str) {
+    eprintln!("plenty-weather start: {step}");
+}
+
 pub fn run(win: &WeatherWindow, phone: Rc<dyn AppPhone>, opened_at: Option<String>) {
+    trace("run");
     let k = kept::kept(phone.as_ref());
+    trace("kept");
     {
         let mut t = kept::lock(&k);
         t.tidy_bin(phone.now());
         weather_logic::phone::make_channels(phone.as_ref(), &t.settings);
+        trace("channels");
         weather_logic::alerts::schedule(phone.as_ref(), &t);
+        trace("scheduled");
         weather_logic::widgets::tidy(&mut t, &phone.widget_ids());
+        trace("widgets");
         if t.full {
             t.save();
         }
     }
     phone.set_shortcuts(&weather_logic::widgets::shortcuts());
+    trace("shortcuts");
     let first = !kept::lock(&k).own.welcomed;
     let st = Rc::new(RefCell::new(Ui {
         k: k.clone(),
@@ -721,17 +732,21 @@ pub fn run(win: &WeatherWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Strin
     {
         let s = st.borrow();
         settings::apply_look(win, &s);
+        trace("look");
         if phone.client().is_some_and(|c| c.is_joined()) {
             phone.every(weather_logic::alerts::SYNC_JOB, s.t().own.sync_minutes);
             phone.run_job(weather_logic::alerts::SYNC_JOB, true);
         }
     }
+    trace("client");
     words(win);
+    trace("words");
     phone.watch_screenshots();
     if st.borrow().t().shared.hide_screens {
         phone.secure_screen(true);
     }
     settings::first_open_words(win);
+    trace("first open words");
     if first {
         let here = phone
             .joined_here()
@@ -750,7 +765,9 @@ pub fn run(win: &WeatherWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Strin
         tabs::refresh(win, &mut s, phone.as_ref(), false);
         places::check_mine(win, &mut s, phone.as_ref());
     }
+    trace("shown");
     wire(win, &st, &phone);
+    trace("wired");
     if !first {
         let shared = phone.shared_in();
         let mut s = st.borrow_mut();
@@ -765,6 +782,7 @@ pub fn run(win: &WeatherWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Strin
     if lock.locks(now_ms()) {
         open_lock(win, plenty_ui::lock::Purpose::Open, &lock);
     }
+    trace("ran");
 }
 
 fn words(win: &WeatherWindow) {
