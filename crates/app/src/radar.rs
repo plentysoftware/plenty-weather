@@ -80,15 +80,14 @@ fn show_frame(win: &WeatherWindow, st: &Ui, phone: &dyn AppPhone) {
     win.set_radar_count(i32::try_from(rs.frames.len()).unwrap_or(0));
     win.set_radar_status(rs.status.clone().into());
     win.set_radar_problem(rs.problem.clone().into());
-    let name = st
-        .t()
-        .place()
-        .and_then(|p| {
-            let t = st.t();
-            weather_logic::radar::for_place(&t.settings, t.radar.pick(&p.id), p).ok()
-        })
-        .map(|r| r.name.clone())
-        .unwrap_or_default();
+    // one lock at a time (taking it again inside froze the app on the Radar tab)
+    let name = {
+        let t = st.t();
+        t.place()
+            .and_then(|p| weather_logic::radar::for_place(&t.settings, t.radar.pick(&p.id), p).ok())
+            .map(|r| r.name.clone())
+            .unwrap_or_default()
+    };
     let km = rs.key.as_ref().map_or(0, |k| k.2);
     match (rs.playback.as_ref(), rs.frames.is_empty()) {
         (Some(pb), false) => {
