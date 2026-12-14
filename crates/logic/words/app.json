@@ -17,6 +17,25 @@
     "wa_temperature": "Temperature",
     "wa_chance_of_rain": "Chance of rain",
     "wa_widget_days": "%s · 5 days",
-    "wa_widget_now": "%s · Now only"
+    "wa_widget_now": "%s · Now only",
+    "wa_restore": "Restore from a backup",
+    "wa_restore_info": "Adds the places and settings from a backup file. Nothing here is removed.",
+    "wa_phone_storage": "Phone storage",
+    "wa_whats_stored": "%1$s places\n%2$s with their last weather kept on this phone\n%3$s widgets\n%4$s in the recycle bin",
+    "wa_sync_problem": "Weather couldn't read its own places just now. Try again in a moment.",
+    "wa_widgets_on#one": "1 on your home screen",
+    "wa_widgets_on#other": "%d on your home screen",
+    "wa_add_tile": "Add the Quick Settings tile",
+    "wa_add_tile_info": "A Radar tile in your phone's quick settings, opening the radar for the place showing.",
+    "wa_widgets_note": "Tap a widget to open Weather at its place. Widgets follow Widget style unless you pick another background for one.",
+    "wa_perm_location": "Location",
+    "wa_perm_notifications": "Notifications",
+    "wa_perm_battery": "Battery",
+    "wa_online_bom": "Bureau of Meteorology",
+    "wa_online_bom_info": "Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off.",
+    "wa_online_om": "Open-Meteo",
+    "wa_online_om_info": "Hourly detail, the 14 days, the next hour, air quality and place search (api.open-meteo.com, or your own key or server). The weather can't be shown without it.",
+    "wa_online_osm": "OpenStreetMap",
+    "wa_online_osm_info": "The map for Pick on a map (tile.openstreetmap.org), only while it's open. Off: Pick on a map isn't offered."
   }
 }

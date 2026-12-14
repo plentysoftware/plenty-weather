@@ -35,20 +35,16 @@ pub fn decode(bytes: &[u8]) -> Option<Picture> {
     let rgba: Vec<u8> = match f.color_type {
         png::ColorType::Rgba => data.to_vec(),
         png::ColorType::Rgb => data
-            .chunks_exact(3)
-            .flat_map(|c| {
-                [c.first(), c.get(1), c.get(2)]
-                    .map(|v| v.copied().unwrap_or(0))
-                    .into_iter()
-                    .chain([255])
-            })
+            .as_chunks::<3>()
+            .0
+            .iter()
+            .flat_map(|[r, g, b]| [*r, *g, *b, 255])
             .collect(),
         png::ColorType::GrayscaleAlpha => data
-            .chunks_exact(2)
-            .flat_map(|c| {
-                let g = c.first().copied().unwrap_or(0);
-                [g, g, g, c.get(1).copied().unwrap_or(255)]
-            })
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .flat_map(|[g, a]| [*g, *g, *g, *a])
             .collect(),
         png::ColorType::Grayscale => data.iter().flat_map(|g| [*g, *g, *g, 255]).collect(),
         png::ColorType::Indexed => return None,
@@ -86,11 +82,9 @@ pub fn over(base: &mut Picture, top: &Picture) {
             for c in 0..3 {
                 let tc = u32::from(t.get(c).copied().unwrap_or(0));
                 let bc = u32::from(b.get(c).copied().unwrap_or(0));
-                let v = if out_a == 0 {
-                    0
-                } else {
-                    (tc * a + bc * ba * (255 - a) / 255) / out_a
-                };
+                let v = (tc * a + bc * ba * (255 - a) / 255)
+                    .checked_div(out_a)
+                    .unwrap_or(0);
                 if let Some(p) = px.get_mut(c) {
                     *p = u8::try_from(v.min(255)).unwrap_or(255);
                 }
@@ -126,7 +120,7 @@ mod tests {
         let solid = Picture {
             width: 2,
             height: 2,
-            rgba: vec![10, 20, 30, 255].repeat(4),
+            rgba: [10, 20, 30, 255].repeat(4),
         };
         let mut s = stack(&[solid.clone(), p]).unwrap();
         assert_eq!((s.width, s.height), (2, 2));

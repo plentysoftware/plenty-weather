@@ -89,6 +89,8 @@ pub struct Own {
     pub person: Option<String>,
     /// The "Swipe for 48 hours →" hint has been shown.
     pub swipe_hinted: bool,
+    /// Going online: OpenStreetMap's map is off (Pick on a map isn't offered).
+    pub osm_off: bool,
 }
 
 impl Default for Own {
@@ -114,6 +116,7 @@ impl Default for Own {
             folder_problem: None,
             person: None,
             swipe_hinted: false,
+            osm_off: false,
         }
     }
 }
@@ -339,6 +342,7 @@ impl Kept {
         own.folder_problem = s("folder_problem");
         own.person = s("person");
         own.swipe_hinted = b("swipe_hinted", false);
+        own.osm_off = b("osm_off", false);
     }
 
     /// 0.20.4's settings, radar, widgets, warnings told, sync marks, bin and Plenty Connect state, from its folder
@@ -459,6 +463,7 @@ impl Kept {
             "folder_problem": own.folder_problem,
             "person": own.person,
             "swipe_hinted": own.swipe_hinted,
+            "osm_off": own.osm_off,
         });
         let mut settings = self.settings.values().clone();
         // the key is sealed by the Keystore, never written here
