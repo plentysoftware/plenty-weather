@@ -54,7 +54,7 @@ Plenty Weather puts the Bureau of Meteorology's forecasts, live radar and warnin
 - **Today's forecast for your other Plenty apps**: Plenty Clock can read today's forecast for your first place aloud when you stop a morning alarm. Only Plenty apps can read it, and you can turn it off.
 - **Like the family**: The same look, settings (in the same order), recycle bin and Export everything as the other Plenty apps, a Permissions page that shows what Weather may use, and a connection check that shows which weather service is slow or out. Temperature, rain and distance units come from Format, like every Plenty app.
 - **Plenty Connect**: your places and settings (never the weather itself) synced and backed up with your household's own server, over an encrypted link, so a new phone gets them back. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
-- **Sync with your other phone**: no server needed. Pair two phones once with a QR code, and your places and settings stay in step over your Wi-Fi, encrypted. Or sync through a folder you pick (a USB stick, Syncthing, a cloud folder), locked with a password.
+- **Sync without a server**: sync through a folder you pick (a USB stick, Syncthing, a cloud folder), locked with a password. (Pairing two phones over your Wi-Fi is coming back in a later version.)
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern), Hide from screenshots, and whether other Plenty apps may read today's forecast.
@@ -311,7 +311,7 @@ Coordinates (like `-19.31, 146.73` or `19.31 S 146.73 E`), `geo:` links, and lin
 
 Your places (in order) and your settings: Weather's own (sources, wind and pressure units, tiles, notifications, radar range) and the family look (Make it yours, Accessibility, Language and region, Format). Never the weather, your location, your Open-Meteo key or your own server's address. Only you can see them. It needs a Plenty Connect server that keeps Weather's places (0.20.0 or newer): if yours is older, Settings › Plenty Connect says it needs an update, and everything stays on your phone until then.
 
-Pairing with your other phone (**Settings › Plenty Connect › Other ways to sync**) keeps the same places and settings in step between your phones, with or without a server.
+A folder (**Settings › Plenty Connect › Other ways to sync**) keeps the same places and settings in step between your phones, with or without a server.
 
 </details>
 
@@ -345,7 +345,7 @@ In **Places**, tap **⋮** next to the place, then **Share with someone**. Their
 
 ## Credits
 
-Built on [Bureau of Meteorology](https://www.bom.gov.au/) (forecasts, observations, warnings and radar pictures, for personal use), [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (the map for picking a place), and how to read BOM's data learned from [Socket Weather](https://github.com/chris-horner/SocketWeather) by Chris Horner. Written in Rust on Plenty Core. Thank you to everyone who made them.
+Built on [Bureau of Meteorology](https://www.bom.gov.au/) (forecasts, observations, warnings and radar pictures, for personal use), [Open-Meteo](https://open-meteo.com/) (CC BY 4.0), [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (the map for picking a place, and names for places outside Australia through Nominatim, ODbL), and how to read BOM's data learned from [Socket Weather](https://github.com/chris-horner/SocketWeather) by Chris Horner. Written in Rust on Plenty Core. Thank you to everyone who made them.
 
 | Also uses | Licence |
 |---|---|
@@ -359,9 +359,9 @@ Built on [Bureau of Meteorology](https://www.bom.gov.au/) (forecasts, observatio
 
 ## Privacy
 
-No ads, no account, no analytics, no tracking. Your data stays on your phone, on your own Plenty Connect server if you join one (only you can see Weather's records there), and on your other phone if you pair it.
+No ads, no account, no analytics, no tracking. Your data stays on your phone, on your own Plenty Connect server if you join one (only you can see Weather's records there), and in a sync folder if you pick one.
 
-Weather asks the Bureau of Meteorology and Open-Meteo about the places you add, straight from your phone: only the place is sent, nothing about you. BOM's radar pictures come from BOM's public radar server, which only offers them unencrypted (only which radar is asked for). A short map link (like `maps.app.goo.gl`) is only opened after you say yes. Picking a place on a map loads OpenStreetMap's map pictures (tile.openstreetmap.org), only while it's open. Settings › Privacy and security › Going online lists every service Weather reaches. Other Plenty apps on your phone can read today's forecast for your first place, unless you turn that off.
+Weather asks the Bureau of Meteorology and Open-Meteo about the places you add, straight from your phone: only the place is sent, nothing about you. BOM's radar pictures come from BOM's public radar server, which only offers them unencrypted (only which radar is asked for). A short map link (like `maps.app.goo.gl`) is only opened after you say yes. Picking a place on a map loads OpenStreetMap's map pictures (tile.openstreetmap.org), only while it's open. A point you add outside Australia is named by OpenStreetMap's Nominatim (nominatim.openstreetmap.org is sent the point, once); turn OpenStreetMap off in Going online and it's named by its coordinates instead. Settings › Privacy and security › Going online lists every service Weather reaches. Other Plenty apps on your phone can read today's forecast for your first place, unless you turn that off.
 
 ## Part of Plenty Apps
 
