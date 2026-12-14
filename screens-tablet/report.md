@@ -2,6 +2,7 @@
 
 ## Problems
 
+- The screenshot for **light: tab Radar, tab 4 of 5** came out empty
 - The screenshot for **light: tab Alerts, tab 5 of 5** came out empty
 - The screenshot for **light: settings** came out empty
 - The screenshot for **dark (true black): main screen** came out empty
