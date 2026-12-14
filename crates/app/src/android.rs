@@ -550,6 +550,7 @@ fn door_hook(p: &ShellPhone) -> Option<Box<dyn plenty_sync::family::Door + '_>> 
 #[allow(unsafe_code)]
 #[no_mangle]
 fn android_main(app: slint::android::AndroidApp) {
+    crate::trace("android_main");
     let app2 = app.clone();
     let listened = slint::android::init_with_event_listener(app, |e| {
         use slint::android::android_activity::{MainEvent, PollEvent};
@@ -566,8 +567,10 @@ fn android_main(app: slint::android::AndroidApp) {
         }
     });
     if listened.is_err() {
+        crate::trace("no slint");
         return;
     }
+    crate::trace("slint");
     // the process's phone, given this screen's handle (Android may start the screen again in the same process)
     let Ok(phone) = ShellPhone::kept(&app2) else {
         return;
@@ -585,9 +588,15 @@ fn android_main(app: slint::android::AndroidApp) {
             (None, None) => None,
         }
     });
-    if let Ok(w) = WeatherWindow::new() {
-        crate::run(&w, Rc::new(Android(phone)), opened);
-        let _ = slint::ComponentHandle::run(&w);
+    crate::trace("opened");
+    match WeatherWindow::new() {
+        Ok(w) => {
+            crate::trace("window");
+            crate::run(&w, Rc::new(Android(phone)), opened);
+            let r = slint::ComponentHandle::run(&w);
+            crate::trace(if r.is_ok() { "closed" } else { "slint stopped" });
+        }
+        Err(_) => crate::trace("no window"),
     }
 }
 
