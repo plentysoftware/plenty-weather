@@ -1,6 +1,6 @@
-result=success branch=main commit=8559b422 key=true password=true alias=true
+result=success branch=rust commit=fda97ae3 key=true password=true alias=true
 
-BUILD SUCCESSFUL in 5m 37s
+BUILD SUCCESSFUL in 4m 31s
 
 ---- last 120 lines ----
       contracts for common intents available in
@@ -102,13 +102,13 @@ BUILD SUCCESSFUL in 5m 37s
 > Task :plenty-apps:commons:compileReleaseJavaWithJavac
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
-> Task :plenty-apps:commons:bundleLibCompileToJarRelease
-> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 > Task :plenty-apps:commons:compressReleaseJavaRes
-
-> Task :app:compileFossReleaseKotlin
+> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
+> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 
 > Task :app:compileFossDebugKotlin
+
+> Task :app:compileFossReleaseKotlin
 
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
@@ -116,8 +116,8 @@ BUILD SUCCESSFUL in 5m 37s
 > Task :app:dexBuilderFossDebug
 > Task :app:bundleFossDebugClassesToRuntimeJar
 > Task :app:bundleFossDebugClassesToCompileJar
-> Task :app:mergeProjectDexFossDebug
 > Task :app:compileFossReleaseJavaWithJavac
+> Task :app:mergeProjectDexFossDebug
 > Task :app:mergeFossReleaseGeneratedProguardFiles
 > Task :app:compressFossReleaseJavaRes
 > Task :app:mergeFossReleaseJavaResource
@@ -140,7 +140,7 @@ BUILD SUCCESSFUL in 5m 37s
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1797213662969.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1797238054503.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/build/reports/problems/problems-report.html
 
@@ -150,6 +150,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 5m 37s
+BUILD SUCCESSFUL in 4m 31s
 139 actionable tasks: 139 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
