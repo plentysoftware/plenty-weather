@@ -44,8 +44,14 @@ pub fn search(phone: &dyn Phone, text: &str) -> Result<Vec<Place>, String> {
             .ok()
             .and_then(|t| serde_json::from_str::<Value>(&t).ok())
             .and_then(|v| v.get("data").and_then(Value::as_object).cloned());
-        let lat = data.as_ref().and_then(|d| opt_f64(d, "latitude")).unwrap_or(glat);
-        let lon = data.as_ref().and_then(|d| opt_f64(d, "longitude")).unwrap_or(glon);
+        let lat = data
+            .as_ref()
+            .and_then(|d| opt_f64(d, "latitude"))
+            .unwrap_or(glat);
+        let lon = data
+            .as_ref()
+            .and_then(|d| opt_f64(d, "longitude"))
+            .unwrap_or(glon);
         let mut p = Place::new("", &f.name, &bom_area(f), lat, lon);
         p.geohash = Some(f.geohash.clone());
         p.timezone = data.as_ref().and_then(|d| opt_text(d, "timezone"));
@@ -304,7 +310,10 @@ mod tests {
         assert!(mine_at(&f, k.places.first(), -27.4701, 153.0201).is_none());
         let bin = remove(&mut k, &id, 9);
         assert!(bin.is_some());
-        assert!(remove(&mut k, place::MINE, 10).is_none(), "My location isn't put in the bin");
+        assert!(
+            remove(&mut k, place::MINE, 10).is_none(),
+            "My location isn't put in the bin"
+        );
     }
 
     #[test]

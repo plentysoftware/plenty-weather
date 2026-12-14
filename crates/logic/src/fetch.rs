@@ -81,13 +81,7 @@ pub fn run(phone: &dyn Phone, job: Job, answered: &(dyn Fn(usize, usize) + Sync)
             _ => round.failed.push(ask.source),
         }
     }
-    let (raw, save) = forecast::merge(
-        job.old.as_ref(),
-        &round,
-        &place,
-        &job.settings,
-        phone.now(),
-    );
+    let (raw, save) = forecast::merge(job.old.as_ref(), &round, &place, &job.settings, phone.now());
     if let Some(zone) = forecast::learned_zone(&place, &raw) {
         place.timezone = Some(zone);
     }
@@ -224,7 +218,8 @@ mod tests {
         let mut f = Fake::new();
         f.files = Some(d.path().to_path_buf());
         let mut k = Kept::open(Some(d.path()), f.now.get());
-        k.places.push(Place::new("l", "London", "England", 51.5, -0.12));
+        k.places
+            .push(Place::new("l", "London", "England", 51.5, -0.12));
         let kept = Mutex::new(k);
         let w = refresh(&f, &kept, "l", false, &|_, _| {}).unwrap();
         assert!(w.is_empty());

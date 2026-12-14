@@ -184,7 +184,9 @@ impl Phone for Fake {
         self.jobs.borrow_mut().push(job.into());
     }
     fn every(&self, job: &str, minutes: i64) {
-        self.jobs.borrow_mut().push(format!("{job} every {minutes}"));
+        self.jobs
+            .borrow_mut()
+            .push(format!("{job} every {minutes}"));
     }
     fn secret(&self, name: &str) -> Option<String> {
         self.secrets.borrow().get(name).cloned()

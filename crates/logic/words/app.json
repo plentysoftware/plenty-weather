@@ -1,1 +1,22 @@
-{"about":"x","words":{"wa_your_places":"Your places"}}
+{
+  "about": "Words the Rust app adds for its own screens (the design handover 1.1.0 of 14 December 2026), never replacing one of 0.20.4's (crates/weather/words/en.json) or the engine's new ones (new.json).",
+  "words": {
+    "wa_fact_rain": "Rain",
+    "wa_fact_chance": "Chance",
+    "wa_fact_wind": "Wind",
+    "wa_fact_uv": "UV",
+    "wa_fact_humidity": "Humidity",
+    "wa_fact_sun": "Sun",
+    "wa_fact_fire": "Fire danger",
+    "wa_fact_low": "Low",
+    "wa_fact_high": "High",
+    "wa_none": "none",
+    "wa_plus_15": "+15 min",
+    "wa_plus_45": "+45 min",
+    "wa_opens_alerts": "Opens Alerts.",
+    "wa_temperature": "Temperature",
+    "wa_chance_of_rain": "Chance of rain",
+    "wa_widget_days": "%s · 5 days",
+    "wa_widget_now": "%s · Now only"
+  }
+}
