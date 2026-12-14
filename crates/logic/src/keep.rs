@@ -171,7 +171,11 @@ fn marks_json(m: &Marks) -> Value {
 }
 
 fn marks_of(v: Option<&Value>) -> Marks {
-    let i = |k: &str| v.and_then(|v| v.get(k)).and_then(Value::as_i64).unwrap_or(0);
+    let i = |k: &str| {
+        v.and_then(|v| v.get(k))
+            .and_then(Value::as_i64)
+            .unwrap_or(0)
+    };
     Marks {
         changed: i("changed"),
         sent: i("sent"),
@@ -518,8 +522,9 @@ impl Kept {
     /// A place's kept answers.
     pub fn raw(&self, id: &str) -> Option<Raw> {
         let dir = self.files.as_ref()?;
-        let text = std::fs::read_to_string(dir.join(WEATHER_DIR).join(format!("{}.json", safe(id))))
-            .ok()?;
+        let text =
+            std::fs::read_to_string(dir.join(WEATHER_DIR).join(format!("{}.json", safe(id))))
+                .ok()?;
         Raw::from_json(&text)
     }
 
@@ -528,7 +533,10 @@ impl Kept {
         if let Some(dir) = self.files.as_ref() {
             let d = dir.join(WEATHER_DIR);
             let _ = std::fs::create_dir_all(&d);
-            write_whole(&d.join(format!("{}.json", safe(id))), raw.to_json().as_bytes());
+            write_whole(
+                &d.join(format!("{}.json", safe(id))),
+                raw.to_json().as_bytes(),
+            );
         }
     }
 
@@ -691,7 +699,10 @@ mod tests {
         assert_eq!(k.settings.text("unit_wind"), "kn");
         assert_eq!(k.radar.range(), 256);
         assert_eq!(k.radar.pick("9f1c"), Some("19"));
-        assert_eq!(k.widgets.get(&41).map(|w| w.background.as_str()), Some("clear"));
+        assert_eq!(
+            k.widgets.get(&41).map(|w| w.background.as_str()),
+            Some("clear")
+        );
         assert!(k.seen.get("9f1c|w1|5").is_some());
         assert_eq!(k.own.places_marks.rev, 4);
         assert!(!k.own.places_marks.should_send(), "nothing resent");
@@ -702,7 +713,10 @@ mod tests {
             Some("abc")
         );
         // the key went into sealed storage, and isn't in the file
-        assert_eq!(phone.secrets.borrow().get(OM_KEY).map(String::as_str), Some("abc123"));
+        assert_eq!(
+            phone.secrets.borrow().get(OM_KEY).map(String::as_str),
+            Some("abc123")
+        );
         assert_eq!(k.settings.text("om_key"), "abc123");
         let file = std::fs::read_to_string(files.join(APP_FILE)).unwrap();
         assert!(!file.contains("abc123"));
@@ -723,8 +737,10 @@ mod tests {
         let mut k = Kept::open(Some(&files), 10);
         assert!(!k.own.welcomed);
         assert!(k.places.is_empty());
-        k.places.push(Place::new("a", "Cairns", "QLD", -16.92, 145.77));
-        k.places.push(Place::new("b", "Hobart", "TAS", -42.88, 147.33));
+        k.places
+            .push(Place::new("a", "Cairns", "QLD", -16.92, 145.77));
+        k.places
+            .push(Place::new("b", "Hobart", "TAS", -42.88, 147.33));
         k.show(1);
         k.lock.on = true;
         let p = k.places.remove(1);

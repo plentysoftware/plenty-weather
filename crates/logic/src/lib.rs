@@ -81,9 +81,7 @@ pub fn w(key: &str) -> String {
 
 /// Whether there's a word for `key` anywhere.
 pub fn has_word(key: &str) -> bool {
-    app_words().contains_key(key)
-        || weather::words::has(key)
-        || plenty_ui::words::word(key) != key
+    app_words().contains_key(key) || weather::words::has(key) || plenty_ui::words::word(key) != key
 }
 
 /// A word with its blanks filled (`%s`, `%1$s`, `%d`).
@@ -119,7 +117,7 @@ mod tests {
     #[test]
     fn words_come_from_every_list() {
         assert_eq!(w("w_radar_title"), "Live radar from BOM");
-        assert_eq!(w("wa_your_places"), "Your places");
+        assert_eq!(w("wa_fact_rain"), "Rain");
         assert_eq!(w("cancel"), "Cancel");
         assert_eq!(count("w_imported", 2), "Added 2 places");
         // the app's words never replace 0.20.4's

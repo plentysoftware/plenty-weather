@@ -34,7 +34,10 @@ pub fn fetch(url: &str) -> Result<String, String> {
 }
 
 /// Fetches every address side by side, each on its own thread; `answered` hears the count as each one ends.
-pub fn fetch_all(urls: &[String], answered: &(dyn Fn(usize) + Sync)) -> Vec<Result<String, String>> {
+pub fn fetch_all(
+    urls: &[String],
+    answered: &(dyn Fn(usize) + Sync),
+) -> Vec<Result<String, String>> {
     let done = std::sync::atomic::AtomicUsize::new(0);
     std::thread::scope(|s| {
         let handles: Vec<_> = urls
@@ -51,7 +54,10 @@ pub fn fetch_all(urls: &[String], answered: &(dyn Fn(usize) + Sync)) -> Vec<Resu
             .collect();
         handles
             .into_iter()
-            .map(|h| h.join().unwrap_or_else(|_| Err(NetError::Other(String::new()).words())))
+            .map(|h| {
+                h.join()
+                    .unwrap_or_else(|_| Err(NetError::Other(String::new()).words()))
+            })
             .collect()
     })
 }
@@ -100,7 +106,11 @@ pub fn is_local(url: &str) -> bool {
     let rest = url.split("://").nth(1).unwrap_or(url);
     let host = rest.split(['/', '?', '#']).next().unwrap_or("");
     let host = host.rsplit_once('@').map_or(host, |(_, h)| h);
-    let bare = host.trim_start_matches('[').split(']').next().unwrap_or(host);
+    let bare = host
+        .trim_start_matches('[')
+        .split(']')
+        .next()
+        .unwrap_or(host);
     let bare = if bare.matches(':').count() == 1 {
         bare.split(':').next().unwrap_or(bare)
     } else {
@@ -111,7 +121,9 @@ pub fn is_local(url: &str) -> bool {
     }
     match bare.parse::<std::net::IpAddr>() {
         Ok(std::net::IpAddr::V4(a)) => a.is_private() || a.is_loopback() || a.is_link_local(),
-        Ok(std::net::IpAddr::V6(a)) => a.is_loopback() || a.segments().first().is_some_and(|s| (s & 0xfe00) == 0xfc00),
+        Ok(std::net::IpAddr::V6(a)) => {
+            a.is_loopback() || a.segments().first().is_some_and(|s| (s & 0xfe00) == 0xfc00)
+        }
         Err(_) => false,
     }
 }
@@ -192,8 +204,9 @@ impl BomFtp {
                     t.on_reply(r).map_err(|e| ftp_words(&e))?
                 }
                 Action::OpenData(port) => {
-                    let s = Socket::connect_until(&self.host, port, self.limits, self.ctl.deadline())
-                        .map_err(|e| e.to_string())?;
+                    let s =
+                        Socket::connect_until(&self.host, port, self.limits, self.ctl.deadline())
+                            .map_err(|e| e.to_string())?;
                     data = Some(s);
                     t.data_opened().map_err(|e| ftp_words(&e))?
                 }
@@ -253,7 +266,10 @@ mod tests {
         assert!(is_local("https://[::1]/"));
         assert!(!is_local("https://maps.app.goo.gl/abc"));
         assert!(look_up("https://192.168.1.4/maps").is_none());
-        assert_eq!(look_up("https://maps.google.com/?q=-19.26,146.82"), Some((-19.26, 146.82)));
+        assert_eq!(
+            look_up("https://maps.google.com/?q=-19.26,146.82"),
+            Some((-19.26, 146.82))
+        );
     }
 
     #[test]
