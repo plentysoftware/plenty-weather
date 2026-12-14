@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: 2cd10cbef6aefa02bec5ac087741153a2628bae5
+- commit: 8559b42216d76ee193126a1db37ce1e0fbddde23
 - ref: main
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/48354698409
-- time: 2026-12-09T18:03:30Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/49176078346
+- time: 2026-12-14T02:23:36Z
 
 ## Errors
 ```
@@ -42,7 +42,7 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-conn
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796837786628.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797213293995.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -52,7 +52,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 3s
+BUILD SUCCESSFUL in 3m 41s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -63,7 +63,7 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## light
 
-- light: tab Week, tab 3 of 5: opened Today: Cloudy, low 79°, high 87°, 1% chance of rain
+- light: tab Week, tab 3 of 5: opened Today: Partly cloudy, low 80°, high 88°, 25% chance of rain
 - Settings > Plenty Connect: opened a new screen
 - Settings > Plenty Connect > Sync now: changed something on the page
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:Yht_AnCcwcF174ALuwMcw5iqaoDym8ja0KfFm5AgBr_gPObneA", "dev_LrXZjGk0.", "removed", null], ["s1:eH_TYtgK-TxCl8jHBXdvP7uo_uCJpzmkyBq7d64LkkkCyFpBNo8", "dev_vH5gPqu1.", "on", null], ["s1:mijVk-W3Cp-qK0qh5zOdPHtzqvEe8_6Wsn7rkQBcJJMxf5V3ivkb5ZzouKy7KhL41__aQqJi", "dev_KFiUoGdv.", "on", null]], "records": {"weather": {"per_xKwEkVre.": 2}}}
-- uninstalled and installed again: {"devices": [["s1:Yht_AnCcwcF174ALuwMcw5iqaoDym8ja0KfFm5AgBr_gPObneA", "dev_LrXZjGk0.", "removed", null], ["s1:eH_TYtgK-TxCl8jHBXdvP7uo_uCJpzmkyBq7d64LkkkCyFpBNo8", "dev_vH5gPqu1.", "on", null], ["s1:mijVk-W3Cp-qK0qh5zOdPHtzqvEe8_6Wsn7rkQBcJJMxf5V3ivkb5ZzouKy7KhL41__aQqJi", "dev_KFiUoGdv.", "removed", "dev_1gquQGHikQPN"], ["s1:mijVk-W3Cp-qK0qh5zOdPHtzqvEe8_6Wsn7rkQBcJJMxf5V3ivkb5ZzouKy7KhL41__aQqJi", "dev_1gquQGHi.", "on", null]], "records": {"weather": {"per_xKwEkVre.": 2}}}
-- left and joined again: {"devices": [["s1:Yht_AnCcwcF174ALuwMcw5iqaoDym8ja0KfFm5AgBr_gPObneA", "dev_LrXZjGk0.", "removed", null], ["s1:eH_TYtgK-TxCl8jHBXdvP7uo_uCJpzmkyBq7d64LkkkCyFpBNo8", "dev_vH5gPqu1.", "on", null], ["s1:mijVk-W3Cp-qK0qh5zOdPHtzqvEe8_6Wsn7rkQBcJJMxf5V3ivkb5ZzouKy7KhL41__aQqJi", "dev_KFiUoGdv.", "removed", "dev_1gquQGHikQPN"], ["s1:mijVk-W3Cp-qK0qh5zOdPHtzqvEe8_6Wsn7rkQBcJJMxf5V3ivkb5ZzouKy7KhL41__aQqJi", "dev_1gquQGHi.", "on", null]], "records": {"weather": {"per_xKwEkVre.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:iLS1bOPpjBZXrotwIMsOtoqMx8-pC1MOeJSrjpE63QVd15HNBg", "dev_LFF-M3CZ.", "removed", null], ["s1:Fqxc5ZaHvLqFajxgwJGIIbNNUg63KlRPom8rjt7UYgEICV0Z4vI", "dev_ctC2jpWP.", "on", null], ["s1:ic62VEM8a9II5QPhhU-bxlxQHq4YrQMIy1kioHAkH6Hx9aHC59xB7wec5FEvhR_EFnOuYKuq", "dev_pB3rpNv6.", "on", null]], "records": {"weather": {"per_ae8Z_6JO.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:iLS1bOPpjBZXrotwIMsOtoqMx8-pC1MOeJSrjpE63QVd15HNBg", "dev_LFF-M3CZ.", "removed", null], ["s1:Fqxc5ZaHvLqFajxgwJGIIbNNUg63KlRPom8rjt7UYgEICV0Z4vI", "dev_ctC2jpWP.", "on", null], ["s1:ic62VEM8a9II5QPhhU-bxlxQHq4YrQMIy1kioHAkH6Hx9aHC59xB7wec5FEvhR_EFnOuYKuq", "dev_pB3rpNv6.", "removed", "dev_nvEj0AwYvJXh"], ["s1:ic62VEM8a9II5QPhhU-bxlxQHq4YrQMIy1kioHAkH6Hx9aHC59xB7wec5FEvhR_EFnOuYKuq", "dev_nvEj0AwY.", "on", null]], "records": {"weather": {"per_ae8Z_6JO.": 2}}}
+- left and joined again: {"devices": [["s1:iLS1bOPpjBZXrotwIMsOtoqMx8-pC1MOeJSrjpE63QVd15HNBg", "dev_LFF-M3CZ.", "removed", null], ["s1:Fqxc5ZaHvLqFajxgwJGIIbNNUg63KlRPom8rjt7UYgEICV0Z4vI", "dev_ctC2jpWP.", "on", null], ["s1:ic62VEM8a9II5QPhhU-bxlxQHq4YrQMIy1kioHAkH6Hx9aHC59xB7wec5FEvhR_EFnOuYKuq", "dev_pB3rpNv6.", "removed", "dev_nvEj0AwYvJXh"], ["s1:ic62VEM8a9II5QPhhU-bxlxQHq4YrQMIy1kioHAkH6Hx9aHC59xB7wec5FEvhR_EFnOuYKuq", "dev_nvEj0AwY.", "on", null]], "records": {"weather": {"per_ae8Z_6JO.": 2}}}
 0 problems
 ```
