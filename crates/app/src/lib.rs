@@ -373,6 +373,8 @@ impl Ui {
             bar: BAR,
             accent: ACCENT,
             phone_country: self.country.clone(),
+            // Weather shows no calendar: Format's example follows the region's own first day
+            phone_first_day: None,
             today: today(),
             licence: "GPL-3.0".into(),
             credits: weather_logic::pages::credits(),
