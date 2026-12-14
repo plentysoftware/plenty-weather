@@ -73,6 +73,11 @@ pub trait Phone {
     fn fetch(&self, url: &str) -> Result<String, String> {
         net::fetch(url)
     }
+    /// Asks OpenStreetMap's Nominatim (a point's name outside Australia): at most one request a second, with its own
+    /// User-Agent naming the app and its code.
+    fn fetch_nominatim(&self, url: &str) -> Result<String, String> {
+        net::fetch_nominatim(url)
+    }
     /// Fetches every address side by side (each under [`Phone::fetch`]'s limits); `answered` hears each one as it
     /// comes (how many so far).
     fn fetch_all(

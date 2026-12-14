@@ -15,6 +15,12 @@ never change a vector to make a test pass.
 - `ftp-nlst-radar-idr106.txt`: the `IDR106*` (Townsville), `IDR19*` and `IDR00004` lines of `NLST` in `/anon/gen/radar`
 - `IDR1063.T.202612140814.png`: one Townsville 128 km picture (1705 bytes)
 
+## Real answers (fetched once with curl, 15 December 2026, User-Agent `PlentyWeather/0.21.0 (+https://github.com/plentysoftware/plenty-weather)`)
+
+- `osm-reverse-london.json`: `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=51.5000&lon=-0.1200&zoom=10&accept-language=en`
+- `osm-reverse-queenstown.json`: the same for -45.0312, 168.6626
+- `osm-reverse-sea.json`: the same for 0, -140 (out at sea: `{"error":"Unable to geocode"}`)
+
 ## Made by hand
 
 - `bom-*.json`: BOM's API answered 403 to this computer's requests (with the app's own User-Agent), so these follow

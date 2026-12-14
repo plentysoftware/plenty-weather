@@ -145,6 +145,9 @@ impl Phone for Fake {
             .map(|(_, r)| r.clone())
             .unwrap_or_else(|| Err("Couldn't reach it.".into()))
     }
+    fn fetch_nominatim(&self, url: &str) -> Result<String, String> {
+        self.fetch(url)
+    }
     fn fetch_all(
         &self,
         urls: &[String],

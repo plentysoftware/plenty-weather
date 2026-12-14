@@ -229,10 +229,11 @@ fn name_and_add(
     st.progress_run = st.progress_run.wrapping_add(1);
     let run = st.progress_run;
     progress(win, &w("w_add_place"), &w("w_naming"));
+    let osm = !st.t().own.osm_off;
     let worker = phone.worker();
     let weak = win.as_weak();
     std::thread::spawn(move || {
-        let p = rules::name_point(worker.as_ref(), lat, lon, label.as_deref());
+        let p = rules::name_point(worker.as_ref(), lat, lon, label.as_deref(), osm);
         crate::later(weak, move |win, st, phone| {
             if st.progress_run != run {
                 return;
@@ -402,6 +403,7 @@ pub(crate) fn locate(win: &WeatherWindow, st: &mut Ui, phone: &dyn AppPhone, ask
         );
     }
     let mine = st.t().places.iter().find(|p| p.mine).cloned();
+    let osm = !st.t().own.osm_off;
     let worker = phone.worker();
     let weak = win.as_weak();
     std::thread::spawn(move || {
@@ -420,6 +422,7 @@ pub(crate) fn locate(win: &WeatherWindow, st: &mut Ui, phone: &dyn AppPhone, ask
                 if asked { None } else { mine.as_ref() },
                 lat,
                 lon,
+                osm,
             )
         });
         crate::later(weak, move |win, st, phone| {
@@ -793,10 +796,11 @@ pub(crate) fn wire(win: &WeatherWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
             m.named = None;
         }
         show_map(&win, &mut s, phone.as_ref());
+        let osm = !s.t().own.osm_off;
         let worker = phone.worker();
         let weak = win.as_weak();
         std::thread::spawn(move || {
-            let p = rules::name_point(worker.as_ref(), lat, lon, None);
+            let p = rules::name_point(worker.as_ref(), lat, lon, None, osm);
             crate::later(weak, move |win, st, _| {
                 if let Some(m) = st.map.as_mut() {
                     if m.view.pin == Some((lat, lon)) {

@@ -269,7 +269,7 @@
     "w_day_source_models": "Weather models (%s)",
     "w_credit_today_om": "Hourly detail, air quality and the next hour: Open-Meteo (CC BY 4.0)",
     "w_credit_osm_map": "© OpenStreetMap contributors",
-    "w_credit_osm_about": "The map for picking a place: OpenStreetMap contributors",
+    "w_credit_osm_about": "The map for picking a place and the names of places outside Australia: OpenStreetMap contributors (ODbL)",
     "w_credit_socket_about": "How to read BOM's data: learned from Socket Weather by Chris Horner",
     "w_one_of": "%1$d of %2$d",
     "w_mine_one_of": "My location · %1$d of %2$d",
