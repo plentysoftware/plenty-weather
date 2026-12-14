@@ -156,11 +156,41 @@ mod tests {
 
     #[test]
     fn three_levels() {
-        assert_eq!(level(&warning("Severe Thunderstorm Warning", "x", "storm", "major")), Level::Severe);
-        assert_eq!(level(&warning("Tropical Cyclone Watch", "Cyclone Watch", "cyclone", "minor")), Level::Severe);
-        assert_eq!(level(&warning("Tsunami", "", "tsunami", "minor")), Level::Severe);
-        assert_eq!(level(&warning("Marine Wind Warning", "Wind Warning", "marine", "minor")), Level::Watch);
-        assert_eq!(level(&warning("Flood Watch", "Flood Watch", "flood", "minor")), Level::Information);
+        assert_eq!(
+            level(&warning(
+                "Severe Thunderstorm Warning",
+                "x",
+                "storm",
+                "major"
+            )),
+            Level::Severe
+        );
+        assert_eq!(
+            level(&warning(
+                "Tropical Cyclone Watch",
+                "Cyclone Watch",
+                "cyclone",
+                "minor"
+            )),
+            Level::Severe
+        );
+        assert_eq!(
+            level(&warning("Tsunami", "", "tsunami", "minor")),
+            Level::Severe
+        );
+        assert_eq!(
+            level(&warning(
+                "Marine Wind Warning",
+                "Wind Warning",
+                "marine",
+                "minor"
+            )),
+            Level::Watch
+        );
+        assert_eq!(
+            level(&warning("Flood Watch", "Flood Watch", "flood", "minor")),
+            Level::Information
+        );
         assert_eq!(Level::Severe.words(), "Severe");
         assert!(Level::Severe < Level::Information);
     }
@@ -188,15 +218,27 @@ mod tests {
         let c = card(&x, &tz, false);
         assert_eq!(c.tag, "STORM");
         assert_eq!(c.title, "Severe Thunderstorm Warning");
-        assert_eq!(c.line, "Severe Thunderstorm Warning for Townsville · until 4:30 pm");
-        assert_eq!(c.spoken, "Warning: Severe Thunderstorm Warning for Townsville. Opens Alerts.");
-        assert_eq!(issued_line(&x, &tz, false), "Issued Mon 12:56 pm · until Mon 4:30 pm");
+        assert_eq!(
+            c.line,
+            "Severe Thunderstorm Warning for Townsville · until 4:30 pm"
+        );
+        assert_eq!(
+            c.spoken,
+            "Warning: Severe Thunderstorm Warning for Townsville. Opens Alerts."
+        );
+        assert_eq!(
+            issued_line(&x, &tz, false),
+            "Issued Mon 12:56 pm · until Mon 4:30 pm"
+        );
         assert_eq!(phase_words(&x).as_deref(), Some("Update"));
         let same = warning("Flood Watch", "Flood Watch", "other", "minor");
         let c2 = card(&same, &tz, true);
         assert_eq!((c2.tag.as_str(), c2.line.as_str()), ("WARNING", ""));
         assert_eq!(issued_line(&same, &tz, true), "");
-        assert_eq!(count_line(2, "Bohle Plains"), "2 active for Bohle Plains · from BOM");
+        assert_eq!(
+            count_line(2, "Bohle Plains"),
+            "2 active for Bohle Plains · from BOM"
+        );
         assert_eq!(kind_words("cold"), "Cold");
         assert!(full_text_or_problem(None).starts_with("Couldn't get the warning's full words"));
     }

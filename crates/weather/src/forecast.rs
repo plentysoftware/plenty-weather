@@ -162,7 +162,8 @@ pub fn requests(place: &Place, s: &Settings) -> Vec<Request> {
 
 /// Whether an answer is kept: only real JSON objects, and no bigger than 4 MB.
 pub fn accept_answer(text: &str) -> bool {
-    text.len() <= MAX_ANSWER_BYTES && matches!(serde_json::from_str::<Value>(text), Ok(Value::Object(_)))
+    text.len() <= MAX_ANSWER_BYTES
+        && matches!(serde_json::from_str::<Value>(text), Ok(Value::Object(_)))
 }
 
 /// The answers kept for one place.
@@ -258,7 +259,13 @@ pub struct Round {
 /// Puts a round's answers with what was kept: a failed source keeps its old answer; sources turned off are
 /// dropped; the time is now when anything came, else the old time (so "Updated" stays true). The second value says
 /// whether to save it: not when nothing came and nothing was kept.
-pub fn merge(old: Option<&Raw>, round: &Round, place: &Place, s: &Settings, now: i64) -> (Raw, bool) {
+pub fn merge(
+    old: Option<&Raw>,
+    round: &Round,
+    place: &Place,
+    s: &Settings,
+    now: i64,
+) -> (Raw, bool) {
     let bom_on = uses_bom(place, s);
     let on = |src: Source| match src {
         Source::BomObs => bom_on && s.text("src_now") == BOM,
@@ -302,11 +309,23 @@ pub fn learned_zone(place: &Place, raw: &Raw) -> Option<String> {
 
 /// The weather for a place from its kept answers (`settings`' `src_forecast` and `src_now`), at `now`.
 pub fn combine(place: &Place, raw: &Raw, s: &Settings, now: i64) -> Weather {
-    combine_with(place, raw, s.text("src_forecast") == BOM, s.text("src_now") == BOM, now)
+    combine_with(
+        place,
+        raw,
+        s.text("src_forecast") == BOM,
+        s.text("src_now") == BOM,
+        now,
+    )
 }
 
 /// [`combine`] with the two choices given.
-pub fn combine_with(place: &Place, raw: &Raw, bom_forecast: bool, bom_now: bool, now: i64) -> Weather {
+pub fn combine_with(
+    place: &Place,
+    raw: &Raw,
+    bom_forecast: bool,
+    bom_now: bool,
+    now: i64,
+) -> Weather {
     let om = raw.om.as_deref().and_then(openmeteo::parse_forecast);
     let zone_name = place
         .timezone
@@ -318,9 +337,9 @@ pub fn combine_with(place: &Place, raw: &Raw, bom_forecast: bool, bom_now: bool,
 
     let om_now = om.as_ref().and_then(|f| f.now.clone());
     let bom_obs = if bom_now {
-        raw.bom_obs.as_deref().and_then(|t| {
-            bom::parse_observations(t, om_now.as_ref().is_some_and(|n| n.is_night))
-        })
+        raw.bom_obs
+            .as_deref()
+            .and_then(|t| bom::parse_observations(t, om_now.as_ref().is_some_and(|n| n.is_night)))
     } else {
         None
     };
@@ -346,7 +365,10 @@ pub fn combine_with(place: &Place, raw: &Raw, bom_forecast: bool, bom_now: bool,
         (None, m) => m.clone(),
     };
     if let Some(b) = &bom_obs {
-        let station = b.station.clone().unwrap_or_else(|| w("w_credit_now_station"));
+        let station = b
+            .station
+            .clone()
+            .unwrap_or_else(|| w("w_credit_now_station"));
         credits.push(fill("w_credit_now_bom", &[&station]));
     } else if om_now.is_some() {
         credits.push(w("w_credit_now_om"));
@@ -396,7 +418,10 @@ pub fn combine_with(place: &Place, raw: &Raw, bom_forecast: bool, bom_now: bool,
     }
 
     let bom_hours = if bom_forecast {
-        raw.bom_hourly.as_deref().map(bom::parse_hourly).unwrap_or_default()
+        raw.bom_hourly
+            .as_deref()
+            .map(bom::parse_hourly)
+            .unwrap_or_default()
     } else {
         Vec::new()
     };
@@ -422,7 +447,11 @@ pub fn combine_with(place: &Place, raw: &Raw, bom_forecast: bool, bom_now: bool,
             })
             .collect()
     };
-    let hours: Vec<_> = hours_all.into_iter().filter(|h| h.at >= start).take(48).collect();
+    let hours: Vec<_> = hours_all
+        .into_iter()
+        .filter(|h| h.at >= start)
+        .take(48)
+        .collect();
     if !om_hours.is_empty() {
         credits.push(w("w_credit_hourly_om"));
     }
@@ -435,7 +464,12 @@ pub fn combine_with(place: &Place, raw: &Raw, bom_forecast: bool, bom_now: bool,
         .into_iter()
         .filter(|x| x.expires.is_none_or(|e| e > now))
         .collect();
-    warnings.sort_by_key(|x| (if x.level == "major" { 0 } else { 1 }, -x.issued.unwrap_or(0)));
+    warnings.sort_by_key(|x| {
+        (
+            if x.level == "major" { 0 } else { 1 },
+            -x.issued.unwrap_or(0),
+        )
+    });
     if raw.bom_warnings.is_some() {
         credits.push(w("w_credit_warnings_bom"));
     }
@@ -563,13 +597,19 @@ mod tests {
         assert!(n.visibility_km.is_some());
         assert_eq!(n.code, Condition::PartlyCloudy);
         assert_eq!(w.days.first().unwrap().source, DaySource::Bom);
-        assert_eq!(w.days.iter().filter(|d| d.source == DaySource::Bom).count(), 7);
+        assert_eq!(
+            w.days.iter().filter(|d| d.source == DaySource::Bom).count(),
+            7
+        );
         assert!(w.days.iter().any(|d| d.source == DaySource::Models));
         assert_eq!(w.days.len(), 14);
         // BOM's missing low for today comes from the models
         assert_eq!(w.days[0].min_c, Some(23.0));
         assert_eq!(w.days[0].wind_kmh, Some(25.0));
-        assert_eq!(w.days[0].text.as_deref(), Some("Hot and humid. Storms likely."));
+        assert_eq!(
+            w.days[0].text.as_deref(),
+            Some("Hot and humid. Storms likely.")
+        );
         let dates: Vec<i64> = w.days.iter().map(|d| d.date).collect();
         let mut sorted = dates.clone();
         sorted.sort_unstable();
@@ -633,7 +673,10 @@ mod tests {
         assert_eq!(w.credits, vec!["Warnings and radar: BOM"]);
         let mut nowhere = place();
         nowhere.timezone = Some("Not/AZone".into());
-        assert_eq!(combine_with(&nowhere, &Raw::default(), true, true, NOW).zone, "UTC");
+        assert_eq!(
+            combine_with(&nowhere, &Raw::default(), true, true, NOW).zone,
+            "UTC"
+        );
     }
 
     #[test]
@@ -648,7 +691,10 @@ mod tests {
             ..Raw::default()
         };
         let w = combine_with(&place(), &raw, true, true, NOW);
-        assert_eq!(w.warnings.iter().map(|x| x.id.as_str()).collect::<Vec<_>>(), vec!["c", "b", "a"]);
+        assert_eq!(
+            w.warnings.iter().map(|x| x.id.as_str()).collect::<Vec<_>>(),
+            vec!["c", "b", "a"]
+        );
     }
 
     #[test]
@@ -660,17 +706,30 @@ mod tests {
         let r = requests(&p, &s);
         assert_eq!(
             r.iter().map(|x| x.source).collect::<Vec<_>>(),
-            vec![Source::Om, Source::Air, Source::BomObs, Source::BomDaily, Source::BomHourly, Source::BomWarnings]
+            vec![
+                Source::Om,
+                Source::Air,
+                Source::BomObs,
+                Source::BomDaily,
+                Source::BomHourly,
+                Source::BomWarnings
+            ]
         );
         assert!(r.iter().all(|x| x.url.starts_with("https://")));
-        assert_eq!(r[2].url, "https://api.weather.bom.gov.au/v1/locations/rk864u/observations");
+        assert_eq!(
+            r[2].url,
+            "https://api.weather.bom.gov.au/v1/locations/rk864u/observations"
+        );
         p.geohash = None;
         assert_eq!(
             lookup_url(&p, &s).as_deref(),
             Some("https://api.weather.bom.gov.au/v1/locations?search=-19.3100%2C146.7300")
         );
         assert_eq!(
-            geohash_from_lookup(&p, Some(r#"{"data":[{"geohash":"rk864uf","name":"Bohle Plains"}]}"#)),
+            geohash_from_lookup(
+                &p,
+                Some(r#"{"data":[{"geohash":"rk864uf","name":"Bohle Plains"}]}"#)
+            ),
             "rk864uf"
         );
         assert_eq!(geohash_from_lookup(&p, None), "rk864ut");
@@ -738,14 +797,35 @@ mod tests {
         assert!(!fresh.is_fresh(NOW));
         let mut p = place();
         p.timezone = None;
-        assert_eq!(learned_zone(&p, &Raw { om: Some(om_sample()), ..Raw::default() }).as_deref(), Some("Australia/Brisbane"));
-        assert_eq!(learned_zone(&place(), &Raw { om: Some(om_sample()), ..Raw::default() }), None);
+        assert_eq!(
+            learned_zone(
+                &p,
+                &Raw {
+                    om: Some(om_sample()),
+                    ..Raw::default()
+                }
+            )
+            .as_deref(),
+            Some("Australia/Brisbane")
+        );
+        assert_eq!(
+            learned_zone(
+                &place(),
+                &Raw {
+                    om: Some(om_sample()),
+                    ..Raw::default()
+                }
+            ),
+            None
+        );
         assert_eq!(progress_words(2, 5), "2 of 5 weather services answered");
         let w = Weather {
             problems: vec!["BOM forecast".into(), "air quality".into()],
             ..Weather::default()
         };
-        assert!(problems_line(&w).unwrap().starts_with("Couldn't reach BOM forecast, air quality just now."));
+        assert!(problems_line(&w)
+            .unwrap()
+            .starts_with("Couldn't reach BOM forecast, air quality just now."));
         assert_eq!(problems_line(&Weather::default()), None);
     }
 }

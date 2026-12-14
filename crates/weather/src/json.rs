@@ -93,7 +93,9 @@ pub fn num(d: f64) -> Value {
     if d.fract() == 0.0 && d.abs() < 9.0e15 {
         return Value::from(d as i64);
     }
-    Number::from_f64(d).map(Value::Number).unwrap_or(Value::Null)
+    Number::from_f64(d)
+        .map(Value::Number)
+        .unwrap_or(Value::Null)
 }
 
 /// Java's `Double.toString` for the numbers org.json writes (`numberToString`): whole numbers without ".0",

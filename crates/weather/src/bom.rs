@@ -246,7 +246,11 @@ pub fn parse_warnings(json: &str) -> Vec<Warning> {
                 } else {
                     title.clone()
                 },
-                short: if short.trim().is_empty() { title } else { short },
+                short: if short.trim().is_empty() {
+                    title
+                } else {
+                    short
+                },
                 level: if level.trim().is_empty() {
                     "minor".into()
                 } else {
@@ -295,12 +299,9 @@ pub fn plain(html: &str) -> String {
                 let tag = after.get(..e).unwrap_or_default();
                 let name = tag_name(tag);
                 let closing = tag.starts_with('/');
-                if name == "br" && !closing {
-                    out.push('\n');
-                } else if closing
-                    && ["p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "li", "tr"]
-                        .contains(&name.as_str())
-                {
+                let block = ["p", "div", "h1", "h2", "h3", "h4", "h5", "h6", "li", "tr"]
+                    .contains(&name.as_str());
+                if (name == "br" && !closing) || (closing && block) {
                     out.push('\n');
                 } else if !closing && name == "li" {
                     out.push_str("• ");
@@ -378,9 +379,18 @@ mod tests {
             daily_url("rk864uf"),
             "https://api.weather.bom.gov.au/v1/locations/rk864u/forecasts/daily"
         );
-        assert_eq!(observations_url("rk8"), "https://api.weather.bom.gov.au/v1/locations/rk8/observations");
-        assert_eq!(hourly_url("rk864u"), "https://api.weather.bom.gov.au/v1/locations/rk864u/forecasts/hourly");
-        assert_eq!(warnings_url("rk864u"), "https://api.weather.bom.gov.au/v1/locations/rk864u/warnings");
+        assert_eq!(
+            observations_url("rk8"),
+            "https://api.weather.bom.gov.au/v1/locations/rk8/observations"
+        );
+        assert_eq!(
+            hourly_url("rk864u"),
+            "https://api.weather.bom.gov.au/v1/locations/rk864u/forecasts/hourly"
+        );
+        assert_eq!(
+            warnings_url("rk864u"),
+            "https://api.weather.bom.gov.au/v1/locations/rk864u/warnings"
+        );
         assert_eq!(
             warning_url("QLD_PW014 IDQ21035"),
             "https://api.weather.bom.gov.au/v1/warnings/QLD_PW014+IDQ21035"
@@ -404,7 +414,8 @@ mod tests {
         assert_eq!(n.humidity, Some(28));
         assert_eq!(n.station.as_deref(), Some("Canberra"));
         assert_eq!(n.observed_at, instant("2020-12-24T07:51:01Z"));
-        let gaps = parse_observations(r#"{"data":{"temp":30,"wind":null,"humidity":null}}"#, true).unwrap();
+        let gaps = parse_observations(r#"{"data":{"temp":30,"wind":null,"humidity":null}}"#, true)
+            .unwrap();
         assert_eq!(gaps.temp_c, Some(30.0));
         assert_eq!(gaps.wind_kmh, None);
         assert!(gaps.is_night);
@@ -479,7 +490,10 @@ mod tests {
     fn warning_text_is_plain_words() {
         let json = r#"{"data":{"message":"<p>For people in <b>Townsville</b>.</p><ul><li>Damaging winds</li><li>Hail</li></ul>&amp; more<br/>Next"}}"#;
         let t = parse_warning_text(json).unwrap();
-        assert_eq!(t, "For people in Townsville.\n• Damaging winds\n• Hail\n& more\nNext");
+        assert_eq!(
+            t,
+            "For people in Townsville.\n• Damaging winds\n• Hail\n& more\nNext"
+        );
         let list = r#"{"data":[{"message":"<p>a</p>\n\n\n\n<p>b</p>"}]}"#;
         assert_eq!(parse_warning_text(list).unwrap(), "a\n\nb");
         assert_eq!(parse_warning_text(r#"{"data":{}}"#), None);
@@ -488,7 +502,9 @@ mod tests {
 
     #[test]
     fn search() {
-        let f = parse_search(r#"{"data":[{"geohash":"rk864uf","id":"Bohle Plains-rk864uf","name":"Bohle Plains","postcode":"4817","state":"QLD"},{"geohash":"","name":"x"},{"geohash":"r1","postcode":null}]}"#);
+        let f = parse_search(
+            r#"{"data":[{"geohash":"rk864uf","id":"Bohle Plains-rk864uf","name":"Bohle Plains","postcode":"4817","state":"QLD"},{"geohash":"","name":"x"},{"geohash":"r1","postcode":null}]}"#,
+        );
         assert_eq!(f.len(), 2);
         assert_eq!(f[0].geohash, "rk864uf");
         assert_eq!(f[0].postcode.as_deref(), Some("4817"));
