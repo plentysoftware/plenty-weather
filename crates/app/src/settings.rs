@@ -531,7 +531,8 @@ fn check_lines(st: &Ui) -> ModelRc<CheckLine> {
             .map(|svc| match st.check.iter().find(|o| o.service == *svc) {
                 Some(o) => CheckLine {
                     name: svc.name().into(),
-                    mark: o.mark().into(),
+                    // the engine's ✕ isn't in the app's font: × is in every one
+                    mark: if o.mark() == "✕" { "×" } else { o.mark() }.into(),
                     detail: o.detail().into(),
                     state: match o.mark() {
                         "✓" => 0,
@@ -1105,8 +1106,13 @@ fn confirmed(win: &WeatherWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str)
         "remove" => crate::places::remove(win, st, phone),
         "lookup" => crate::places::look_up(win, st, phone),
         "allow_location" => {
-            st.want_location = true;
-            phone.ask("location");
+            // allowed meanwhile (Android's own settings): Android asks nothing and the app never leaves, so go on now
+            if phone.location_allowed() {
+                crate::places::locate(win, st, phone, true);
+            } else {
+                st.want_location = true;
+                phone.ask("location");
+            }
         }
         "location_settings" => phone.open_system("location"),
         "leave" | "leave_all" => {

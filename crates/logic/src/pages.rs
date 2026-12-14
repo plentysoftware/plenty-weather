@@ -492,12 +492,13 @@ pub fn online(k: &Kept) -> Vec<Row> {
         || s.text("src_radar") == BOM
         || s.text("src_warnings") == BOM;
     vec![
+        // what each is for, shown under its switch (a switch's ⓘ words aren't shown on the page)
         make::toggle(
             &w("wa_online_bom"),
             Some(&w("wa_online_bom_info")),
             "online_bom",
             bom_on,
-            None,
+            Some(&w("wa_online_bom_info")),
         ),
         plenty_ui::settings::always_on(&w("wa_online_om"), &w("wa_online_om_info")),
         make::toggle(
@@ -505,7 +506,7 @@ pub fn online(k: &Kept) -> Vec<Row> {
             Some(&w("wa_online_osm_info")),
             "online_osm",
             !k.own.osm_off,
-            None,
+            Some(&w("wa_online_osm_info")),
         ),
     ]
 }

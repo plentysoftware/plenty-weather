@@ -6,7 +6,7 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use std::time::Duration;
 
-use slint::{ComponentHandle, ModelRc, VecModel};
+use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 use weather_logic::views::{self, Shown};
 use weather_logic::{fill, w};
 
@@ -159,7 +159,12 @@ pub(crate) fn show(win: &WeatherWindow, st: &mut Ui, phone: &dyn AppPhone) {
     win.set_loading(st.loading.is_some() && st.wx.is_none());
     if let Some((n, of)) = st.loading {
         win.set_loading_title(w("w_loading").into());
-        win.set_loading_line(weather::forecast::progress_words(n, of).into());
+        // before the asking starts there's nothing to count ("0 of 0" read oddly)
+        win.set_loading_line(if of == 0 {
+            SharedString::new()
+        } else {
+            weather::forecast::progress_words(n, of).into()
+        });
         win.set_loading_moving(n == 0);
         win.set_loading_done(if of == 0 { 0.0 } else { n as f32 / of as f32 });
     }
