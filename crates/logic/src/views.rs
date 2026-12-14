@@ -676,12 +676,11 @@ pub fn alerts(k: &Kept, p: &Place, wx: Option<&Weather>, s: &Shown) -> Alerts {
     }
 }
 
-/// Your places' rows: (id, name, line, the last weather kept: picture and temperature).
-pub fn place_rows(
-    k: &Kept,
-    region: &Region,
-    now: i64,
-) -> Vec<(String, String, String, Option<(&'static str, String)>)> {
+/// One of Your places' rows: (id, name, line, the last weather kept: picture and temperature).
+pub type PlaceRow = (String, String, String, Option<(&'static str, String)>);
+
+/// Your places' rows.
+pub fn place_rows(k: &Kept, region: &Region, now: i64) -> Vec<PlaceRow> {
     k.places
         .iter()
         .map(|p| {
