@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: 8559b42216d76ee193126a1db37ce1e0fbddde23
+- commit: d0b0cc7b61e900de3c244571943cb4943b2ebdea
 - ref: main
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/49176078346
-- time: 2026-12-14T02:23:36Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/49328302225
+- time: 2026-12-14T16:30:40Z
 
 ## Errors
 ```
@@ -19,8 +19,8 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-conn
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 > Task :plenty-apps:commons:bundleLibCompileToJarRelease
+> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:114:19 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
@@ -36,13 +36,13 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-conn
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:compileFossReleaseArtProfile
 > Task :app:convertShrunkResourcesToBinaryFossRelease
+> Task :app:compileFossReleaseArtProfile
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797213293995.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797264112270.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -52,7 +52,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 41s
+BUILD SUCCESSFUL in 4m 11s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -63,7 +63,7 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## light
 
-- light: tab Week, tab 3 of 5: opened Today: Partly cloudy, low 80°, high 88°, 25% chance of rain
+- light: tab Week, tab 3 of 5: opened Today: Cloudy, low 78°, high 89°, 55% chance of rain
 - Settings > Plenty Connect: opened a new screen
 - Settings > Plenty Connect > Sync now: changed something on the page
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:iLS1bOPpjBZXrotwIMsOtoqMx8-pC1MOeJSrjpE63QVd15HNBg", "dev_LFF-M3CZ.", "removed", null], ["s1:Fqxc5ZaHvLqFajxgwJGIIbNNUg63KlRPom8rjt7UYgEICV0Z4vI", "dev_ctC2jpWP.", "on", null], ["s1:ic62VEM8a9II5QPhhU-bxlxQHq4YrQMIy1kioHAkH6Hx9aHC59xB7wec5FEvhR_EFnOuYKuq", "dev_pB3rpNv6.", "on", null]], "records": {"weather": {"per_ae8Z_6JO.": 2}}}
-- uninstalled and installed again: {"devices": [["s1:iLS1bOPpjBZXrotwIMsOtoqMx8-pC1MOeJSrjpE63QVd15HNBg", "dev_LFF-M3CZ.", "removed", null], ["s1:Fqxc5ZaHvLqFajxgwJGIIbNNUg63KlRPom8rjt7UYgEICV0Z4vI", "dev_ctC2jpWP.", "on", null], ["s1:ic62VEM8a9II5QPhhU-bxlxQHq4YrQMIy1kioHAkH6Hx9aHC59xB7wec5FEvhR_EFnOuYKuq", "dev_pB3rpNv6.", "removed", "dev_nvEj0AwYvJXh"], ["s1:ic62VEM8a9II5QPhhU-bxlxQHq4YrQMIy1kioHAkH6Hx9aHC59xB7wec5FEvhR_EFnOuYKuq", "dev_nvEj0AwY.", "on", null]], "records": {"weather": {"per_ae8Z_6JO.": 2}}}
-- left and joined again: {"devices": [["s1:iLS1bOPpjBZXrotwIMsOtoqMx8-pC1MOeJSrjpE63QVd15HNBg", "dev_LFF-M3CZ.", "removed", null], ["s1:Fqxc5ZaHvLqFajxgwJGIIbNNUg63KlRPom8rjt7UYgEICV0Z4vI", "dev_ctC2jpWP.", "on", null], ["s1:ic62VEM8a9II5QPhhU-bxlxQHq4YrQMIy1kioHAkH6Hx9aHC59xB7wec5FEvhR_EFnOuYKuq", "dev_pB3rpNv6.", "removed", "dev_nvEj0AwYvJXh"], ["s1:ic62VEM8a9II5QPhhU-bxlxQHq4YrQMIy1kioHAkH6Hx9aHC59xB7wec5FEvhR_EFnOuYKuq", "dev_nvEj0AwY.", "on", null]], "records": {"weather": {"per_ae8Z_6JO.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:eVjtYCZ2Qy9bYFDj0Yu2jGj3PM0ODA2ndQT3gWJ2ZaE7nLYc8w", "dev_OQTnrVEq.", "removed", null], ["s1:asvCXJlzWCqpWO__J2Ir73AEU4i35iKc_MiI9KsxoPp9zRJo2ec", "dev_lw68QfwK.", "on", null], ["s1:g8FzDYbND3hfWZI0YVtSzYgPh4rVyE9SHmrOzQy6QMYz5hP2_6oBJILhvKG7IG3zCojYb-Fn", "dev_wje6cmhU.", "on", null]], "records": {"weather": {"per_h5XbPAiL.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:eVjtYCZ2Qy9bYFDj0Yu2jGj3PM0ODA2ndQT3gWJ2ZaE7nLYc8w", "dev_OQTnrVEq.", "removed", null], ["s1:asvCXJlzWCqpWO__J2Ir73AEU4i35iKc_MiI9KsxoPp9zRJo2ec", "dev_lw68QfwK.", "on", null], ["s1:g8FzDYbND3hfWZI0YVtSzYgPh4rVyE9SHmrOzQy6QMYz5hP2_6oBJILhvKG7IG3zCojYb-Fn", "dev_wje6cmhU.", "removed", "dev_cz3KOSDAqIAX"], ["s1:g8FzDYbND3hfWZI0YVtSzYgPh4rVyE9SHmrOzQy6QMYz5hP2_6oBJILhvKG7IG3zCojYb-Fn", "dev_cz3KOSDA.", "on", null]], "records": {"weather": {"per_h5XbPAiL.": 2}}}
+- left and joined again: {"devices": [["s1:eVjtYCZ2Qy9bYFDj0Yu2jGj3PM0ODA2ndQT3gWJ2ZaE7nLYc8w", "dev_OQTnrVEq.", "removed", null], ["s1:asvCXJlzWCqpWO__J2Ir73AEU4i35iKc_MiI9KsxoPp9zRJo2ec", "dev_lw68QfwK.", "on", null], ["s1:g8FzDYbND3hfWZI0YVtSzYgPh4rVyE9SHmrOzQy6QMYz5hP2_6oBJILhvKG7IG3zCojYb-Fn", "dev_wje6cmhU.", "removed", "dev_cz3KOSDAqIAX"], ["s1:g8FzDYbND3hfWZI0YVtSzYgPh4rVyE9SHmrOzQy6QMYz5hP2_6oBJILhvKG7IG3zCojYb-Fn", "dev_cz3KOSDA.", "on", null]], "records": {"weather": {"per_h5XbPAiL.": 2}}}
 0 problems
 ```
