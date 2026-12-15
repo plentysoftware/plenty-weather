@@ -2,7 +2,7 @@
 
 ## Problems
 
-None found.
+Expected **Look it up** on the short-link question
 
 ## Screens
 
@@ -146,6 +146,8 @@ Added from coordinates
 
 ![Short link: asks first](047-short-link-asks-first.png)  
 Short link: asks first
+
+- couldn't find **Cancel**
 
 ![Import from Plenty Maps (not installed here: get it)](048-import-from-plenty-maps-not-installed-here-get-it.png)  
 Import from Plenty Maps (not installed here: get it)
