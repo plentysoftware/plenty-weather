@@ -39,19 +39,19 @@ light: tab Hourly, tab 2 of 5
 ![light: tab Week, tab 3 of 5](shots/008-light-tab-week-tab-3-of-5.png)  
 light: tab Week, tab 3 of 5
 
-![light: tab Week, tab 3 of 5: Today: Cloudy, low 78°, high 89°, 55% chance of rain](shots/009-light-tab-week-tab-3-of-5-today-cloudy-low-78-high-89-55-cha.png)  
-light: tab Week, tab 3 of 5: Today: Cloudy, low 78°, high 89°, 55% chance of rain
+![light: tab Week, tab 3 of 5: Today: Light showers, low 79°, high 90°, 57% chance of rain](shots/009-light-tab-week-tab-3-of-5-today-light-showers-low-79-high-90.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 79°, high 90°, 57% chance of rain
 
-- light: tab Week, tab 3 of 5: opened Today: Cloudy, low 78°, high 89°, 55% chance of rain
+- light: tab Week, tab 3 of 5: opened Today: Light showers, low 79°, high 90°, 57% chance of rain
 
-![light: tab Week, tab 3 of 5: Today: Cloudy, low 78°, high 89°, 55% chance of rain > From your old phone (place)](shots/010-light-tab-week-tab-3-of-5-today-cloudy-low-78-high-89-55-cha.png)  
-light: tab Week, tab 3 of 5: Today: Cloudy, low 78°, high 89°, 55% chance of rain > From your old phone (place)
+![light: tab Week, tab 3 of 5: Today: Light showers, low 79°, high 90°, 57% chance of rain > From your old phone (place)](shots/010-light-tab-week-tab-3-of-5-today-light-showers-low-79-high-90.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 79°, high 90°, 57% chance of rain > From your old phone (place)
 
-![light: tab Week, tab 3 of 5: Today: Cloudy, low 78°, high 89°, 55% chance of rain > Settings](shots/011-light-tab-week-tab-3-of-5-today-cloudy-low-78-high-89-55-cha.png)  
-light: tab Week, tab 3 of 5: Today: Cloudy, low 78°, high 89°, 55% chance of rain > Settings
+![light: tab Week, tab 3 of 5: Today: Light showers, low 79°, high 90°, 57% chance of rain > Settings](shots/011-light-tab-week-tab-3-of-5-today-light-showers-low-79-high-90.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 79°, high 90°, 57% chance of rain > Settings
 
-![light: tab Week, tab 3 of 5: Today: Cloudy, low 78°, high 89°, 55% chance of rain > Brisbane (changed)](shots/012-light-tab-week-tab-3-of-5-today-cloudy-low-78-high-89-55-cha.png)  
-light: tab Week, tab 3 of 5: Today: Cloudy, low 78°, high 89°, 55% chance of rain > Brisbane (changed)
+![light: tab Week, tab 3 of 5: Today: Light showers, low 79°, high 90°, 57% chance of rain > Brisbane (changed)](shots/012-light-tab-week-tab-3-of-5-today-light-showers-low-79-high-90.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 79°, high 90°, 57% chance of rain > Brisbane (changed)
 
 ![light: tab Radar, tab 4 of 5](shots/013-light-tab-radar-tab-4-of-5.png)  
 light: tab Radar, tab 4 of 5
@@ -352,7 +352,7 @@ Settings > Places > From your old phone (place), Queensland, Australia > About
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:cQGksoFbZSyc-8IcAPoFDfAUdacDw8lGtDoapo7xn4QYCohy1w", "dev_U9bXszYQ.", "removed", null], ["s1:uNeEQhkHzV_FKYaAoTi_dm0GtzVz5MiJmd2XSocF5cmAHpyVBVU", "dev_0q8jyZLN.", "on", null], ["s1:2JW4Zq8KQ9JqXj3T6xltEeeQChW2hb8PDWjO6AsVG_eqjN2Ayx-TeDpGnOZjMWEKwF8l11ai", "dev_XlgqShUV.", "on", null]], "records": {"weather": {"per_txLnU9aq.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:HzcxnPG3hmEY-A6BCERI3rj4zvfd1bB3bf-SvRJJlGEZ6uBPNA", "dev_cKNQeLNH.", "removed", null], ["s1:lIJtkaBv2hIWtYhHUMpvCyImEiVINPiyaW3dhrZirJ-i0VJJ5Uc", "dev_WdlEigly.", "on", null], ["s1:kmCUoMkTZA6wsQ52V4-OeghhwJzQe6JZprLpfS8NwwpPqgPTnrBt1M9z2l7XInV3Prk0lzdD", "dev_GUR5ky5f.", "on", null]], "records": {"weather": {"per_dsZO8P1J.": 2}}}
 
 ![reinstalled: first open 1](shots/072-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -366,7 +366,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/075-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:cQGksoFbZSyc-8IcAPoFDfAUdacDw8lGtDoapo7xn4QYCohy1w", "dev_U9bXszYQ.", "removed", null], ["s1:uNeEQhkHzV_FKYaAoTi_dm0GtzVz5MiJmd2XSocF5cmAHpyVBVU", "dev_0q8jyZLN.", "on", null], ["s1:2JW4Zq8KQ9JqXj3T6xltEeeQChW2hb8PDWjO6AsVG_eqjN2Ayx-TeDpGnOZjMWEKwF8l11ai", "dev_XlgqShUV.", "removed", "dev_FWzv8ShYLLPa"], ["s1:2JW4Zq8KQ9JqXj3T6xltEeeQChW2hb8PDWjO6AsVG_eqjN2Ayx-TeDpGnOZjMWEKwF8l11ai", "dev_FWzv8ShY.", "on", null]], "records": {"weather": {"per_txLnU9aq.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:HzcxnPG3hmEY-A6BCERI3rj4zvfd1bB3bf-SvRJJlGEZ6uBPNA", "dev_cKNQeLNH.", "removed", null], ["s1:lIJtkaBv2hIWtYhHUMpvCyImEiVINPiyaW3dhrZirJ-i0VJJ5Uc", "dev_WdlEigly.", "on", null], ["s1:kmCUoMkTZA6wsQ52V4-OeghhwJzQe6JZprLpfS8NwwpPqgPTnrBt1M9z2l7XInV3Prk0lzdD", "dev_GUR5ky5f.", "removed", "dev_HME_edIp0kRn"], ["s1:kmCUoMkTZA6wsQ52V4-OeghhwJzQe6JZprLpfS8NwwpPqgPTnrBt1M9z2l7XInV3Prk0lzdD", "dev_HME_edIp.", "on", null]], "records": {"weather": {"per_dsZO8P1J.": 2}}}
 
 ![reinstalled: main screen](shots/076-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -380,7 +380,7 @@ left Plenty Connect
 ![join screen](shots/079-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:cQGksoFbZSyc-8IcAPoFDfAUdacDw8lGtDoapo7xn4QYCohy1w", "dev_U9bXszYQ.", "removed", null], ["s1:uNeEQhkHzV_FKYaAoTi_dm0GtzVz5MiJmd2XSocF5cmAHpyVBVU", "dev_0q8jyZLN.", "on", null], ["s1:2JW4Zq8KQ9JqXj3T6xltEeeQChW2hb8PDWjO6AsVG_eqjN2Ayx-TeDpGnOZjMWEKwF8l11ai", "dev_XlgqShUV.", "removed", "dev_FWzv8ShYLLPa"], ["s1:2JW4Zq8KQ9JqXj3T6xltEeeQChW2hb8PDWjO6AsVG_eqjN2Ayx-TeDpGnOZjMWEKwF8l11ai", "dev_FWzv8ShY.", "on", null]], "records": {"weather": {"per_txLnU9aq.": 2}}}
+- left and joined again: {"devices": [["s1:HzcxnPG3hmEY-A6BCERI3rj4zvfd1bB3bf-SvRJJlGEZ6uBPNA", "dev_cKNQeLNH.", "removed", null], ["s1:lIJtkaBv2hIWtYhHUMpvCyImEiVINPiyaW3dhrZirJ-i0VJJ5Uc", "dev_WdlEigly.", "on", null], ["s1:kmCUoMkTZA6wsQ52V4-OeghhwJzQe6JZprLpfS8NwwpPqgPTnrBt1M9z2l7XInV3Prk0lzdD", "dev_GUR5ky5f.", "removed", "dev_HME_edIp0kRn"], ["s1:kmCUoMkTZA6wsQ52V4-OeghhwJzQe6JZprLpfS8NwwpPqgPTnrBt1M9z2l7XInV3Prk0lzdD", "dev_HME_edIp.", "on", null]], "records": {"weather": {"per_dsZO8P1J.": 2}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -398,5 +398,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.31.0 on port 8787, data in /tmp/household-xpHG7M
+Plenty Connect 0.31.0 on port 8787, data in /tmp/household-QzwljQ
 ```
