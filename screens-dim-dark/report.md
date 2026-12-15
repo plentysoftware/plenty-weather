@@ -49,19 +49,19 @@ dark (not true black): tab Hourly, tab 2 of 5
 ![dark (not true black): tab Week, tab 3 of 5](shots/012-dark-not-true-black-tab-week-tab-3-of-5.png)  
 dark (not true black): tab Week, tab 3 of 5
 
-![dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 89°, 28% chance of rain](shots/013-dark-not-true-black-tab-week-tab-3-of-5-today-light-showers-.png)  
-dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 89°, 28% chance of rain
+![dark (not true black): tab Week, tab 3 of 5: Today: Cloudy, low 75°, high 89°, 10% chance of rain](shots/013-dark-not-true-black-tab-week-tab-3-of-5-today-cloudy-low-75-.png)  
+dark (not true black): tab Week, tab 3 of 5: Today: Cloudy, low 75°, high 89°, 10% chance of rain
 
-- dark (not true black): tab Week, tab 3 of 5: opened Today: Light showers, low 75°, high 89°, 28% chance of rain
+- dark (not true black): tab Week, tab 3 of 5: opened Today: Cloudy, low 75°, high 89°, 10% chance of rain
 
-![dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 89°, 28% chance of rain > Cairns](shots/014-dark-not-true-black-tab-week-tab-3-of-5-today-light-showers-.png)  
-dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 89°, 28% chance of rain > Cairns
+![dark (not true black): tab Week, tab 3 of 5: Today: Cloudy, low 75°, high 89°, 10% chance of rain > Cairns](shots/014-dark-not-true-black-tab-week-tab-3-of-5-today-cloudy-low-75-.png)  
+dark (not true black): tab Week, tab 3 of 5: Today: Cloudy, low 75°, high 89°, 10% chance of rain > Cairns
 
-![dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 89°, 28% chance of rain > Settings](shots/015-dark-not-true-black-tab-week-tab-3-of-5-today-light-showers-.png)  
-dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 89°, 28% chance of rain > Settings
+![dark (not true black): tab Week, tab 3 of 5: Today: Cloudy, low 75°, high 89°, 10% chance of rain > Settings](shots/015-dark-not-true-black-tab-week-tab-3-of-5-today-cloudy-low-75-.png)  
+dark (not true black): tab Week, tab 3 of 5: Today: Cloudy, low 75°, high 89°, 10% chance of rain > Settings
 
-![dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 89°, 28% chance of rain > Bohle Plains (changed)](shots/016-dark-not-true-black-tab-week-tab-3-of-5-today-light-showers-.png)  
-dark (not true black): tab Week, tab 3 of 5: Today: Light showers, low 75°, high 89°, 28% chance of rain > Bohle Plains (changed)
+![dark (not true black): tab Week, tab 3 of 5: Today: Cloudy, low 75°, high 89°, 10% chance of rain > Bohle Plains (changed)](shots/016-dark-not-true-black-tab-week-tab-3-of-5-today-cloudy-low-75-.png)  
+dark (not true black): tab Week, tab 3 of 5: Today: Cloudy, low 75°, high 89°, 10% chance of rain > Bohle Plains (changed)
 
 ![dark (not true black): tab Radar, tab 4 of 5](shots/017-dark-not-true-black-tab-radar-tab-4-of-5.png)  
 dark (not true black): tab Radar, tab 4 of 5
