@@ -1,9 +1,9 @@
 # screens-small-phone: success
 
-- commit: d0b0cc7b61e900de3c244571943cb4943b2ebdea
+- commit: bd24e124fe8c6ba85c26183a141aef741ec7f47f
 - ref: main
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/49328302081
-- time: 2026-12-14T16:12:23Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/49510220874
+- time: 2026-12-15T10:55:49Z
 
 ## Errors
 ```
@@ -102,7 +102,7 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/or
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797263836965.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797328800196.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/build/reports/problems/problems-report.html
 
@@ -112,7 +112,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 58s
+BUILD SUCCESSFUL in 2m 32s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: small-phone, 720x1280, text 1x
@@ -121,7 +121,7 @@ Screen: small-phone, 720x1280, text 1x
 
 - test data from tools/screens_seed.sh: added
 - light: main screen: opened Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
-- light: tab Week, tab 3 of 5: opened Today: Light showers, low 75°, high 89°, 28% chance of rain
+- light: tab Week, tab 3 of 5: opened Today: Cloudy, low 75°, high 89°, 10% chance of rain
 
 ## dark (true black)
 
@@ -129,5 +129,5 @@ Screen: small-phone, 720x1280, text 1x
 
 ## The icon on the home screen
 
-5 problems
+6 problems
 ```
