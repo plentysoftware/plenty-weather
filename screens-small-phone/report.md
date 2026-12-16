@@ -54,19 +54,19 @@ light: tab Hourly, tab 2 of 5
 ![light: tab Week, tab 3 of 5](shots/012-light-tab-week-tab-3-of-5.png)  
 light: tab Week, tab 3 of 5
 
-![light: tab Week, tab 3 of 5: Today: Cloudy, low 75°, high 89°, 10% chance of rain](shots/013-light-tab-week-tab-3-of-5-today-cloudy-low-75-high-89-10-cha.png)  
-light: tab Week, tab 3 of 5: Today: Cloudy, low 75°, high 89°, 10% chance of rain
+![light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain](shots/013-light-tab-week-tab-3-of-5-today-light-showers-low-73-high-89.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain
 
-- light: tab Week, tab 3 of 5: opened Today: Cloudy, low 75°, high 89°, 10% chance of rain
+- light: tab Week, tab 3 of 5: opened Today: Light showers, low 73°, high 89°, 59% chance of rain
 
-![light: tab Week, tab 3 of 5: Today: Cloudy, low 75°, high 89°, 10% chance of rain > Cairns](shots/014-light-tab-week-tab-3-of-5-today-cloudy-low-75-high-89-10-cha.png)  
-light: tab Week, tab 3 of 5: Today: Cloudy, low 75°, high 89°, 10% chance of rain > Cairns
+![light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Cairns](shots/014-light-tab-week-tab-3-of-5-today-light-showers-low-73-high-89.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Cairns
 
-![light: tab Week, tab 3 of 5: Today: Cloudy, low 75°, high 89°, 10% chance of rain > Settings](shots/015-light-tab-week-tab-3-of-5-today-cloudy-low-75-high-89-10-cha.png)  
-light: tab Week, tab 3 of 5: Today: Cloudy, low 75°, high 89°, 10% chance of rain > Settings
+![light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Settings](shots/015-light-tab-week-tab-3-of-5-today-light-showers-low-73-high-89.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Settings
 
-![light: tab Week, tab 3 of 5: Today: Cloudy, low 75°, high 89°, 10% chance of rain > Bohle Plains (changed)](shots/016-light-tab-week-tab-3-of-5-today-cloudy-low-75-high-89-10-cha.png)  
-light: tab Week, tab 3 of 5: Today: Cloudy, low 75°, high 89°, 10% chance of rain > Bohle Plains (changed)
+![light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Bohle Plains (changed)](shots/016-light-tab-week-tab-3-of-5-today-light-showers-low-73-high-89.png)  
+light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Bohle Plains (changed)
 
 ![light: tab Radar, tab 4 of 5](shots/017-light-tab-radar-tab-4-of-5.png)  
 light: tab Radar, tab 4 of 5
