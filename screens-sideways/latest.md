@@ -1,9 +1,9 @@
 # screens-sideways: success
 
-- commit: bd24e124fe8c6ba85c26183a141aef741ec7f47f
+- commit: 6c7b6216449f1ecff7004ff9f35903657b506db0
 - ref: main
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/49510220874
-- time: 2026-12-15T11:29:43Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/49731964959
+- time: 2026-12-16T07:31:11Z
 
 ## Errors
 ```
@@ -65,7 +65,7 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/or
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797328800196.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797401224085.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/build/reports/problems/problems-report.html
 
@@ -75,7 +75,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 32s
+BUILD SUCCESSFUL in 1m 45s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: sideways, 2400x1080, text 1x
