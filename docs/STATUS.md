@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026), VERSION_CODE 7 (APKs 71, 72, 73), on Plenty Core 0.14.0 (7f493a9, Weather's pieces). Before it: 0.20.4 (beta), Kotlin on plenty-apps 3c7eaa8.
+Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at d0b0cc7`), VERSION_CODE 7 (APKs 71, 72, 73), on Plenty Core 0.14.0 (7f493a9, Weather's pieces). Before it: 0.20.4 (beta), Kotlin on plenty-apps 3c7eaa8.
 
 ## The Rust rewrite (branch `rust`)
 
