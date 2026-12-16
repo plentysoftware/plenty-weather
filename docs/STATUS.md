@@ -9,6 +9,7 @@ Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at d0b0cc7
 - **Built:** engine (`crates/weather`, 109 tests), app logic (`crates/logic`), app (`crates/app`, Slint on plenty-ui), `android/`. Tick list and phone notes: `docs/REWRITE.md`.
 - **On the Pixel 9a (15 Dec, `.debug` from GitHub):** first open, places (search, My location, coordinates, `geo:` links, remove and bring back), Today, Hourly, Week, Radar, Alerts, swiping and pulling down, Settings and its pages, Going online, the connection check, shortcuts, the four channels. Fixed there: the Radar tab froze the app (a lock taken twice), and nine smaller things (REWRITE).
 - **Not checked on the phone:** the takeover over a real 0.20.4 (its debug build won't install beside Declan's Plenty apps: their shared permission), widgets and the tile (Declan's home screen), Do Not Disturb access, the background check's notifications (WorkManager won't run a periodic job early), the today door (debug builds can't hold SHARE_TODAY), files (Export, Backups: Android's file picker), Plenty Connect.
+- **Since 0.21.0 (on `rust`, not released): Sync with another device over the Wi-Fi** (Settings › Plenty Connect › Other ways to sync), Plenty Core's runner wired as Recipes and Little Joey: pairing by QR code with the six-digit check, the paired devices, pairings from the other Plenty apps here, Sync now, Unpair, a background sync at the next whole interval. It carries Weather's two records (your places, the settings that travel) with What this app sends honoured, and waits while the phone is joined to Plenty Connect. Built on Weather's Core pin (0.14.0): nothing new was needed from Core. Weather moves to the newest Core at its next update. Built green on GitHub (880cc1c, Build 49858342640); not checked on phones yet (part B: two phones on one Wi-Fi). The README's "Pairing two phones over your Wi-Fi is coming back in a later version" changes when it's released.
 - **BOM didn't answer the phone tonight** (no answer in 15 s; this computer gets 403 or nothing): Weather fell back to Open-Meteo and said so. Released anyway (15 Dec): Weather asks BOM exactly as 0.20.4 did (same addresses, same User-Agent), so the 403 is this network's, not the new code's. Still to check on another network.
 
 ## Decisions made for Declan
@@ -22,6 +23,9 @@ Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at d0b0cc7
 - 15 Dec: **released without seeing BOM answer** (see above); Plenty Core `weather-core3` merged as 0.14.0, as every app's Core branch has been.
 - 15 Dec: first open shows the Today sun on the app's tile (FirstOpen colours its picture white; the full-colour logo became a white square).
 
+- 17 Dec (Wi-Fi pairing): **0.20.4's pairings carry over** (its `<no-backup>/plenty_sync` and `plenty_connect_othersync` status, as Recipes), so phones paired on 0.20.4 keep syncing without pairing again. **Sync through a folder stays Weather's own round** (released in 0.21.0, its own ledger); the runner does the device only. **While joined to Plenty Connect the device sync doesn't run at all** (not only sends nothing): Plenty Connect keeps the same two records in step, so nothing goes twice; the device page and Other ways to sync say so, and Sync now says so too. **Unpair asks first** (and offers "in every Plenty app" when other apps use the pairing), as Recipes. The background sync is its own one-off job (`weather_other_sync`) at the next whole interval of Weather's sync interval (at least 15 minutes), started when Weather opens and after each sync.
+- 17 Dec: the Wi-Fi permissions (`ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `CHANGE_WIFI_MULTICAST_STATE`) are back in the manifest; 0.20.4 had them through the family's sync library.
+
 ## Held (waiting for Declan's go)
 
 - Alerts says "No warnings right now" when BOM's warnings couldn't be fetched (0.20.4 did the same). Idea: say BOM couldn't be reached instead.
@@ -29,7 +33,7 @@ Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at d0b0cc7
 ## For the Plenty Core chat
 
 - `weather-core3` merged as Plenty Core 0.14.0 (7f493a9).
-- Opening another app by package (Open Plenty Maps); Android 13's add-tile request; a pull-to-refresh piece; the Wi-Fi pairing (as To Do).
+- Opening another app by package (Open Plenty Maps); Android 13's add-tile request; a pull-to-refresh piece. (The Wi-Fi pairing needed nothing new: built on 0.14.0's runner.)
 
 ## For the Plenty Connect chat
 
