@@ -1,0 +1,87 @@
+# Screens check: org.plentysoftware.weather.debug
+
+## Problems
+
+None.
+
+## large-text
+
+- `001.png` large-text: main screen
+- `002.png` large-text: Settings
+- `003.png` large-text: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+  - Scan the QR code: opened another app or Android's own screen
+- `004.png` large-text: Settings › Plenty Connect › OK (over the page)
+  - OK: changed the page
+- `005.png` large-text: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `006.png` large-text: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+  - Sync with another device, Off: did nothing on screen
+  - Sync through a folder, Off: did nothing on screen
+- `007.png` large-text: Settings › Your data
+  - Your data: opened Your data
+- `008.png` large-text: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+  - Choose what to import: opened another app or Android's own screen
+- `009.png` large-text: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `010.png` large-text: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog
+- `011.png` large-text: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog
+- `012.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Scan another device's code: opened another app or Android's own screen
+- `013.png` large-text: Settings › Your data › Transfer between devices › OK (over the page)
+  - OK: changed the page
+- `014.png` large-text: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `015.png` large-text: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `016.png` large-text: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `017.png` large-text: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `018.png` large-text: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `019.png` large-text: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `020.png` large-text: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+  - Restore from a backup: opened another app or Android's own screen
+- `021.png` large-text: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `022.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `023.png` large-text: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `024.png` large-text: Settings › Places
+  - Places: opened Places
+- `025.png` large-text: Settings › Places › More for Bohle Plains (over the page)
+  - More for Bohle Plains: changed the page
+- `026.png` large-text: Settings › Places › Share with someone (over the page)
+  - Share with someone: opened a dialog
+- `027.png` large-text: Settings › Places › More for Cairns (over the page)
+  - More for Cairns: changed the page
+- `028.png` large-text: Settings › Places › Move up (over the page)
+  - Move up: changed the page
+- `029.png` large-text: Settings › Places › More for London (over the page)
+  - More for London: changed the page
+- `030.png` large-text: Settings › Places › Move down (over the page)
+  - Move down: changed the page
+- `031.png` large-text: Settings › Places › Use my location (over the page)
+  - Use my location: opened a dialog
+- `032.png` large-text: Settings › Places › Pick on a map
+  - Pick on a map: opened Pick on a map
+- `033.png` large-text: Settings › Places › Pick on a map › Map. Tap to drop the pin (over the page)
+  - Map. Tap to drop the pin: changed the page
+  - Zoom in: did nothing on screen
+  - Zoom out: did nothing on screen
+- `034.png` large-text: Settings › Places › Pick on a map › Add
+  - Add: opened 2 of 3
+  - (came back to , not Pick on a map)
+  - (came back to , not Places)
+  - (came back to , not Settings)
