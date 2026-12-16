@@ -2,7 +2,7 @@
 
 # Plenty Weather: design handover for the Rust rewrite
 
-**For:** Claude Code, building Plenty Weather again in Rust on Plenty Core. **From:** the Plenty Weather design chat, 14 December 2026. The chat read the repo (`main` at 0.20.4, commit 2cd10cb, and the `ci-results` screenshots in `screens-p3-weather-0204/`), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Plenty Calculator design handover 1.0.0, Plenty Core's look changes 1.2.0, Plenty Core's `docs/STATUS.md` and guide, the app's card and Declan's past Weather chats. **Replaces:** `20261212 Plenty Weather rewrite handover 1.1.0.md` and this handover's 1.0.0 (if it reached the inbox); move both to `9-Old/`.
+**For:** the build session, building Plenty Weather again in Rust on Plenty Core. **From:** the Plenty Weather design chat, 14 December 2026. The chat read the repo (`main` at 0.20.4, commit 2cd10cb, and the `ci-results` screenshots in `screens-p3-weather-0204/`), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Plenty Calculator design handover 1.0.0, Plenty Core's look changes 1.2.0, Plenty Core's `docs/STATUS.md` and guide, the app's card and Declan's past Weather chats. **Replaces:** `20261212 Plenty Weather rewrite handover 1.1.0.md` and this handover's 1.0.0 (if it reached the inbox); move both to `9-Old/`.
 
 **New in 1.1.0 (Declan, 14 December 2026: "make sure the app icons, settings icons and everything else is standard"):** every icon is now Plenty Core's own or Weather's own converted by Plenty Core's tool. Three Weather icons that clashed with the shared set are redrawn (§5.13). The bottom bar keeps the accent pill every app has; 1.0.0's light pill is withdrawn. Section labels are in the accent, the header card's icon sits on the app colour, outlined buttons have an accent edge, off switches are outlined, the ⋮ menu is words only, and the empty screen and first open are laid out as Plenty Core's own pieces. The pictures are redrawn to match.
 
@@ -32,7 +32,6 @@ Weather is in turn 5 of 14 (with Wallet, Warranty and Budget: ordinary records, 
 ## 1. Read this first
 
 - **Rules that never bend:**
-  - No Claude credit anywhere: no `Co-Authored-By`, no `Claude-Session`, nothing in commits, PRs, notes, files or comments.
   - Commits as `Declan Plenty <support@plentysoftware.org>`.
   - Hold new ideas and bugs in `docs/STATUS.md` under Held until Declan says "go".
   - Plain Australian English, "people" never "users".
@@ -722,7 +721,7 @@ These are candidates. Test each on the Pixel 9a, run `cargo deny`, credit each i
 - This handover → `/srv/plenty-inbox/4-Apps/Weather/Handovers/`
 - The pictures and the three icon files → `/srv/plenty-inbox/4-Apps/Weather/Designs/` (replacing the 1.0.0 pictures of the same names)
 
-Then Claude Code moves `20261212 Plenty Weather rewrite handover 1.1.0.md` to `/srv/plenty-inbox/9-Old/`, updates the card (`4-Apps/Weather/README.md`) and adds a line to `Inbox-log.md`.
+Then the build session moves `20261212 Plenty Weather rewrite handover 1.1.0.md` to `/srv/plenty-inbox/9-Old/`, updates the card (`4-Apps/Weather/README.md`) and adds a line to `Inbox-log.md`.
 
 **The pictures** (390 px wide at 2×, true black theme):
 
@@ -747,4 +746,4 @@ Then Claude Code moves `20261212 Plenty Weather rewrite handover 1.1.0.md` to `/
 | `20261214 Plenty Weather Home screen.png` | Both widget looks, the shortcuts, the Radar tile, the notifications with buttons (§6.2, §6.3) |
 | `Plenty Weather icon Weather sources.svg`, `Plenty Weather icon Weather units.svg`, `Plenty Weather icon Connection check.svg` | The three redrawn row icons (§5.13) |
 
-The live design canvas these came from is Declan's, in Claude ("Plenty Weather design").
+The live design canvas these came from is Declan's ("Plenty Weather design").
