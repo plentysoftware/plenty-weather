@@ -3,6 +3,11 @@
     <!-- the weather services (BOM, Open-Meteo), BOM's radar FTP, OpenStreetMap's map while Pick on a map is open,
          a short map link's own host after yes, and your Plenty Connect server -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Sync with another device: finding your paired device on the same Wi-Fi (Android's network service discovery
+         needs the multicast lock), as 0.20.4 did through the family's sync library -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <!-- My location: rough location only (about a suburb), only while Weather is open -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <!-- warnings, rain starting soon, the daily forecast -->

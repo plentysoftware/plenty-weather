@@ -55,7 +55,7 @@
     "wa_share_hint": "Any phone's camera opens this in a map app, or in Weather. Nothing goes through a server, and the weather isn't sent.",
     "wa_send_another_way": "Send another way",
     "wa_map_offline": "Some of the map couldn't be fetched. Check the phone is online.",
-    "wa_pair_note": "Sync with another device straight over the Wi-Fi comes in a later update. Until then, a folder both devices can see keeps them the same.",
+    "wa_pair_joined": "This phone is joined to Plenty Connect, which keeps your places and settings the same on your devices. Syncing with another device over the Wi-Fi waits while it's joined, so nothing goes twice.",
     "wa_password_label": "Password",
     "wa_password_title": "This file is locked",
     "wa_password_empty": "Type a password first",

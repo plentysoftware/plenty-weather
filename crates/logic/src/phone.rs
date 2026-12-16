@@ -131,6 +131,8 @@ pub trait Phone {
     fn set_shortcuts(&self, _list: &[(String, String, String, String)]) {}
     /// Runs the background job `job` soon, on a network when `network`.
     fn run_job(&self, _job: &str, _network: bool) {}
+    /// Runs the background job `job` once, `secs` seconds from now (no network needed).
+    fn run_later(&self, _job: &str, _secs: i64) {}
     /// Runs the job every so many minutes, or stops it with 0.
     fn every(&self, _job: &str, _minutes: i64) {}
     /// Whether the app is open on the screen now.

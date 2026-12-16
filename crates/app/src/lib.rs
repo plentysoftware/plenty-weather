@@ -7,12 +7,16 @@
 //! - `places`: Your places, Settings › Places, Pick on a map and every way of adding a place.
 //! - `radar`: the Radar tab.
 //! - `settings`: Settings, Your data, Backups, Plenty Connect, the bin, the connection check.
+//! - `othersync`: Other ways to sync's Sync with another device (pairing, Sync now, Unpair) on Plenty Core's runner.
 
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
+use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Mutex};
 
+use plenty_sync::family::PairOffer;
+use plenty_sync::phone::runner::{PairProblem, Ran};
 use plenty_ui::region::Region;
 use plenty_ui::settings::SyncNow;
 use plenty_ui::shared::Nav;
@@ -43,6 +47,7 @@ plenty_ui::lock_glue!(WeatherWindow);
 #[cfg(target_os = "android")]
 mod android;
 pub mod kept;
+mod othersync;
 mod places;
 mod radar;
 mod settings;
@@ -273,6 +278,43 @@ pub trait AppPhone: Phone {
     /// A join link for Weather from another joined Plenty app on this phone.
     fn code_from(&self, _package: &str) -> Result<plenty_sync::link::JoinLink, String> {
         Err(w("plenty_connect_bad_link"))
+    }
+    /// Where Sync with another device keeps its pairings on this phone (Plenty Core's, 0.20.4's place); None on a
+    /// computer, where the page isn't offered.
+    fn sync_keep(&self) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
+        None
+    }
+    /// One sync with the paired devices, away from the screen (listening for up to `listen_ms`); `manual`: Sync now.
+    /// `then` hears what it did.
+    fn other_sync(&self, _listen_ms: i64, _manual: bool, then: Box<dyn FnOnce(Ran) + Send>) {
+        then(Ran::default());
+    }
+    /// Pairs with another device: shows this phone's code (`scanned` None: `show` hears the code's link) or uses the
+    /// scanned one; `check` asks whether the six digits match. `stop` ends showing the code. `then` hears the other
+    /// device's name.
+    fn pair(
+        &self,
+        _scanned: Option<String>,
+        _show: Box<dyn Fn(String) + Send + Sync>,
+        _check: Box<dyn Fn(String, String) -> bool + Send + Sync>,
+        _stop: Arc<AtomicBool>,
+        then: Box<dyn FnOnce(Result<String, PairProblem>) + Send>,
+    ) {
+        then(Err(PairProblem::NoWifi));
+    }
+    /// Pairings in the other Plenty apps here that Weather hasn't got (`mine`: Weather's own pairings' ids).
+    fn pair_offers(&self, _mine: Vec<String>, then: Box<dyn FnOnce(Vec<PairOffer>) + Send>) {
+        then(Vec::new());
+    }
+    /// The other Plenty apps here that use the pairing `id` too.
+    fn pair_used_by(&self, _id: String, then: Box<dyn FnOnce(Vec<String>) + Send>) {
+        then(Vec::new());
+    }
+    /// Unpairs `id` in every Plenty app here.
+    fn unpair_everywhere(&self, _id: String) {}
+    /// Another app's name, by its package.
+    fn app_label(&self, _package: &str) -> Option<String> {
+        None
     }
 }
 
@@ -721,10 +763,14 @@ pub fn run(win: &WeatherWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Strin
     {
         let s = st.borrow();
         settings::apply_look(win, &s);
-        if phone.client().is_some_and(|c| c.is_joined()) {
+        let joined = phone.client().is_some_and(|c| c.is_joined());
+        if joined {
             phone.every(weather_logic::alerts::SYNC_JOB, s.t().own.sync_minutes);
             phone.run_job(weather_logic::alerts::SYNC_JOB, true);
         }
+        // the paired devices' background sync (pairings may have come from 0.20.4)
+        let minutes = s.t().own.sync_minutes;
+        othersync::schedule(phone.as_ref(), minutes, joined);
     }
     words(win);
     phone.watch_screenshots();
