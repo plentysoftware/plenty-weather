@@ -110,7 +110,10 @@ fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
                 },
             ))
         }
-        ids::OTHER_SYNC | plenty_ui::settings::FOLDER => {
+        ids::OTHER_SYNC
+        | plenty_ui::settings::FOLDER
+        | plenty_ui::settings::PHONE
+        | crate::othersync::PAIR => {
             let o = plenty_ui::settings::OtherSync {
                 app: w("app_name"),
                 phone: false,
@@ -128,16 +131,8 @@ fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
                 every: t.own.sync_minutes,
                 now: phone.now(),
             };
-            Some(if id == ids::OTHER_SYNC {
-                let mut p = plenty_ui::settings::other_sync(&o);
-                p.sections.push(plenty_ui::settings::make::section(
-                    None,
-                    vec![plenty_ui::settings::make::note(&w("wa_pair_note"))],
-                ));
-                p
-            } else {
-                plenty_ui::settings::folder_sync(&o)
-            })
+            drop(t);
+            crate::othersync::page(phone, id, o, joined)
         }
         _ => None,
     }
@@ -1096,12 +1091,18 @@ fn settings_action(
 }
 
 fn chose_own(win: &WeatherWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str, v: &str) {
+    if crate::othersync::chose(win, st, phone, what, v) {
+        return;
+    }
     if what == "radar" {
         crate::radar::picked(win, st, phone, v);
     }
 }
 
 fn confirmed(win: &WeatherWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str) {
+    if crate::othersync::confirmed(win, st, phone, what) {
+        return;
+    }
     match what {
         "remove" => crate::places::remove(win, st, phone),
         "lookup" => crate::places::look_up(win, st, phone),
@@ -1241,6 +1242,19 @@ fn wire_dialogs(win: &WeatherWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPho
             let mut s = st.borrow_mut();
             s.progress_run = s.progress_run.wrapping_add(1);
         }
+        if d == 5 {
+            let mut s = st.borrow_mut();
+            let was = s.confirming.clone();
+            if crate::othersync::cancelled(was.as_deref()) {
+                s.confirming = None;
+            }
+        }
+        if d == 9 {
+            crate::othersync::code_closed();
+        }
+    });
+    on!(win, st, phone, on_qr_closed, || {
+        crate::othersync::code_closed();
     });
     on!(win, st, phone, on_menu_picked, |i| {
         win.set_menu(0);
@@ -1274,7 +1288,8 @@ fn wire_dialogs(win: &WeatherWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPho
     });
     on!(win, st, phone, on_confirm_cancelled, || {
         let mut s = st.borrow_mut();
-        s.confirming = None;
+        let was = s.confirming.take();
+        crate::othersync::cancelled(was.as_deref());
         s.short_link = None;
     });
     on!(win, st, phone, on_confirm_other_pressed, || {
@@ -1431,6 +1446,7 @@ fn wire_settings(win: &WeatherWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPh
         let Some(row) = row else { return };
         match s.nav.tap(&row) {
             Tapped::Opened => {
+                crate::othersync::opened(&win, &s, phone.as_ref());
                 let privacy = s.nav.stack.last().map(String::as_str) == Some(ids::PRIVACY);
                 if privacy
                     && s.t().shared.ask_about_screenshots()
@@ -1453,7 +1469,10 @@ fn wire_settings(win: &WeatherWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPh
             }
             Tapped::Set(k, v) => set_value(&win, &mut s, phone.as_ref(), &k, &v, Some(&row)),
             Tapped::Action(id) => {
-                settings_action(&win, &mut s, phone.as_ref(), &id, Some(row.base()))
+                let at = usize::try_from(r).unwrap_or(usize::MAX);
+                if !crate::othersync::action(&win, &mut s, phone.as_ref(), &id, at) {
+                    settings_action(&win, &mut s, phone.as_ref(), &id, Some(row.base()))
+                }
             }
             Tapped::Colour => {
                 if let Row::Colour {

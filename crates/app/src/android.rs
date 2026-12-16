@@ -162,6 +162,14 @@ impl Phone for Android<'_> {
             network,
         );
     }
+    fn run_later(&self, job: &str, secs: i64) {
+        let _ = plenty_shell::background::schedule(
+            self.0,
+            job,
+            plenty_shell::background::When::Once(secs.max(0)),
+            false,
+        );
+    }
     fn every(&self, job: &str, minutes: i64) {
         let name = if job == weather_logic::alerts::SYNC_JOB {
             format!("{job}_every")
@@ -368,6 +376,145 @@ impl crate::AppPhone for Android<'static> {
         let answer = plenty_shell::family::ask(self.0, package, "code", None, None);
         plenty_sync::family::code_from(answer.as_ref())
     }
+    fn sync_keep(&self) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
+        sync_keep(self.0)
+    }
+    fn other_sync(
+        &self,
+        listen_ms: i64,
+        manual: bool,
+        then: Box<dyn FnOnce(plenty_sync::phone::runner::Ran) + Send>,
+    ) {
+        let p = self.0;
+        std::thread::spawn(move || then(other_sync_here(p, listen_ms, manual)));
+    }
+    fn pair(
+        &self,
+        scanned: Option<String>,
+        show: Box<dyn Fn(String) + Send + Sync>,
+        check: Box<dyn Fn(String, String) -> bool + Send + Sync>,
+        stop: Arc<AtomicBool>,
+        then: Box<dyn FnOnce(Result<String, plenty_sync::phone::runner::PairProblem>) + Send>,
+    ) {
+        use plenty_sync::phone::runner::{pair_scan, pair_show, PairProblem};
+        let p = self.0;
+        std::thread::spawn(move || {
+            let (Some(keep), Ok(wifi)) = (sync_keep(p), plenty_shell::nearby::Wifi::new(p)) else {
+                then(Err(PairProblem::NoWifi));
+                return;
+            };
+            let name = plenty_shell::phone::device_name(p);
+            let ask = |n: &str, c: &str| check(n.to_string(), c.to_string());
+            let r = match scanned {
+                Some(text) => pair_scan(&keep, weather_logic::APP, &name, &wifi, &text, &ask, &now),
+                None => pair_show(
+                    &keep,
+                    weather_logic::APP,
+                    &name,
+                    &wifi,
+                    &|l| show(l.to_string()),
+                    &ask,
+                    &stop,
+                    &now,
+                ),
+            };
+            then(r);
+        });
+    }
+    fn pair_offers(
+        &self,
+        mine: Vec<String>,
+        then: Box<dyn FnOnce(Vec<plenty_sync::family::PairOffer>) + Send>,
+    ) {
+        let p = self.0;
+        std::thread::spawn(move || then(plenty_shell::family::pair_offers(p, &mine)));
+    }
+    fn pair_used_by(&self, id: String, then: Box<dyn FnOnce(Vec<String>) + Send>) {
+        let p = self.0;
+        std::thread::spawn(move || then(plenty_shell::family::pair_used_by(p, &id)));
+    }
+    fn unpair_everywhere(&self, id: String) {
+        let p = self.0;
+        std::thread::spawn(move || plenty_shell::family::unpair_everywhere(p, &id));
+    }
+    fn app_label(&self, package: &str) -> Option<String> {
+        plenty_shell::family::app_label(self.0, package)
+    }
+}
+
+/// Sync with another device's place (0.20.4's `<no-backup>/plenty_sync`, where its pairings are), made once, 0.20.4's
+/// status taken over the first time.
+fn sync_keep(p: &ShellPhone) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
+    static KEEP: OnceLock<Arc<plenty_sync::phone::keep::Keep>> = OnceLock::new();
+    if let Some(k) = KEEP.get() {
+        return Some(k.clone());
+    }
+    let dir = p.no_backup()?.join("plenty_sync");
+    let sealer = plenty_shell::secret::KeystoreSealer::sync(p).ok()?;
+    let keep = plenty_sync::phone::keep::Keep::new(dir, Box::new(sealer));
+    if !keep.has_status() {
+        let xml = p
+            .files()
+            .and_then(|f| {
+                f.parent()
+                    .map(|d| d.join("shared_prefs/plenty_connect_othersync.xml"))
+            })
+            .and_then(|f| std::fs::read_to_string(f).ok());
+        let prefs: serde_json::Map<String, serde_json::Value> = xml
+            .and_then(|x| plenty_store::takeover::read_prefs(&x).ok())
+            .map(|m| m.iter().map(|(k, v)| (k.clone(), v.plain())).collect())
+            .unwrap_or_default();
+        keep.take_over(&prefs);
+    }
+    Some(KEEP.get_or_init(|| Arc::new(keep)).clone())
+}
+
+/// One sync with the paired devices, here and now: Weather's places and settings (What this app sends honoured), not
+/// while the phone is joined to Plenty Connect (which keeps them in step then). The folder is Weather's own round.
+fn other_sync_here(
+    p: &ShellPhone,
+    listen_ms: i64,
+    manual: bool,
+) -> plenty_sync::phone::runner::Ran {
+    use plenty_sync::phone::runner::{self, App, Ran};
+    if client(p).is_some_and(|c| c.is_joined()) {
+        return Ran {
+            changed: 0,
+            problem: manual.then(|| weather_logic::w("wa_pair_joined")),
+        };
+    }
+    let Some(keep) = sync_keep(p) else {
+        return Ran::default();
+    };
+    if keep.pairs(now()).is_empty() && keep.unpaired(now()).is_empty() {
+        return Ran::default();
+    }
+    let Ok(wifi) = plenty_shell::nearby::Wifi::new(p) else {
+        return Ran {
+            changed: 0,
+            problem: manual.then(|| weather_logic::w("plenty_sync_no_wifi")),
+        };
+    };
+    let store = weather_logic::devices::WeatherRecords {
+        kept: kept::kept(&Android(p)),
+    };
+    let name = plenty_shell::phone::device_name(p);
+    let app = App {
+        app: weather_logic::APP,
+        name: &name,
+        collections: vec![weather::sync::COLLECTION.to_string()],
+        store: &store,
+        phone: true,
+        folder: false,
+        files: false,
+    };
+    let open = |_: &str| -> Option<Box<dyn plenty_sync::phone::folder::Folder>> { None };
+    let ran = runner::run(&keep, &app, &wifi, &open, &|| None, listen_ms, manual, &now);
+    if ran.changed > 0 {
+        Android(p).widgets_changed();
+        kept::refresh_ui();
+    }
+    ran
 }
 
 /// The sync folder's round, through Android's folder.
@@ -414,6 +561,17 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
         weather_logic::alerts::check(&phone, &k);
     } else if job == weather_logic::alerts::WIDGETS_JOB {
         weather_logic::alerts::widgets(&phone, &k);
+    } else if job == weather_logic::devices::JOB {
+        // the paired devices, then the next one at the next whole interval
+        let _ = other_sync_here(p, plenty_sync::phone::runner::BACKGROUND_MS, false);
+        let joined = client(sp).is_some_and(|c| c.is_joined());
+        let minutes = kept::lock(&k).own.sync_minutes;
+        if !joined && sync_keep(p).is_some_and(|keep| !keep.pairs(now()).is_empty()) {
+            phone.run_later(
+                weather_logic::devices::JOB,
+                weather_logic::devices::next_in(now(), minutes),
+            );
+        }
     } else if job.starts_with(weather_logic::alerts::SYNC_JOB) {
         let c = client(sp);
         let joined = c.as_ref().is_some_and(|c| c.is_joined());
@@ -532,6 +690,16 @@ impl plenty_sync::family::Door for WeatherDoor<'_> {
         weather_logic::connect::left(&mut t);
         t.save();
         kept::refresh_ui();
+    }
+    fn pairings(&self) -> Vec<plenty_sync::family::Pairing> {
+        sync_keep(self.0)
+            .map(|k| plenty_sync::phone::runner::pairings(&k, now()))
+            .unwrap_or_default()
+    }
+    fn unpair(&self, id: &str) -> bool {
+        sync_keep(self.0)
+            .and_then(|k| k.remove_pair(id, true, now()))
+            .is_some()
     }
     fn interval(&self, minutes: i32) {
         let k = kept::kept(&Android(self.0));

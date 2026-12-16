@@ -1,7 +1,9 @@
-//! Sync through a folder (0.20.4's `WeatherPhoneSync`): plenty-sync carries Weather's two records, `places` and
-//! `settings`, each with the same id on every device (its kind), so both devices' places are one record, the newest
-//! change winning as on Plenty Connect. Nothing is ever deleted by another device. What this app sends filters both
-//! ways.
+//! Sync through a folder and sync with another device over the Wi-Fi (0.20.4's `WeatherPhoneSync`): plenty-sync
+//! carries Weather's two records, `places` and `settings`, each with the same id on every device (its kind), so both
+//! devices' places are one record, the newest change winning as on Plenty Connect. Nothing is ever deleted by another
+//! device. What this app sends filters both ways. The folder's round is here ([folder_round]); the Wi-Fi's is Plenty
+//! Core's runner (`plenty_sync::phone::runner`) with [WeatherRecords], run by the app while the phone isn't joined to
+//! Plenty Connect (which keeps the same two records in step then, so nothing goes twice).
 
 use std::sync::{Arc, Mutex, MutexGuard};
 
@@ -14,6 +16,16 @@ use crate::keep::{write_whole, Kept};
 
 /// The ledger's file (this app's own, in `files`).
 pub const LEDGER_FILE: &str = "weather-devices.json";
+
+/// The background job that syncs with the paired devices (at the next whole interval on the clock, so paired devices
+/// meet).
+pub const JOB: &str = "weather_other_sync";
+
+/// When the next background sync with the paired devices runs (in seconds from now), from how often Weather syncs
+/// (at least every 15 minutes).
+pub fn next_in(now: i64, minutes: i64) -> i64 {
+    plenty_sync::phone::runner::delay_to_slot(now, minutes.max(15)) / 1000
+}
 
 /// Weather's records for plenty-sync.
 pub struct WeatherRecords {
@@ -168,6 +180,17 @@ mod tests {
     use crate::fake::MONDAY;
     use plenty_sync::phone::folder::DirFolder;
     use weather::place::Place;
+
+    #[test]
+    fn the_next_sync_with_a_device_is_on_the_clock() {
+        // seven minutes past a quarter hour, every 15 minutes: the next quarter hour, eight minutes on
+        let seven_past = 1_796_551_620_000;
+        assert_eq!(next_in(seven_past, 15), 8 * 60);
+        // never more often than every 15 minutes
+        assert_eq!(next_in(seven_past, 1), 8 * 60);
+        // an hour: the next whole hour on the clock
+        assert!(next_in(seven_past, 60) <= 60 * 60);
+    }
 
     #[test]
     fn two_phones_meet_in_a_folder() {
