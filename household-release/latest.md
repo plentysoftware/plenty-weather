@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: bd24e124fe8c6ba85c26183a141aef741ec7f47f
+- commit: 6c7b6216449f1ecff7004ff9f35903657b506db0
 - ref: main
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/49510220760
-- time: 2026-12-15T11:04:57Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/49731964941
+- time: 2026-12-16T06:37:07Z
 
 ## Errors
 ```
@@ -19,8 +19,8 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-conn
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 > Task :plenty-apps:commons:bundleLibCompileToJarRelease
+> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:114:19 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
@@ -42,7 +42,7 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-conn
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797331079381.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797401412767.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -52,7 +52,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 9s
+BUILD SUCCESSFUL in 2m 57s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -63,7 +63,7 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## light
 
-- light: tab Week, tab 3 of 5: opened Today: Light showers, low 79°, high 90°, 57% chance of rain
+- light: tab Week, tab 3 of 5: opened Today: Light showers, low 78°, high 88°, 14% chance of rain
 - Settings > Plenty Connect: opened a new screen
 - Settings > Plenty Connect > Sync now: changed something on the page
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:7i76p68eDDETo8awSeiyGSk1nLeKhFPoKVq0AvCQVRjFJgZrYQ", "dev_fOEu_QVx.", "removed", null], ["s1:y4Btfd5rY-taWC6JYRNXRR7RAw-knjJQWy4qrLxPQrx-lBneh5I", "dev_Ccy_c01T.", "on", null], ["s1:KEm90nvKsjXTwlEEQORUClBkQHaw8ho5loNoGaOBcU4x4CjbMgu3dYLTmsyb6lyx06zePawc", "dev_vcV8sW0i.", "on", null]], "records": {"weather": {"per_DYZI7Uq4.": 2}}}
-- uninstalled and installed again: {"devices": [["s1:7i76p68eDDETo8awSeiyGSk1nLeKhFPoKVq0AvCQVRjFJgZrYQ", "dev_fOEu_QVx.", "removed", null], ["s1:y4Btfd5rY-taWC6JYRNXRR7RAw-knjJQWy4qrLxPQrx-lBneh5I", "dev_Ccy_c01T.", "on", null], ["s1:KEm90nvKsjXTwlEEQORUClBkQHaw8ho5loNoGaOBcU4x4CjbMgu3dYLTmsyb6lyx06zePawc", "dev_vcV8sW0i.", "removed", "dev_aEV-acFTl8b0"], ["s1:KEm90nvKsjXTwlEEQORUClBkQHaw8ho5loNoGaOBcU4x4CjbMgu3dYLTmsyb6lyx06zePawc", "dev_aEV-acFT.", "on", null]], "records": {"weather": {"per_DYZI7Uq4.": 2}}}
-- left and joined again: {"devices": [["s1:7i76p68eDDETo8awSeiyGSk1nLeKhFPoKVq0AvCQVRjFJgZrYQ", "dev_fOEu_QVx.", "removed", null], ["s1:y4Btfd5rY-taWC6JYRNXRR7RAw-knjJQWy4qrLxPQrx-lBneh5I", "dev_Ccy_c01T.", "on", null], ["s1:KEm90nvKsjXTwlEEQORUClBkQHaw8ho5loNoGaOBcU4x4CjbMgu3dYLTmsyb6lyx06zePawc", "dev_vcV8sW0i.", "removed", "dev_aEV-acFTl8b0"], ["s1:KEm90nvKsjXTwlEEQORUClBkQHaw8ho5loNoGaOBcU4x4CjbMgu3dYLTmsyb6lyx06zePawc", "dev_aEV-acFT.", "on", null]], "records": {"weather": {"per_DYZI7Uq4.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:x-Xn45amNVC33I4pytUKbcoxBg2F0VqVopusRORCWyK2-lsA0g", "dev_50THeBPi.", "removed", null], ["s1:sc0zH4T9ODc0kjYTtT0-E6Bnb4tXVrrdiMCDy-rTRdldMB9K2ZM", "dev_RBVG9lV4.", "on", null], ["s1:a0TEoG2iA_jtrhLMoEWKAslGzKGd1qHT3CSsR067-cTUbFvG1xNB6pOSayyej0pG6Ji03R8k", "dev_QP7hAUQO.", "on", null]], "records": {"weather": {"per_LH195D1g.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:x-Xn45amNVC33I4pytUKbcoxBg2F0VqVopusRORCWyK2-lsA0g", "dev_50THeBPi.", "removed", null], ["s1:sc0zH4T9ODc0kjYTtT0-E6Bnb4tXVrrdiMCDy-rTRdldMB9K2ZM", "dev_RBVG9lV4.", "on", null], ["s1:a0TEoG2iA_jtrhLMoEWKAslGzKGd1qHT3CSsR067-cTUbFvG1xNB6pOSayyej0pG6Ji03R8k", "dev_QP7hAUQO.", "removed", "dev_fHIJ_ViKN7qc"], ["s1:a0TEoG2iA_jtrhLMoEWKAslGzKGd1qHT3CSsR067-cTUbFvG1xNB6pOSayyej0pG6Ji03R8k", "dev_fHIJ_ViK.", "on", null]], "records": {"weather": {"per_LH195D1g.": 2}}}
+- left and joined again: {"devices": [["s1:x-Xn45amNVC33I4pytUKbcoxBg2F0VqVopusRORCWyK2-lsA0g", "dev_50THeBPi.", "removed", null], ["s1:sc0zH4T9ODc0kjYTtT0-E6Bnb4tXVrrdiMCDy-rTRdldMB9K2ZM", "dev_RBVG9lV4.", "on", null], ["s1:a0TEoG2iA_jtrhLMoEWKAslGzKGd1qHT3CSsR067-cTUbFvG1xNB6pOSayyej0pG6Ji03R8k", "dev_QP7hAUQO.", "removed", "dev_fHIJ_ViKN7qc"], ["s1:a0TEoG2iA_jtrhLMoEWKAslGzKGd1qHT3CSsR067-cTUbFvG1xNB6pOSayyej0pG6Ji03R8k", "dev_fHIJ_ViK.", "on", null]], "records": {"weather": {"per_LH195D1g.": 2}}}
 0 problems
 ```
