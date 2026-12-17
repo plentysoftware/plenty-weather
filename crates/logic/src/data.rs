@@ -279,7 +279,7 @@ fn bin_back(k: &mut Kept, bytes: &[u8], now_ms: i64) -> usize {
         k.bin.push(e);
         n += 1;
     }
-    k.bin.sort_by(|a, b| b.at.cmp(&a.at));
+    k.bin.sort_by_key(|e| std::cmp::Reverse(e.at));
     n
 }
 
