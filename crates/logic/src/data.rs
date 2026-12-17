@@ -12,8 +12,10 @@ use std::io::Cursor;
 
 use plenty_backup::everything::{self, Entry, Info, Part};
 use plenty_backup::schedule::{self, Every};
+use plenty_store::takeover;
 use serde_json::{json, Map, Value};
 use weather::data as file;
+use weather::place::{self, Place};
 
 use crate::keep::{new_id, Kept};
 use crate::w;
@@ -65,7 +67,7 @@ pub fn export(
     now_ms: i64,
 ) -> Option<(String, String, Vec<u8>)> {
     let name = file::file_name(local);
-    let text = file::export(&k.places, &k.settings);
+    let text = file_text(k);
     match (with_places, with_settings) {
         (false, false) => None,
         (true, false) => Some((name, file::MIME.into(), text.into_bytes())),
@@ -129,12 +131,16 @@ fn bring_places(
     with_settings: bool,
     now_ms: i64,
 ) -> Result<String, String> {
-    let got = file::import(bytes, &k.places, &mut || new_id(now_ms)).map_err(|e| e.words())?;
+    // a place in this phone's bin stays there: the file's copy of it isn't added
+    let mut here = k.places.clone();
+    here.extend(k.bin.iter().filter_map(|e| binned_place(&e.data)));
+    let got = file::import(bytes, &here, &mut || new_id(now_ms)).map_err(|e| e.words())?;
     let said = got.words();
     if !got.added.is_empty() {
         k.places.extend(got.added);
         k.places_changed(now_ms);
     }
+    bin_back(k, bytes, now_ms);
     if with_settings {
         if let Some(s) = &got.settings {
             if k.settings.apply(s) > 0 {
@@ -224,10 +230,57 @@ pub fn due(k: &Kept, joined: bool, now_ms: i64) -> bool {
 
 /// A backup: (name, bytes), Weather's own file.
 pub fn backup(k: &Kept, local: jiff::civil::DateTime) -> (String, Vec<u8>) {
-    (
-        file::file_name(local),
-        file::export(&k.places, &k.settings).into_bytes(),
-    )
+    (file::file_name(local), file_text(k).into_bytes())
+}
+
+/// Weather's file with the recycle bin in it (Declan, 17 December 2026: every app's backup carries the bin), as an
+/// extra `bin` list that 0.20.4 and older builds leave out. With nothing in the bin it's 0.20.4's file byte for byte.
+fn file_text(k: &Kept) -> String {
+    if k.bin.is_empty() {
+        return file::export(&k.places, &k.settings);
+    }
+    let mut v = file::export_json(&k.places, &k.settings);
+    if let Some(o) = v.as_object_mut() {
+        o.insert(
+            "bin".into(),
+            Value::Array(k.bin.iter().map(crate::keep::bin_json).collect()),
+        );
+    }
+    weather::json::to_android_pretty(&v)
+}
+
+/// The place a bin entry holds.
+fn binned_place(data: &str) -> Option<Place> {
+    let v: Value = serde_json::from_str(data).ok()?;
+    Place::from_json(&v, &mut || String::new())
+}
+
+/// Puts a file's bin entries back in the bin with the time each was removed: never as a place, never twice (one
+/// with the same id in the bin, or within 2 km of a place here, stays out), and not once it has waited 30 days.
+/// How many.
+fn bin_back(k: &mut Kept, bytes: &[u8], now_ms: i64) -> usize {
+    let bin = serde_json::from_slice::<Value>(bytes)
+        .ok()
+        .and_then(|v| v.get("bin").cloned());
+    let Some(b) = bin.filter(|_| k.shared.use_bin) else {
+        return 0;
+    };
+    let mut n = 0;
+    for e in takeover::read_bin(&b.to_string()).unwrap_or_default() {
+        let here = k.bin.iter().any(|h| h.id == e.id);
+        let live = binned_place(&e.data).is_some_and(|p| {
+            k.places
+                .iter()
+                .any(|o| weather::geo::km(o.lat, o.lon, p.lat, p.lon) < place::SAME_KM)
+        });
+        if here || live || e.kind != place::BIN_KIND || now_ms - e.at >= 30 * 86_400_000 {
+            continue;
+        }
+        k.bin.push(e);
+        n += 1;
+    }
+    k.bin.sort_by(|a, b| b.at.cmp(&a.at));
+    n
 }
 
 /// Notes how a backup went.
@@ -337,6 +390,50 @@ mod tests {
         assert_eq!(holds(&s), (false, true));
         assert!(export(&k, false, false, at(), MONDAY).is_none());
         assert!(import(&mut back, b"junk", true, true, MONDAY).is_err());
+    }
+
+    #[test]
+    fn the_bin_goes_in_the_backup_and_comes_back_to_the_bin() {
+        let mut k = Kept::default();
+        k.places
+            .push(Place::new("c", "Cairns", "QLD", -16.92, 145.77));
+        k.places
+            .push(Place::new("h", "Hobart", "TAS", -42.88, 147.33));
+        let gone = k.places.remove(1);
+        let id = k.to_bin(&gone, MONDAY - 1000).unwrap();
+        let (_, bytes) = backup(&k, at());
+        let mut back = Kept::default();
+        import(&mut back, &bytes, true, false, MONDAY).unwrap();
+        assert_eq!(back.places.len(), 1, "the binned one isn't a place");
+        assert_eq!(back.places[0].name, "Cairns");
+        assert_eq!(back.bin.len(), 1, "back in the bin");
+        assert_eq!(back.bin[0].id, id);
+        assert_eq!(
+            back.bin[0].at,
+            MONDAY - 1000,
+            "with the time it was removed"
+        );
+        import(&mut back, &bytes, true, false, MONDAY + 1000).unwrap();
+        assert_eq!((back.places.len(), back.bin.len()), (1, 1), "never twice");
+        // an older backup with Hobart still in it leaves it in the bin
+        let mut older = Kept::default();
+        older
+            .places
+            .push(Place::new("h", "Hobart", "TAS", -42.88, 147.33));
+        let (_, old) = backup(&older, at());
+        import(&mut back, &old, true, false, MONDAY + 2000).unwrap();
+        assert_eq!((back.places.len(), back.bin.len()), (1, 1));
+        // a month on, it stays out
+        let mut late = Kept::default();
+        import(
+            &mut late,
+            &bytes,
+            true,
+            false,
+            MONDAY - 1000 + 30 * 86_400_000,
+        )
+        .unwrap();
+        assert!(late.bin.is_empty());
     }
 
     #[test]
