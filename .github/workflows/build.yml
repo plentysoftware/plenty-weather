@@ -48,7 +48,8 @@ jobs:
           cargo ndk --platform 26 -t arm64-v8a -t armeabi-v7a -t x86_64 -o jniLibs build --release
       - uses: gradle/actions/setup-gradle@v4
       - name: The Android app (debug)
-        run: ./gradlew --no-daemon -p android assembleDebug
+        # --stacktrace: packaging stopped now and then with no cause shown (18-19 Dec)
+        run: ./gradlew --no-daemon --stacktrace -p android assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: plenty-weather-debug

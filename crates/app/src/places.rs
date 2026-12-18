@@ -215,6 +215,7 @@ pub(crate) fn add(win: &WeatherWindow, st: &mut Ui, phone: &dyn AppPhone, p: Pla
     if win.get_screen() == 6 && st.map_from == 4 {
         st.map = None;
         show_places(win, st, phone);
+        win.set_screen(4);
         say(win, Some(said));
         phone.widgets_changed();
         return;
@@ -752,6 +753,7 @@ pub(crate) fn wire(win: &WeatherWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
         s.map = None;
         if s.map_from == 4 {
             show_places(&win, &mut s, phone.as_ref());
+            win.set_screen(4);
             return;
         }
         win.set_screen(win.get_places_from().max(0));
