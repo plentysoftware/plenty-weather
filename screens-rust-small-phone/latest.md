@@ -1,15 +1,18 @@
 # screens-rust-small-phone: failure
 
-- commit: b570cf7bf1c7f22e9b70249d21f69c3358ffe8da
+- commit: f731427df246f0c69e7704ed8b4673721a13ec7d
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50374106312
-- time: 2026-12-18T21:19:23Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50395002673
+- time: 2026-12-18T23:03:29Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: small-phone: Settings › Places › Pick on a map › Add
+PROBLEM: small-phone: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 038.png)
+RECOVERED: small-phone: back on Settings, Places skipped, carrying on
 walk: small-phone: Settings › Weather sources
 walk: small-phone: Settings › Weather sources › Forecast and written outlook, BOM
 walk: small-phone: Settings › Weather sources › Hourly and 14 days, Best match
@@ -47,8 +50,7 @@ walk: small-phone: Settings › Connection check
 walk: small-phone: Settings › Notifications
 walk: small-phone: Settings › Notifications › Weather warnings
 walk: small-phone: Settings › Notifications › Emergencies get through Do Not Disturb
-PROBLEM: small-phone: Settings › Notifications › Emergencies get through Do Not Disturb: the app went away (closed, or another app came in front) (picture 077.png)
-RECOVERED: small-phone: back on Settings › Notifications, Emergencies get through Do Not Disturb skipped, carrying on
+walk: small-phone: Settings › Notifications › Cancel
 walk: small-phone: Settings › Notifications › Which places, All my places
 walk: small-phone: Settings › Notifications › Check every, 30 minutes
 walk: small-phone: Settings › Notifications › Rain starting soon
@@ -125,9 +127,7 @@ walk: small-phone: Settings › About › What's new
 walk: small-phone: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: small-phone: Settings › About › Privacy
 walk: small-phone: Settings › Plenty Software
-130 screenshots, 3 problems: out/report.md
-Every problem found (3, each printed as PROBLEM when found):
-  1. small-phone: Settings › Places › Pick on a map › Add: the walk lost its place: the app went away (closed, or another app came in front) (picture 039.png)
-  2. small-phone: Settings › Places: the walk lost its place: the app went away (closed, or another app came in front) (picture 040.png)
-  3. small-phone: Settings › Notifications › Emergencies get through Do Not Disturb: the app went away (closed, or another app came in front) (picture 077.png)
+128 screenshots, 1 problems: out/report.md
+Every problem found (1, each printed as PROBLEM when found):
+  1. small-phone: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 038.png)
 ```
