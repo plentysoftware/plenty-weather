@@ -238,6 +238,16 @@ impl crate::AppPhone for Android<'static> {
     fn open_link(&self, url: &str) {
         let _ = plenty_shell::files::open_link(self.0, url);
     }
+    fn genuine(&self) -> Option<bool> {
+        match plenty_privacy::genuine::verdict(&plenty_shell::signer::digests(self.0)) {
+            plenty_privacy::genuine::Genuine::Yes => Some(true),
+            plenty_privacy::genuine::Genuine::NotOurs => Some(false),
+            plenty_privacy::genuine::Genuine::Unknown => None,
+        }
+    }
+    fn new_opening(&self) -> Option<Option<String>> {
+        plenty_shell::widget::took_new_intent(self.0).then(|| opened_place(self.0))
+    }
     fn can_open(&self, url: &str) -> bool {
         plenty_shell::files::can_open(self.0, url)
     }
@@ -557,6 +567,8 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
     let sp = p;
     let phone = Android(p);
     let k = kept::kept(&phone);
+    // offline mode, the proxy and What this app sent hold for a job run without the app open too
+    let _ = crate::apply_outside(&kept::lock(&k).shared, p.files().as_deref());
     if job == weather_logic::alerts::JOB {
         weather_logic::alerts::check(&phone, &k);
     } else if job == weather_logic::alerts::WIDGETS_JOB {
@@ -715,6 +727,26 @@ fn door_hook(p: &ShellPhone) -> Option<Box<dyn plenty_sync::family::Door + '_>> 
 }
 
 // The name android-activity's NativeActivity looks for (reviewed: it only starts the app).
+/// Where the app was asked to open: 0.20.4's widgets and notifications open with the extras `tab` and `place`.
+fn opened_place(phone: &ShellPhone) -> Option<String> {
+    if plenty_shell::widget::opened_action(phone).as_deref()
+        == Some(plenty_shell::widget::SETTINGS_ACTION)
+    {
+        return Some(crate::SETTINGS_PLACE.to_string());
+    }
+    plenty_shell::widget::opened_at(phone, &[]).or_else(|| {
+        let tab = plenty_shell::widget::opened_at(phone, &["tab"]);
+        let place =
+            plenty_shell::widget::opened_at(phone, &["place"]).filter(|p| Some(p) != tab.as_ref());
+        match (tab, place) {
+            (Some(t), Some(p)) => Some(format!("{t}:{p}")),
+            (Some(t), None) => Some(t),
+            (None, Some(p)) => Some(format!("today:{p}")),
+            (None, None) => None,
+        }
+    })
+}
+
 #[allow(unsafe_code)]
 #[no_mangle]
 fn android_main(app: slint::android::AndroidApp) {
@@ -741,18 +773,7 @@ fn android_main(app: slint::android::AndroidApp) {
         return;
     };
     OPEN.store(true, Ordering::Relaxed);
-    // 0.20.4's widgets and notifications open with the extras `tab` and `place`
-    let opened = plenty_shell::widget::opened_at(phone, &[]).or_else(|| {
-        let tab = plenty_shell::widget::opened_at(phone, &["tab"]);
-        let place =
-            plenty_shell::widget::opened_at(phone, &["place"]).filter(|p| Some(p) != tab.as_ref());
-        match (tab, place) {
-            (Some(t), Some(p)) => Some(format!("{t}:{p}")),
-            (Some(t), None) => Some(t),
-            (None, Some(p)) => Some(format!("today:{p}")),
-            (None, None) => None,
-        }
-    });
+    let opened = opened_place(phone);
     if let Ok(w) = WeatherWindow::new() {
         crate::run(&w, Rc::new(Android(phone)), opened);
         let _ = slint::ComponentHandle::run(&w);

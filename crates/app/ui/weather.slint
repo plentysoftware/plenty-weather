@@ -248,6 +248,8 @@ export component WeatherWindow inherits PlentyWindow {
     in property <[DayRow]> today-days;
     in property <[TilePair]> today-tiles;
     in property <string> today-problems;
+    // "Next 24 hours", with "Hobart time" when the place's clock isn't the phone's
+    in property <string> today-hours-title;
     in property <[string]> today-credits;
     callback warning-tapped(string);
     callback problems-tapped();
@@ -553,6 +555,9 @@ export component WeatherWindow inherits PlentyWindow {
     callback lock-dot-touch(length, length, length, bool);
     callback lock-fingerprint();
     callback lock-cancel();
+    // the empty screen's Use my location
+    in property <string> empty-location;
+    callback empty-location-tapped();
     // work done away from the screen's thread, handed back
     callback file-in(string);
 
@@ -584,6 +589,9 @@ export component WeatherWindow inherits PlentyWindow {
                     alignment: center;
                     padding: 24px;
                     EmptyScreen { line: root.empty-line; button: root.empty-button; add => { root.empty-add(); } }
+                    // the line promises "use where you are": that way is here too, not one screen further in (0.20.4
+                    // had both buttons; the phone click-through, 18 Dec 2026)
+                    HorizontalLayout { alignment: center; Button { label: root.empty-location; clicked => { root.empty-location-tapped(); } } }
                 }
                 if root.has-places: SwipeGestureHandler {
                     handle-swipe-left: !root.no-swiping && !(root.tab == 3 && root.radar-zoomed);
@@ -656,7 +664,7 @@ export component WeatherWindow inherits PlentyWindow {
                                     ColumnBars { heights: root.nh-bars; labels: root.nh-labels; spoken: root.nh-spoken; colour: #4A90E2; }
                                 }
                                 if root.today-hours.length > 0: TitledCard {
-                                    title: root.w-next-24;
+                                    title: root.today-hours-title;
                                     side: root.w-hourly;
                                     side-taps: true;
                                     side-tapped => { root.tab = 1; root.tab-chosen(1); }

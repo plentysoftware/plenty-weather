@@ -11,5 +11,8 @@ jobs:
     with:
       name: 'screens-release'
       release: true
+      # the Rust app (from 0.22.0): android/'s :app:checkRelease builds the Rust library for the emulator first
+      release-build: '-p android :app:checkRelease'
+      release-apk: 'android/app/build/outputs/apk/release'
       seed: 'tools/screens_seed.sh'
       variants: '["normal"]'

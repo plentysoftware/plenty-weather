@@ -127,6 +127,16 @@ fn tabs_model() -> ModelRc<Tab> {
     ))
 }
 
+/// Whether the place's clock reads the same as the phone's now.
+fn same_clock(place: &jiff::tz::TimeZone, phone_zone: &str, now: i64) -> bool {
+    let Ok(t) = jiff::Timestamp::from_millisecond(now) else {
+        return true;
+    };
+    jiff::tz::TimeZone::get(phone_zone)
+        .map(|z| z.to_offset(t) == place.to_offset(t))
+        .unwrap_or(true)
+}
+
 /// Shows the main screen.
 pub(crate) fn show(win: &WeatherWindow, st: &mut Ui, phone: &dyn AppPhone) {
     win.set_tabs(tabs_model());
@@ -165,7 +175,9 @@ pub(crate) fn show(win: &WeatherWindow, st: &mut Ui, phone: &dyn AppPhone) {
         } else {
             weather::forecast::progress_words(n, of).into()
         });
-        win.set_loading_moving(n == 0);
+        // the bar keeps moving until every service has answered: it sat still for 45 s on "2 of 6" (the phone
+        // click-through, 18 Dec 2026)
+        win.set_loading_moving(n < of || of == 0);
         win.set_loading_done(if of == 0 { 0.0 } else { n as f32 / of as f32 });
     }
     win.set_failed(st.failed.is_some() && st.wx.is_none() && st.loading.is_none());
@@ -189,6 +201,16 @@ pub(crate) fn show(win: &WeatherWindow, st: &mut Ui, phone: &dyn AppPhone) {
                 None => views::Today::default(),
             };
             win.set_today_warnings(warn_rows(&today.warnings, dark, &Default::default()));
+            // the hours are the place's own: say so when its clock isn't the phone's (Hobart from Townsville)
+            let name = st.t().place().map(|p| p.name.clone()).unwrap_or_default();
+            win.set_today_hours_title(
+                if name.is_empty() || same_clock(&s.tz, &phone.zone(), s.now) {
+                    w("w_next_24")
+                } else {
+                    format!("{} · {}", w("w_next_24"), fill("wa_place_time", &[&name]))
+                }
+                .into(),
+            );
             win.set_today_words(today.words.unwrap_or_default().into());
             win.set_today_fire(today.fire.unwrap_or_default().into());
             win.set_has_next_hour(today.next_hour.is_some());
@@ -518,6 +540,10 @@ pub(crate) fn wire(win: &WeatherWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
     on!(win, st, phone, on_empty_add, || {
         let mut s = st.borrow_mut();
         crate::places::open_picker(&win, &mut s, phone.as_ref(), true);
+    });
+    on!(win, st, phone, on_empty_location_tapped, || {
+        let mut s = st.borrow_mut();
+        crate::places::use_location(&win, &mut s, phone.as_ref());
     });
     on!(win, st, phone, on_try_again, || {
         let mut s = st.borrow_mut();

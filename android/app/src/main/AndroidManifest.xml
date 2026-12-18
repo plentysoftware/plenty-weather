@@ -20,7 +20,9 @@
         android:allowBackup="false" android:extractNativeLibs="false" android:appCategory="productivity">
         <!-- the Rust library plenty-shell loads when the app isn't open (the background check, widgets, the door, sync) -->
         <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_weather" />
-        <activity android:name="android.app.NativeActivity" android:exported="true" android:label="@string/app_home_name"
+        <!-- plenty-shell's PlentyActivity: Android's NativeActivity, which also takes a notification's button, the widget,
+             a shortcut, the Radar tile or a place shared while the app is already open (plain NativeActivity dropped them) -->
+        <activity android:name="org.plentysoftware.shell.PlentyActivity" android:exported="true" android:label="@string/app_home_name"
             android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
             <meta-data android:name="android.app.lib_name" android:value="plenty_weather" />
@@ -28,7 +30,7 @@
         <!-- 0.20.4's main activity's name, kept so home-screen icons keep working; a place from another app comes in
              here: Plenty Maps' Share, any geo: link, or a map link shared as text -->
         <activity-alias android:name="org.plentysoftware.weather.MainActivity" android:exported="true"
-            android:label="@string/app_home_name" android:targetActivity="android.app.NativeActivity">
+            android:label="@string/app_home_name" android:targetActivity="org.plentysoftware.shell.PlentyActivity">
             <meta-data android:name="android.app.lib_name" android:value="plenty_weather" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -46,15 +48,17 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity-alias>
-        <!-- Android's app-settings button: 0.20.4's alias name -->
-        <activity-alias android:name="org.plentysoftware.weather.SettingsEntry" android:exported="true"
-            android:label="@string/settings" android:targetActivity="android.app.NativeActivity">
-            <meta-data android:name="android.app.lib_name" android:value="plenty_weather" />
+        <!-- Android's app-settings button: 0.20.4's name; plenty-shell's PlentyOpen opens Weather at Settings, even while
+             it's open (before 0.22.0 it only opened the app) -->
+        <activity android:name="org.plentysoftware.weather.SettingsEntry" android:exported="true"
+            android:label="@string/settings" android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true" android:noHistory="true">
+            <meta-data android:name="org.plentysoftware.open_place" android:value="settings" />
             <intent-filter>
                 <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-        </activity-alias>
+        </activity>
         <!-- the widget: 0.20.4's class name and info, so placed widgets survive; plenty-shell's PlentyWidget inside -->
         <receiver android:name="org.plentysoftware.weather.WeatherWidget" android:exported="false" android:label="@string/app_home_name">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>

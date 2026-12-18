@@ -1,11 +1,11 @@
 # Plenty Weather in Rust: the screens (Slint on plenty-ui), the phone (plenty-shell) and the shell's hooks. Its own
-# workspace: it builds against Slint's screen-reader branch (the pinned download in ~/plenty/trial-deps, and in GitHub
-# Actions), as Plenty Core's sample, Plenty Calculator and Plenty Clock do, until those changes are released.
+# workspace: it builds against Slint's screen-reader branch, from Plenty Core's tools/slint.sh (pinned, put in slint/
+# beside the repository), as every Plenty app does since Plenty Core 0.32.0.
 [package]
 name = "plenty-weather"
-version = "0.21.0"
+version = "0.22.0"
 edition = "2021"
-license = "GPL-3.0-or-later"
+license = "GPL-3.0-only"
 publish = false
 
 [lib]
@@ -23,11 +23,12 @@ plenty-sync = { path = "../../plenty-core/crates/plenty-sync", features = ["http
 plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
 plenty-crypto = { path = "../../plenty-core/crates/plenty-crypto" }
 plenty-model = { path = "../../plenty-core/crates/plenty-model" }
+plenty-privacy = { path = "../../plenty-core/crates/plenty-privacy" }
 serde_json = { version = "1", features = ["preserve_order"] }
-slint = { path = "/home/plentydev/plenty/trial-deps/slint-a11y-a7e339888/api/rs/slint", default-features = false, features = ["std", "compat-1-2", "backend-android-activity-06", "accessibility", "renderer-femtovg"] }
+slint = { path = "../../../slint/api/rs/slint", default-features = false, features = ["std", "compat-1-2", "backend-android-activity-06", "accessibility", "renderer-femtovg"] }
 
 [build-dependencies]
-slint-build = { path = "/home/plentydev/plenty/trial-deps/slint-a11y-a7e339888/api/rs/build" }
+slint-build = { path = "../../../slint/api/rs/build" }
 plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
 
 [lints.rust]

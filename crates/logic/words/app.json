@@ -70,6 +70,9 @@
     "wa_paste_title": "Paste a join link",
     "wa_paste_label": "Join link",
     "wa_leave_info": "Your places and settings stay on this phone. They stop syncing with your other devices.",
-    "wa_left": "Left Plenty Connect"
+    "wa_left": "Left Plenty Connect",
+    "wa_warnings_unreached": "Couldn't reach the Bureau of Meteorology",
+    "wa_warnings_unreached_text": "Warnings couldn't be checked just now, so there may be some. Pull down to try again, or look on the Bureau's website.",
+    "wa_place_time": "%1$s time"
   }
 }
