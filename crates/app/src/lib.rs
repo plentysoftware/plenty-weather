@@ -161,6 +161,15 @@ pub trait AppPhone: Phone {
     }
     /// Opens a link (the privacy policy, feedback, Help, a map app).
     fn open_link(&self, _url: &str) {}
+    /// Is this app genuine? From how it's signed (None: the phone didn't say).
+    fn genuine(&self) -> Option<bool> {
+        None
+    }
+    /// Opened again while already open (a notification's button, the widget, a shortcut, the Radar tile, a place
+    /// shared in, the app-settings button): where, or None when nothing new came in. Some(None): opened plainly.
+    fn new_opening(&self) -> Option<Option<String>> {
+        None
+    }
     /// Whether some app opens the link.
     fn can_open(&self, _url: &str) -> bool {
         false
@@ -382,6 +391,8 @@ pub(crate) struct Ui {
     pub want_location: bool,
     /// My location was looked at this open.
     pub mine_checked: bool,
+    /// Is this app genuine? (About), asked once at the start.
+    pub genuine: Option<bool>,
     pub check: Vec<weather::check::Outcome>,
     pub ss_back: i32,
     pub join_link: Option<plenty_sync::link::JoinLink>,
@@ -427,8 +438,59 @@ impl Ui {
             )],
             lock: (t.lock.on, t.lock.after_ms),
             online: weather_logic::pages::online(&t),
+            privacy: self.privacy(phone),
         }
     }
+
+    /// The privacy round's pieces Weather turns on, Is this app genuine? and What this app sent.
+    pub fn privacy(&self, phone: &dyn AppPhone) -> plenty_ui::privacy::Privacy {
+        let sent = phone
+            .files()
+            .map(|f| plenty_privacy::sent::SentLog::load(&f.join(SENT_FILE)).summary())
+            .unwrap_or_default()
+            .into_iter()
+            .map(|x| plenty_ui::privacy::SentLine {
+                host: x.host,
+                times: x.times,
+                last: x.last,
+            })
+            .collect();
+        let now = now_ms();
+        let offset = jiff::Timestamp::from_millisecond(now)
+            .map(|t| {
+                jiff::tz::TimeZone::get(&phone.zone())
+                    .map(|z| i64::from(z.to_offset(t).seconds()) * 1000)
+                    .unwrap_or(0)
+            })
+            .unwrap_or(0);
+        plenty_ui::privacy::Privacy {
+            pieces: weather_logic::pages::pieces(),
+            genuine: self.genuine,
+            sent,
+            now: (now, offset),
+        }
+    }
+}
+
+/// What this app sent's list, in the app's files folder (never synced or sent).
+pub(crate) const SENT_FILE: &str = "privacy-sent.json";
+
+/// Offline mode and the proxy from the settings, and What this app sent's recorder (at the start, when they change,
+/// and before a job run without the app open). A proxy that can't be used is refused and its problem given back.
+pub(crate) fn apply_outside(
+    shared: &plenty_ui::shared::Shared,
+    files: Option<&std::path::Path>,
+) -> Option<String> {
+    let problem = plenty_sync::outside::set(shared.offline, &shared.proxy)
+        .err()
+        .map(|e| e.to_string());
+    let path = files.map(|f| f.join(SENT_FILE));
+    plenty_sync::outside::set_recorder(path.map(|p| {
+        Box::new(move |address: &str| {
+            let _ = plenty_privacy::sent::record_in(&p, address, now_ms());
+        }) as Box<dyn Fn(&str) + Send + Sync>
+    }));
+    problem
 }
 
 pub(crate) fn now_ms() -> i64 {
@@ -682,7 +744,15 @@ pub(crate) use on;
 
 /// Where the app was asked to open: `today:<place>`, `radar:<place>`, `alerts:<place>:<warning>`, `radar` (the
 /// tile), `alerts`, `add_place` (the shortcuts), `widget_setup:<id>`.
+/// Where Android's app-settings button opens the app (the shell's `SETTINGS_ACTION`, through 0.20.4's
+/// `SettingsEntry`).
+pub const SETTINGS_PLACE: &str = "settings";
+
 pub(crate) fn open_at(win: &WeatherWindow, st: &mut Ui, phone: &dyn AppPhone, place: &str) {
+    if place == SETTINGS_PLACE {
+        settings::open(win, st, phone, None);
+        return;
+    }
     if let Some(widget) = plenty_shell::widget::setting_up(place) {
         settings::open_widget_setup(win, st, phone, i64::from(widget));
         return;
@@ -725,6 +795,7 @@ pub fn run(win: &WeatherWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Strin
     }
     phone.set_shortcuts(&weather_logic::widgets::shortcuts());
     let first = !kept::lock(&k).own.welcomed;
+    let _ = apply_outside(&kept::lock(&k).shared, phone.files().as_deref());
     let st = Rc::new(RefCell::new(Ui {
         k: k.clone(),
         nav: Nav::default(),
@@ -758,6 +829,7 @@ pub fn run(win: &WeatherWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Strin
         locked_file: None,
         sync_now: SyncNow::Idle,
         welcome: None,
+        genuine: phone.genuine(),
     }));
     OPEN.with(|o| *o.borrow_mut() = Some((st.clone(), phone.clone())));
     {
@@ -813,6 +885,27 @@ pub fn run(win: &WeatherWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Strin
     }
 }
 
+/// Opened again while already open (PlentyActivity's new intent), handled as at the start: before 0.22.0 the app
+/// named Android's NativeActivity, so a notification's button, the widget, a shortcut, the Radar tile or a place shared
+/// in while Weather was open only brought it forward.
+fn opened_again(win: &WeatherWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
+    let Some(opened) = phone.new_opening() else {
+        return;
+    };
+    let Ok(mut s) = st.try_borrow_mut() else {
+        return;
+    };
+    if !s.t().own.welcomed {
+        return;
+    }
+    if let Some(place) = opened.as_deref() {
+        open_at(win, &mut s, phone.as_ref(), place);
+    }
+    if let Some(text) = phone.shared_in() {
+        places::from_text(win, &mut s, phone.as_ref(), &text, true);
+    }
+}
+
 fn words(win: &WeatherWindow) {
     win.set_w_settings(w("settings").into());
     win.set_w_back(w("wa_back").into());
@@ -820,6 +913,7 @@ fn words(win: &WeatherWindow) {
     win.set_w_showing(w("w_showing").into());
     win.set_empty_line(format!("{} {}", w("w_empty_title"), w("wa_empty_line")).into());
     win.set_empty_button(w("w_add_place").into());
+    win.set_empty_location(w("w_use_my_location").into());
     win.set_w_try_again(w("w_try_again").into());
     win.set_w_connection_check(w("w_connection_check").into());
     win.set_w_next_hour(w("w_next_hour").into());
@@ -935,8 +1029,13 @@ fn wire(win: &WeatherWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
                         refresh_screen(&win, &mut s, phone2.as_ref());
                         if win.get_screen() == 0 {
                             tabs::refresh(&win, &mut s, phone2.as_ref(), false);
+                            // My location follows the phone each time the app comes back (0.20.4's onResume)
+                            s.mine_checked = false;
+                            places::check_mine(&win, &mut s, phone2.as_ref());
                         }
                     }
+                    drop(s);
+                    opened_again(&win, &st_life, &phone2);
                 } else if !win.get_lock_shown() {
                     let mut t = s.t();
                     t.lock.left(now);

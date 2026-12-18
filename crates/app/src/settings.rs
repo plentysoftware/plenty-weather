@@ -53,6 +53,16 @@ fn allowed(st: &Ui, phone: &dyn AppPhone) -> pages::Allowed {
 }
 
 fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
+    if id == ids::PRIVACY {
+        // Plenty Core's own page (App lock, screenshots, Going online with the privacy round's offline mode, proxy,
+        // rough location and What this app sent), then Weather's Other Plenty apps
+        let cx = st.ctx(phone);
+        let shared = st.t().shared.clone();
+        let mut nav = plenty_ui::shared::Nav::default();
+        nav.open(ids::PRIVACY);
+        let core = nav.page(&shared, &cx, &|_| None);
+        return Some(pages::privacy_on(&st.t(), core));
+    }
     let a = allowed(st, phone);
     let t = st.t();
     let client = phone.client();
@@ -62,7 +72,6 @@ fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
     }
     match id {
         pages::WIDGET_SETUP => Some(pages::widget_setup(&t, st.widget_setup.unwrap_or(0))),
-        ids::PRIVACY => Some(pages::privacy(&t)),
         ids::BACKUPS => Some(weather_logic::data::backups_page(
             &t,
             phone.has_backup_password(),
@@ -368,6 +377,15 @@ fn set_value(
     if changed {
         if key == "plenty_secure_screen" {
             phone.secure_screen(st.t().shared.hide_screens);
+        }
+        if key == "plenty_offline" || key == "plenty_proxy" {
+            let problem = {
+                let t = st.t();
+                crate::apply_outside(&t.shared, phone.files().as_deref())
+            };
+            if problem.is_some() {
+                say(win, problem);
+            }
         }
         if key == "plenty_widget_style" || key == "plenty_bar_color" || key == "plenty_accent_color"
         {
@@ -1035,17 +1053,13 @@ fn settings_action(
             }
         }
         "whats_stored" => {
-            let body = weather_logic::data::whats_stored(&st.t());
-            confirm(
-                win,
-                st,
-                "",
-                &w("plenty_whats_stored"),
-                &body,
-                &w("w_ok"),
-                "",
-                false,
-            );
+            // Plenty Core's words and sizes (0.32.0) with Weather's own counts between them
+            let own: Vec<String> = weather_logic::data::whats_stored(&st.t())
+                .lines()
+                .map(str::to_string)
+                .collect();
+            let (title, body) = plenty_ui::transfer::whats_stored(phone.files().as_deref(), &own);
+            confirm(win, st, "", &title, &body, &w("w_ok"), "", false);
         }
         "backup_now" => {
             let r = crate::back_up(
@@ -1076,6 +1090,12 @@ fn settings_action(
                 plenty_ui::lock::Purpose::TurnOn
             };
             open_lock(win, purpose, &lock);
+        }
+        // What this app sent's Clear this list
+        plenty_ui::privacy::CLEAR_SENT => {
+            if let Some(f) = phone.files() {
+                let _ = std::fs::remove_file(f.join(crate::SENT_FILE));
+            }
         }
         "bin" => {
             show_bin(win, st, phone);
@@ -1486,6 +1506,11 @@ fn wire_settings(win: &WeatherWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPh
                     open_colour(&win, &title, key, &palette, chosen);
                 }
             }
+            // Transfer between devices' buttons and What's stored (Plenty Core 0.32.0)
+            Tapped::Move(m) => {
+                settings_action(&win, &mut s, phone.as_ref(), m.id(), Some(row.base()))
+            }
+            Tapped::Open(url) => phone.open_link(&url),
             Tapped::Nothing => {}
         }
         if win.get_screen() == 1 {

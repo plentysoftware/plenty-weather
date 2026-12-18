@@ -15,8 +15,12 @@ jobs:
   household:
     uses: plentysoftware/plenty-apps/.github/workflows/household.yml@main
     with:
-      build: ':app:assembleFossDebug'
-      apk: 'app/build/outputs/apk/foss/debug'
+      # the Rust app (from 0.22.0; it built 0.20.4's Kotlin app before): android/'s :app:checkDebug builds the Rust
+      # library for the emulator first (tools/build-rust.sh), then one APK, as Plenty Wallet's
+      build: '-p android :app:checkDebug'
+      apk: 'android/app/build/outputs/apk/debug'
+      release-build: '-p android :app:checkRelease'
+      release-apk: 'android/app/build/outputs/apk/release'
       dir: '.'
       name: ${{ github.ref_name == 'main' && 'household' || format('household-{0}', github.ref_name) }}
       shared: 'plenty-apps'

@@ -3,6 +3,9 @@
 exactly as Android shows it (its escapes undone), plurals as name#one / name#other. Run from the repo root:
 
     python3 tools/words.py
+
+0.20.4's app/ left the rust branch at 0.22.0: to run this again, take app/src/main/res/values/strings.xml from the
+v0.20.4 tag first (git checkout v0.20.4 -- app/src/main/res/values/strings.xml).
 """
 import json
 import re

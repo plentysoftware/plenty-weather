@@ -95,6 +95,11 @@ pub fn app(widget_count: usize) -> App {
             ),
         ],
         bottom_bar: true,
+        // Weather's export takes a password; it doesn't carry the Plenty Connect details (STATUS, 15 Dec)
+        export: plenty_ui::settings::Export {
+            password: true,
+            connect: false,
+        },
     }
 }
 
@@ -514,12 +519,20 @@ pub fn online(k: &Kept) -> Vec<Row> {
 /// Privacy and security: Plenty Core's page (App lock, Hide from screenshots, Going online), then **Other Plenty
 /// apps** (Share today's forecast).
 pub fn privacy(k: &Kept) -> Page {
-    let mut p = plenty_ui::settings::privacy(
-        k.lock.on,
-        k.lock.after_ms,
-        k.shared.hide_screens,
-        &online(k),
-    );
+    privacy_on(
+        k,
+        plenty_ui::settings::privacy(
+            k.lock.on,
+            k.lock.after_ms,
+            k.shared.hide_screens,
+            &online(k),
+        ),
+    )
+}
+
+/// Weather's Other Plenty apps section added to Plenty Core's Privacy and security page, which already holds the
+/// privacy round's rows Weather turns on ([`pieces`]).
+pub fn privacy_on(k: &Kept, mut p: Page) -> Page {
     p.sections.push(Section {
         label: Some(w("w_section_other_apps")),
         rows: vec![toggle(
@@ -530,6 +543,19 @@ pub fn privacy(k: &Kept) -> Page {
         )],
     });
     p
+}
+
+/// The privacy round's pieces Weather turns on (Plenty Core's docs/PRIVACY-ROUND.md): a rough location for the
+/// weather services, offline mode, a proxy or Tor for them, and What this app sent. Weather shares no files or
+/// pictures and copies nothing sensitive, so not Share privately, plain names or the clipboard.
+pub fn pieces() -> plenty_ui::privacy::Pieces {
+    plenty_ui::privacy::Pieces {
+        rough_location: true,
+        offline: true,
+        proxy: true,
+        sent: true,
+        ..Default::default()
+    }
 }
 
 /// What this app sends, for Plenty Connect's page: (kind, words, on).
@@ -690,6 +716,9 @@ mod tests {
         assert!(rows(&perm).iter().any(|r| r == "Through Do Not Disturb"));
         let pr = privacy(&k);
         assert!(rows(&pr).iter().any(|r| r == "Share today's forecast"));
+        let ps = pieces();
+        assert!(ps.rough_location && ps.offline && ps.proxy && ps.sent);
+        assert!(!ps.clipboard && !ps.share_privately);
         set(&mut k, "online_bom", &Value::Bool(false), 7);
         assert_eq!(k.settings.text("src_radar"), "off");
         assert_eq!(kinds(&k).len(), 2);

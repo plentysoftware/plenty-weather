@@ -125,6 +125,8 @@ pub fn top(k: &Kept, wx: Option<&Weather>, s: &Shown, updating: bool) -> Top {
     } else if updating {
         t.plain = w("w_updating");
         t.small = w("w_updating");
+        // said whole, never ". Updating…" with nothing before it (the phone click-through, 18 Dec 2026)
+        t.spoken = format!("{}. {}", p.name, w("w_updating"));
     }
     t
 }
@@ -645,6 +647,15 @@ pub fn alerts(k: &Kept, p: &Place, wx: Option<&Weather>, s: &Shown) -> Alerts {
         };
     }
     let list = wx.map(|x| x.warnings.clone()).unwrap_or_default();
+    // the Bureau's warnings didn't come: never a false all-clear (Held for Declan; the suggestion built, 18 Dec 2026)
+    let unreached = weather::forecast::Source::BomWarnings.words();
+    if list.is_empty() && wx.is_some_and(|x| x.problems.contains(&unreached)) {
+        return Alerts {
+            empty: Some((w("wa_warnings_unreached"), w("wa_warnings_unreached_text"))),
+            summary,
+            ..Alerts::default()
+        };
+    }
     if list.is_empty() {
         return Alerts {
             empty: Some((w("w_no_warnings"), w("w_no_warnings_text"))),

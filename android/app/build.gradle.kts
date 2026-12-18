@@ -5,6 +5,10 @@ plugins { id("com.android.application") }
 // the version, as 0.20.4 kept it: raising VERSION_NAME on main makes a release (.github/workflows/release.yml)
 val props = Properties().apply { file("../../gradle.properties").inputStream().use { load(it) } }
 
+// The emulator checks (household, tour) build with :app:checkDebug or :app:checkRelease: the Rust library for x86_64
+// first (tools/build-rust.sh), then one APK, not split by processor (as Plenty Wallet's)
+val checkBuild = gradle.startParameter.taskNames.any { it.contains("checkDebug") || it.contains("checkRelease") }
+
 android {
     namespace = "org.plentysoftware.weather"
     compileSdk = 36
@@ -30,7 +34,7 @@ android {
     // one APK per phone processor (Declan, 14 December 2026): about a third the size of one APK carrying all three
     splits {
         abi {
-            isEnable = true
+            isEnable = !checkBuild
             reset()
             include("armeabi-v7a", "x86_64", "arm64-v8a")
             isUniversalApk = false
@@ -51,6 +55,16 @@ android {
 }
 
 dependencies { implementation(project(":shell")) }
+
+tasks.register<Exec>("buildRust") {
+    workingDir = rootProject.projectDir.parentFile
+    commandLine("bash", "tools/build-rust.sh")
+}
+tasks.register("checkDebug") { dependsOn("assembleDebug") }
+tasks.register("checkRelease") { dependsOn("assembleRelease") }
+if (checkBuild) {
+    tasks.named("preBuild") { dependsOn("buildRust") }
+}
 
 // Each processor's APK gets its own version code: VERSION_CODE × 10, plus 1 (armeabi-v7a, old 32-bit phones),
 // 2 (x86_64, emulators and a few tablets) or 3 (arm64-v8a, nearly every phone). arm64 is highest, so F-Droid gives an

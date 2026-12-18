@@ -25,7 +25,10 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
       - name: Build
-        run: ./gradlew --no-daemon :app:assembleFossDebug
+        # the Rust app (from 0.22.0): android/'s :app:checkDebug builds the Rust library for the emulator first
+        run: |
+          ./gradlew --no-daemon -p android :app:checkDebug
+          cp "$(ls android/app/build/outputs/apk/debug/*.apk | head -1)" tour.apk
       - name: Let the emulator use KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -40,7 +43,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: python3 tools/tour.py "$(ls app/build/outputs/apk/foss/debug/*.apk | head -1)" out/shots 2>&1 | tee build.log
+          script: python3 tools/tour.py tour.apk out/shots 2>&1 | tee build.log
       - name: Save the screenshots and report
         if: always()
         env:

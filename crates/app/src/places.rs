@@ -404,10 +404,14 @@ pub(crate) fn locate(win: &WeatherWindow, st: &mut Ui, phone: &dyn AppPhone, ask
     }
     let mine = st.t().places.iter().find(|p| p.mine).cloned();
     let osm = !st.t().own.osm_off;
+    // a rough location for the weather services (Privacy and security, on to start): about a suburb, never the house
+    let rough_on = st.t().shared.rough_location;
     let worker = phone.worker();
     let weak = win.as_weak();
     std::thread::spawn(move || {
-        let at = worker.locate();
+        let at = worker
+            .locate()
+            .map(|(lat, lon)| plenty_privacy::rough::for_outside(rough_on, lat, lon));
         let weak2 = weak.clone();
         if asked {
             crate::later(weak2, move |win, st, _| {
