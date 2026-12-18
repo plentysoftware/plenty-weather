@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at d0b0cc7`), VERSION_CODE 7 (APKs 71, 72, 73), on Plenty Core 0.14.0 (7f493a9, Weather's pieces). Before it: 0.20.4 (beta), Kotlin on plenty-apps 3c7eaa8.
+Next: **0.22.0** on branch `rust` (below). Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at d0b0cc7`), VERSION_CODE 7 (APKs 71, 72, 73), on Plenty Core 0.14.0 (7f493a9, Weather's pieces). Before it: 0.20.4 (beta), Kotlin on plenty-apps 3c7eaa8.
 
 ## The Rust rewrite (branch `rust`)
 
@@ -28,9 +28,32 @@ Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at d0b0cc7
 - 17 Dec: the old Kotlin app/ stays on rust for now (Declan said to remove it; not yet): tour.yml (tools/tour.py) finds 0.20.4's Kotlin screens by their Android activities (Main, WeatherSettings, WidgetSetup), and the screens seed (tools/screens_seed.sh) writes 0.20.4's places.json and saved BOM answer. The Rust app is one Android screen with none of these, so the check can't go through the same screens until it's rewritten for the Rust app; app/ goes then (and its model files with it), with the workflow moved to android/ as Budget's, Recipes' and To Do's were. Screens now checks the Rust app with Plenty Core's screens check on the six screens (it built the Kotlin app), as Calendar and Camera do, with the same test data written before the first start (the Rust app takes 0.20.4's places.json over); before the first start, tools/screens-before.sh has the made-up person allow screenshots (shared_prefs/Prefs.xml, taken over at the first start); until that's answered the app hides itself, so every picture was black (Price Tracker's find, 17 Dec); a broken step fails the check.
 - 17 Dec, Declan ("all yes"): **every app's backup carries the bin.** Weather's file (backups, and Your data's export) has the bin's removed places as an extra `bin` list that 0.20.4 and older builds leave out (with an empty bin the file is still 0.20.4's byte for byte); bringing one in puts each back in the bin with its time, skips one already in the bin, one within 2 km of a place here and one that has waited 30 days, and a place in this phone's bin is no longer added back as a place from an older backup (`data::tests::the_bin_goes_in_the_backup_and_comes_back_to_the_bin`). Also: Screens pictures keep showing the app already set up for first open; the privacy round's design calls are accepted as in Plenty Core's STATUS.
 
+## 0.22.0 (the alignment round, 18 Dec): on branch `rust`, not released
+
+- **0.22.0 ready:** (runs below). Plenty Core at `main` 43bf3ad (0.32.0 content), VERSION_CODE 8. Not released and not on `main`: the main session releases. The Wi-Fi pairing above goes out with it, not yet tried on two phones.
+- **Plenty Core 0.32.0's list:** `Tapped::Move` and `Tapped::Open`; `sync_restoring`: Weather keeps its own round, which already ran `client.restore` first; `tools/slint.sh`; `GPL-3.0-only`; `settings::App.export` (a password, no Plenty Connect details). From older Cores: `PlentyActivity` with the new intent handled while open (a notice's button, the widget, a shortcut, the Radar tile, a shared place) and `SettingsEntry` through `PlentyOpen` (Android's app-settings button only opened the app); the privacy round: rough location (My location rounded to about a suburb before any service sees it), offline mode, a proxy, What this app sent, Is this app genuine?
+- **Phone click-through fixed:** the loading bar keeps moving until every service answers (it sat still on "2 of 6"); ". Updating…" is spoken with the place's name; the empty screen has Use my location as well as Add a place; Today's next 24 hours names the place's own time when it isn't the phone's ("Hobart time"). Left: the first weather takes as long as the slowest of six services (Weather waits for all of them; showing what has come first needs Weather's fetch reworked, for round 2); search results for "Hobart" list American Hobarts after the Tasmanian one (Open-Meteo's order, Australia's first); Add a place's five ways are buttons as the handover draws them; Join's camera-only route waits for Core 0.33.0.
+- **Alignment findings (part 1 §0 and §4) fixed:** Other ways to sync's two rows (and every lined row), Help, Plenty Software, wrapped rows, the gesture bar, Privacy last in About (Core 0.32.0); Alerts no longer gives a false all-clear when the Bureau can't be reached (Held: the suggestion built, `wa_warnings_unreached`); 0.20.4's Kotlin `app/` and the root Gradle files left `rust`: Household, Tour and Screens (release build) build the Rust app through `android/`'s `:app:checkDebug` / `:app:checkRelease` (`tools/build-rust.sh`); Screens has a whole walk's time and runs in en-AU (Core 0.32.0's check), so its pictures show Celsius.
+
+## Feature parity (0.22.0)
+
+Against 0.20.4 (Kotlin, `main` before the rewrite), the design handover and REWRITE.md.
+
+- [x] Places: search (BOM and Open-Meteo), My location (now checked again each time the app comes back, as 0.20.4), Pick on a map, coordinates or a map link, a `geo:` link or map text shared in (now also while the app is open), Share (QR and other ways), move up and down, remove to the bin
+- [x] Today, Hourly (chips and the 48-hour chart), Week (14 days), Radar (pick, ranges, play), Alerts (Read the full warning, Notify me about)
+- [x] Notifications: warnings, rain soon, the daily forecast, their buttons (now also while the app is open), Emergencies through Do Not Disturb
+- [x] Widgets with setup, Update now; three shortcuts; the Radar tile
+- [x] Settings: sources, units, Today's tiles, Notifications, Permissions, Make it yours, Privacy and security (with the privacy round), the connection check with Copy results, Your data, Backups, Recycle bin, Help, About
+- [x] Today door for Plenty Clock; Plenty Connect; sync through a folder; sync with another device (new)
+- [x] The empty screen's two ways: Use my location and Add a place (back in 0.22.0)
+- [ ] The Radar tab's problem card has no Try again or Connection check (0.20.4's RadarPanel): the Radar refreshes on pull and on returning; for round 2
+- [ ] Open Plenty Maps from Import from Plenty Maps: Plenty Core can't open another app by its package yet (a Core item); "Get Plenty Maps" opens its page
+- [ ] Choose what to export › Your Plenty Connect details: waits for Core 0.33.0's Join Plenty Connect
+- [ ] A place shared to Weather before first open is finished: it's left until Start fresh (0.20.4 added it at once); for round 2
+
 ## Held (waiting for Declan's go)
 
-- Alerts says "No warnings right now" when BOM's warnings couldn't be fetched (0.20.4 did the same). Idea: say BOM couldn't be reached instead.
+- (18 Dec: built) Alerts said "No warnings right now" when BOM's warnings couldn't be fetched; it now says the Bureau couldn't be reached.
 
 ## For the Plenty Core chat
 
