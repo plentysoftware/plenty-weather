@@ -345,9 +345,9 @@ fn set_value(
         if key == "n_daily" && !matches!(v, Value::Int(-1)) && !phone.notifications_allowed() {
             phone.ask("notifications");
         }
-        if key == "n_urgent" && matches!(v, Value::Bool(true)) && !phone.dnd_allowed() {
-            phone.open_system("notification_policy");
-        }
+        // Emergencies through Do Not Disturb need Android's permission: asked first, then Android's own page (the
+        // switch went straight there, leaving the app without a word: Screens, 18 Dec 2026)
+        let ask_dnd = key == "n_urgent" && matches!(v, Value::Bool(true)) && !phone.dnd_allowed();
         let t = st.t();
         if set.channels {
             weather_logic::phone::make_channels(phone, &t.settings);
@@ -356,6 +356,18 @@ fn set_value(
             weather_logic::alerts::schedule(phone, &t);
         }
         drop(t);
+        if ask_dnd {
+            confirm(
+                win,
+                st,
+                "dnd",
+                &w("wa_dnd_title"),
+                &w("wa_dnd_text"),
+                &w("wa_dnd_open"),
+                &w("cancel"),
+                false,
+            );
+        }
         if set.refetch {
             st.wx = None;
             st.radar.key = None;
@@ -1131,6 +1143,7 @@ fn confirmed(win: &WeatherWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str)
         return;
     }
     match what {
+        "dnd" => phone.open_system("notification_policy"),
         "remove" => crate::places::remove(win, st, phone),
         "lookup" => crate::places::look_up(win, st, phone),
         "allow_location" => {
