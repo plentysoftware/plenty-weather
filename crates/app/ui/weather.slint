@@ -3,8 +3,9 @@
 // the recycle bin and the dialogs, made from plenty-ui pieces. Weather's own rows (an hour, a day, a tile) are drawn
 // only in PlentyTheme's colours and sizes, with the weather pictures from ui/icons.
 import { PlentyTheme, PlentyWindow, ColourPicker, LockScreen, FirstOpen, TextBox, Chip, Point, SettingsList, SettingsSectionData, SettingsRowData, TopBar, Card, Dialog, Choice, Message, SettingsPage, IconButton, PlentyMenu, MenuItem, RecycleBin, BinItem, ScreenshotBlocked, BottomBar, Tab, Row, Button, SectionTitle, EmptyScreen, JoinScreen, QrCode, SwitchRow, WarningCard, ListPicker, ListPickItem, ListPickAction, LineBarChart, ChartBar, ChartMark, RangeBar, Meter, ColumnBars, ZoomPicture, Timeline, MapPicker, MapTile } from "@plenty/plenty.slint";
+import { PlentyJoin, JoinStart, HelpScreen, HelpItem, FeedbackScreen } from "@plenty/plenty.slint";
 import { ScrollView } from "std-widgets.slint";
-export { PlentyTheme, SettingsSectionData, SettingsRowData, Point, BinItem, MenuItem, Tab, ListPickItem, ListPickAction, ChartBar, ChartMark, MapTile }
+export { PlentyTheme, SettingsSectionData, SettingsRowData, Point, BinItem, MenuItem, Tab, ListPickItem, ListPickAction, ChartBar, ChartMark, MapTile, PlentyJoin, HelpItem }
 
 // A warning: Today's card, or Alerts' card with its full words.
 export struct WarnRow { id: string, tag: string, title: string, line: string, phase: string, spoken: string, tone: color, on-tone: color, open: bool, text: string }
@@ -153,12 +154,13 @@ component Quiet inherits Text {
 export component WeatherWindow inherits PlentyWindow {
     title: "Plenty Weather";
     // Back: the lock, the menu or a dialog first, then the screen (Settings a page at a time), then Today
-    depth: root.lock-shown ? (root.lock-can-cancel ? 1 : 0)
+    depth: (PlentyJoin.open ? 1 : 0) + (root.lock-shown ? (root.lock-can-cancel ? 1 : 0)
         : (root.menu != 0 ? 1 : 0) + (root.dialog != 0 ? 1 : 0)
         + (root.screen == 0 && root.tab != 0 ? 1 : 0)
-        + (root.screen != 0 && root.screen != 2 && root.screen != 9 ? 1 : 0);
+        + (root.screen != 0 && root.screen != 2 && root.screen != 9 ? 1 : 0));
     go-back => {
-        if (root.lock-shown) { root.lock-cancel(); }
+        if (PlentyJoin.open) { PlentyJoin.tapped("back"); }
+        else if (root.lock-shown) { root.lock-cancel(); }
         else if (root.menu != 0) { root.menu = 0; }
         else if (root.dialog != 0) { root.dialog-back(); }
         else if (root.screen == 0 && root.tab != 0) { root.tab = 0; root.tab-chosen(0); }
@@ -168,9 +170,18 @@ export component WeatherWindow inherits PlentyWindow {
         else if (root.screen == 5) { root.screen = 1; }
         else if (root.screen == 6) { root.map-back(); }
         else if (root.screen == 7) { root.join-back(); }
-        else if (root.screen == 8) { root.screen = 2; }
+        else if (root.screen == 13) { root.screen = 1; }
+        else if (root.screen == 14) { root.screen = root.feedback-from; }
         else { root.screen = 0; }
     }
+    // Help (Plenty Core 0.33.0's HelpScreen) and Send feedback (FeedbackScreen): screens 13 and 14
+    in property <[HelpItem]> help-items;
+    in property <string> feedback-details;
+    in-out property <int> feedback-from: 1;
+    callback help-web();
+    callback feedback-send(bool, string, bool);
+    // the Radar's problem card: Try again
+    callback radar-retry();
     // 0 the main screen, 1 settings, 2 first open, 3 your places, 4 settings › places, 5 the bin, 6 pick on a map,
     // 7 joining, 8 use Plenty Connect?, 9 blocked for privacy
     in-out property <int> screen: 2;
@@ -384,8 +395,6 @@ export component WeatherWindow inherits PlentyWindow {
     callback fo-backup();
     callback fo-join();
     callback fo-link-pressed();
-    callback uc-yes();
-    callback uc-no();
 
     // ---- joining Plenty Connect
     in property <string> j-bar;
@@ -833,6 +842,12 @@ export component WeatherWindow inherits PlentyWindow {
                                 }
                                 if root.radar-status != "": Quiet { text: root.radar-status; accessible-live-region: polite; }
                                 if root.radar-problem != "": Text { text: root.radar-problem; color: PlentyTheme.text; wrap: word-wrap; }
+                                // Try again and the connection check under a problem (0.20.4's RadarPanel)
+                                if root.radar-problem != "": HorizontalLayout {
+                                    spacing: 8px;
+                                    Button { label: root.w-try-again; main: true; clicked => { root.radar-retry(); } }
+                                    Button { label: root.w-connection-check; clicked => { root.check-tapped(); } }
+                                }
                                 if root.radar-count > 0: Rectangle {
                                     background: PlentyTheme.card;
                                     border-radius: PlentyTheme.card-corner;
@@ -1082,21 +1097,6 @@ export component WeatherWindow inherits PlentyWindow {
         third-pressed => { root.fo-join(); }
         link-pressed => { root.fo-link-pressed(); }
     }
-    if root.screen == 8: FirstOpen {
-        icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/plenty-connect.svg");
-        show-icon: true;
-        title: root.fo-title;
-        body: root.fo-body;
-        tagline: root.fo-tagline;
-        main: root.fo-main;
-        second: root.fo-second;
-        card-title: root.fo-card-title;
-        card-lines: root.fo-card-lines;
-        steps: 1;
-        main-pressed => { root.uc-yes(); }
-        second-pressed => { root.uc-no(); }
-    }
-
     if root.screen == 7: JoinScreen {
         bar-title: root.j-bar;
         title: root.j-title;
@@ -1336,4 +1336,20 @@ export component WeatherWindow inherits PlentyWindow {
         fingerprint => { root.lock-fingerprint(); }
         cancel => { root.lock-cancel(); }
     }
+
+    if root.screen == 13: HelpScreen {
+        items: root.help-items;
+        go-back => { root.screen = 1; }
+        web => { root.help-web(); }
+        feedback => { root.feedback-from = 13; root.screen = 14; }
+    }
+    if root.screen == 14: FeedbackScreen {
+        details: root.feedback-details;
+        go-back => { root.screen = root.feedback-from; }
+        email(m, d) => { root.feedback-send(true, m, d); }
+        github(m, d) => { root.feedback-send(false, m, d); }
+    }
+
+    // Join Plenty Connect (Plenty Core 0.33.0's one flow), over everything
+    if PlentyJoin.open: JoinStart { }
 }

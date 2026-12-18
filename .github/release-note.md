@@ -11,4 +11,10 @@ Fixes and the missing pieces, on the same Plenty Core as every other Plenty app.
 - While the weather is on its way, the bar keeps moving until every service has answered.
 - Today's next 24 hours says when the times are the place's own (for example, "Hobart time") rather than your phone's.
 - **Privacy and security:** a rough location for the weather services (about a suburb, on to start), offline mode, a proxy or Tor, and What this app sent. About now says whether this copy of the app is Plenty Software's own build.
+- **Join Plenty Connect** is one page in every Plenty app: if Plenty Connect (or another Plenty app) is already joined on this phone, one tap uses it; otherwise scan the QR code or paste a join link. The camera is only asked for when you tap Scan.
+- **Help** is a page in the app now, with More help on the web, and **Send feedback** is a short form that goes from your own email app or GitHub account.
+- Add the Quick Settings tile asks Android to add the Radar tile (Android 13 and newer).
+- Import from Plenty Maps opens Plenty Maps when it's on the phone (otherwise its page).
+- The Radar's problem card has Try again and Connection check, as in 0.20.4.
+- A place shared to Weather before you've opened it is added once you tap Start fresh.
 - What's stored shows how much space Weather uses.

@@ -704,7 +704,7 @@ pub(crate) fn wire(win: &WeatherWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
                     "",
                     false,
                 );
-                win.set_confirm_other(w("w_get_plenty_maps").into());
+                win.set_confirm_other(w("wa_open_plenty_maps").into());
             }
         }
     });

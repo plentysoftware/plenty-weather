@@ -73,6 +73,14 @@
     "wa_left": "Left Plenty Connect",
     "wa_warnings_unreached": "Couldn't reach the Bureau of Meteorology",
     "wa_warnings_unreached_text": "Warnings couldn't be checked just now, so there may be some. Pull down to try again, or look on the Bureau's website.",
-    "wa_place_time": "%1$s time"
+    "wa_place_time": "%1$s time",
+    "wa_open_plenty_maps": "Open Plenty Maps",
+    "wa_tile_added": "The Radar tile is in Quick Settings.",
+    "wa_help_q_bom": "Where does the weather come from?",
+    "wa_help_a_bom": "In Australia, from the Bureau of Meteorology (forecasts, observations, warnings and the radar); everywhere, from Open-Meteo. Settings › Weather sources says which is used for what, and Going online lists every address Weather reaches.",
+    "wa_help_q_place": "How do I add a place?",
+    "wa_help_a_place": "Tap the place's name at the top, then Add a place: search for a town, suburb or postcode, use where you are, pick it on a map, or paste a map link. A place shared from Plenty Maps or a map app comes in too.",
+    "wa_help_q_alerts": "Why didn't I get a warning?",
+    "wa_help_a_alerts": "Weather checks every so often while the phone lets it (Settings › Notifications). Allow notifications, and in Permissions let Weather run in the background; Emergencies can come through Do Not Disturb if you allow it."
   }
 }

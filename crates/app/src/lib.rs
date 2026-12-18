@@ -43,6 +43,8 @@ pub use ui::*;
 plenty_ui::slint_glue!(WeatherWindow, app_icon);
 plenty_ui::colour_glue!(WeatherWindow, 6);
 plenty_ui::lock_glue!(WeatherWindow);
+// Join Plenty Connect, the one join flow (Plenty Core 0.33.0): `join_open`, `join_back`, `join_close`
+plenty_ui::join_glue!(WeatherWindow);
 
 #[cfg(target_os = "android")]
 mod android;
@@ -164,6 +166,57 @@ pub trait AppPhone: Phone {
     /// Is this app genuine? From how it's signed (None: the phone didn't say).
     fn genuine(&self) -> Option<bool> {
         None
+    }
+    /// The privacy round's switches applied (Plenty Core 0.33.0's `privacy_round::start` and `apply`): a proxy
+    /// that can't be used, in words.
+    fn privacy_apply(
+        &self,
+        _pieces: plenty_ui::privacy::Pieces,
+        shared: &plenty_ui::shared::Shared,
+    ) -> Option<String> {
+        plenty_sync::outside::set(shared.offline, &shared.proxy)
+            .err()
+            .map(|e| e.to_string())
+    }
+    /// The privacy round's part of Settings (`privacy_round::privacy`).
+    fn privacy_now(
+        &self,
+        pieces: plenty_ui::privacy::Pieces,
+        genuine: Option<bool>,
+        now: i64,
+        offset: i64,
+    ) -> plenty_ui::privacy::Privacy {
+        plenty_ui::privacy::Privacy {
+            pieces,
+            genuine,
+            sent: Vec::new(),
+            now: (now, offset),
+        }
+    }
+    /// What this app sent's Clear this list, answered by the privacy round: true when it was that.
+    fn privacy_action(&self, _id: &str) -> bool {
+        false
+    }
+    /// Join Plenty Connect's phone side (Plenty Core 0.33.0's `ShellJoin`). None off a phone.
+    fn join_host(
+        &self,
+        _syncs: Vec<String>,
+        _join: Box<dyn Fn(plenty_sync::link::JoinLink, bool) -> Result<(), String>>,
+    ) -> Option<Rc<dyn plenty_ui::join_start::Host>> {
+        None
+    }
+    /// Send feedback's details: the app's version, Android's and the phone's model.
+    fn feedback_details(&self) -> String {
+        String::new()
+    }
+    /// Asks Android to add the Radar tile: Some(true) added or there, Some(false) not, None can't ask (Android 12
+    /// and older: say how).
+    fn request_tile(&self, then: Box<dyn FnOnce(Option<bool>) + Send>) {
+        then(None)
+    }
+    /// Opens another app (Plenty Maps): true when it opened, false when its page was opened instead.
+    fn open_app(&self, _package: &str) -> bool {
+        false
     }
     /// Opened again while already open (a notification's button, the widget, a shortcut, the Radar tile, a place
     /// shared in, the app-settings button): where, or None when nothing new came in. Some(None): opened plainly.
@@ -393,6 +446,8 @@ pub(crate) struct Ui {
     pub mine_checked: bool,
     /// Is this app genuine? (About), asked once at the start.
     pub genuine: Option<bool>,
+    /// A place shared in before first open, added after Start fresh.
+    pub pending_place: Option<String>,
     pub check: Vec<weather::check::Outcome>,
     pub ss_back: i32,
     pub join_link: Option<plenty_sync::link::JoinLink>,
@@ -442,19 +497,9 @@ impl Ui {
         }
     }
 
-    /// The privacy round's pieces Weather turns on, Is this app genuine? and What this app sent.
+    /// The privacy round's pieces Weather turns on, Is this app genuine? and What this app sent (Plenty Core
+    /// 0.33.0's `privacy_round`).
     pub fn privacy(&self, phone: &dyn AppPhone) -> plenty_ui::privacy::Privacy {
-        let sent = phone
-            .files()
-            .map(|f| plenty_privacy::sent::SentLog::load(&f.join(SENT_FILE)).summary())
-            .unwrap_or_default()
-            .into_iter()
-            .map(|x| plenty_ui::privacy::SentLine {
-                host: x.host,
-                times: x.times,
-                last: x.last,
-            })
-            .collect();
         let now = now_ms();
         let offset = jiff::Timestamp::from_millisecond(now)
             .map(|t| {
@@ -463,34 +508,18 @@ impl Ui {
                     .unwrap_or(0)
             })
             .unwrap_or(0);
-        plenty_ui::privacy::Privacy {
-            pieces: weather_logic::pages::pieces(),
-            genuine: self.genuine,
-            sent,
-            now: (now, offset),
-        }
+        phone.privacy_now(weather_logic::pages::pieces(), self.genuine, now, offset)
     }
 }
 
-/// What this app sent's list, in the app's files folder (never synced or sent).
-pub(crate) const SENT_FILE: &str = "privacy-sent.json";
-
-/// Offline mode and the proxy from the settings, and What this app sent's recorder (at the start, when they change,
-/// and before a job run without the app open). A proxy that can't be used is refused and its problem given back.
+/// Offline mode, the proxy and What this app sent from the settings (Plenty Core 0.33.0's `privacy_round` on a
+/// phone), at the start, when they change and before a job run without the app open. A proxy that can't be used is
+/// refused and its problem given back.
 pub(crate) fn apply_outside(
+    phone: &dyn AppPhone,
     shared: &plenty_ui::shared::Shared,
-    files: Option<&std::path::Path>,
 ) -> Option<String> {
-    let problem = plenty_sync::outside::set(shared.offline, &shared.proxy)
-        .err()
-        .map(|e| e.to_string());
-    let path = files.map(|f| f.join(SENT_FILE));
-    plenty_sync::outside::set_recorder(path.map(|p| {
-        Box::new(move |address: &str| {
-            let _ = plenty_privacy::sent::record_in(&p, address, now_ms());
-        }) as Box<dyn Fn(&str) + Send + Sync>
-    }));
-    problem
+    phone.privacy_apply(weather_logic::pages::pieces(), shared)
 }
 
 pub(crate) fn now_ms() -> i64 {
@@ -795,7 +824,7 @@ pub fn run(win: &WeatherWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Strin
     }
     phone.set_shortcuts(&weather_logic::widgets::shortcuts());
     let first = !kept::lock(&k).own.welcomed;
-    let _ = apply_outside(&kept::lock(&k).shared, phone.files().as_deref());
+    let _ = apply_outside(phone.as_ref(), &kept::lock(&k).shared);
     let st = Rc::new(RefCell::new(Ui {
         k: k.clone(),
         nav: Nav::default(),
@@ -830,6 +859,7 @@ pub fn run(win: &WeatherWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Strin
         sync_now: SyncNow::Idle,
         welcome: None,
         genuine: phone.genuine(),
+        pending_place: None,
     }));
     OPEN.with(|o| *o.borrow_mut() = Some((st.clone(), phone.clone())));
     {
@@ -851,16 +881,8 @@ pub fn run(win: &WeatherWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Strin
     }
     settings::first_open_words(win);
     if first {
-        let here = phone
-            .joined_here()
-            .filter(|_| !phone.client().is_some_and(|c| c.is_joined()));
-        if let Some((pkg, status)) = here {
-            settings::use_connect_words(win, &pkg, &status);
-            st.borrow_mut().welcome = Some((pkg, status));
-            win.set_screen(8);
-        } else {
-            win.set_screen(2);
-        }
+        // Use Plenty Connect? when another Plenty app here is joined is Plenty Core's join flow (0.33.0)
+        win.set_screen(2);
     } else {
         win.set_screen(0);
         let mut s = st.borrow_mut();
@@ -869,7 +891,10 @@ pub fn run(win: &WeatherWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Strin
         places::check_mine(win, &mut s, phone.as_ref());
     }
     wire(win, &st, &phone);
-    if !first {
+    if first {
+        // a place shared to Weather before first open is added once Start fresh is tapped (0.20.4 added it at once)
+        st.borrow_mut().pending_place = phone.shared_in();
+    } else {
         let shared = phone.shared_in();
         let mut s = st.borrow_mut();
         if let Some(place) = opened_at.as_deref() {
