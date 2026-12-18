@@ -1,28 +1,15 @@
 # household-rust: success
 
-- commit: 6fcf88cfc42b5ac31b2500c50a3df4e906799bce
+- commit: b570cf7bf1c7f22e9b70249d21f69c3358ffe8da
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50251606907
-- time: 2026-12-18T08:21:41Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50394636066
+- time: 2026-12-18T22:21:35Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:28 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:28 'static field PROTOCOL_GOOGLE_TALK: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:28 'static field PROTOCOL_QQ: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -86,7 +73,7 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-conn
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797581319435.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797631646207.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -96,7 +83,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 26s
+BUILD SUCCESSFUL in 1m 38s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.weather.debug before its first start (run-as)
@@ -110,24 +97,37 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 ## light
 
 - Settings > Plenty Connect: opened a new screen
-- Settings > Plenty Connect > Sync now: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: **nothing happened**
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: opened a new screen
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Brisbane. Switch place: opened a new screen
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Settings: opened a new screen
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > From your old phone (place): opened a new screen
+- Settings > Plenty Connect > Join Plenty Connect: opened a new screen
+- Settings > Plenty Connect > Join Plenty Connect > Scan the QR code: opened a dialog
+- Settings > Plenty Connect > Join Plenty Connect > Paste: changed something on the page
+- Settings > Plenty Connect > Join Plenty Connect > Join: changed something on the page
+- Settings > Other ways to sync: opened a new screen
+- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
+- Settings > Other ways to sync > Sync with another device, Off > Pair a device: opened a new screen
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
+- Settings > Other ways to sync > Sync through a folder, Off > Choose folder, None: opened another app (com.google.android.documentsui)
+- Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, Not locked: changed something on the page
+- Settings > Your data: opened a new screen
+- Settings > Your data > Choose what to export: changed something on the page
+- Settings > Your data > Choose what to import: changed something on the page
+- Settings > Your data > Transfer between devices: changed something on the page
+- Settings > Your data > What's stored: changed something on the page
+- Settings > Backups: opened a new screen
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+- Settings > Backups > How often, Off: changed something on the page
+- Settings > Backups > Keep, The newest 7: changed something on the page
+- Settings > Backups > Password for backups: changed something on the page
+- Settings > Backups > Back up now, Never: **nothing happened**
+- Settings > Backups > Restore from a backup: opened another app (com.google.android.documentsui)
+- Settings > Recycle bin: opened a new screen
+- Settings > Recycle bin > Use the recycle bin: changed something on the page
+- Settings > Places: opened a new screen
+- Settings > Places > Use my location: changed something on the page
+- Settings > Places > Mendocino County. Switch place: opened a new screen
+- Settings > Places > Mendocino County. Switch place > Mendocino County, My location · follows the phone, 60°, showing: opened a new screen
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:Qqe5yKpf4mTIt7pxX9WQPPqMG94kxULPDYYN5eYYl9CZKTu_9w", "dev_uPcCy4Et.", "removed", null], ["s1:_pBpNy4ejxBBRavUgkr01kjKVPtksRXBsXQqJWrKK2uH16wjSAo", "dev_F9_AbHxu.", "on", null], ["s1:o4rYqFPqPZ06VB-SERy3FefH7uTmBc_zRvPiwIXwK-FO4PMgfhCPWoV4-l9Uqd-IfGbB0bSe", "dev_6NTeDUFy.", "on", null]], "records": {"weather": {"per_fgRx8SFU.": 2}}}
-- screenshots allowed in org.plentysoftware.weather.debug before its first start (run-as)
-- uninstalled and installed again: {"devices": [["s1:Qqe5yKpf4mTIt7pxX9WQPPqMG94kxULPDYYN5eYYl9CZKTu_9w", "dev_uPcCy4Et.", "removed", null], ["s1:_pBpNy4ejxBBRavUgkr01kjKVPtksRXBsXQqJWrKK2uH16wjSAo", "dev_F9_AbHxu.", "on", null], ["s1:o4rYqFPqPZ06VB-SERy3FefH7uTmBc_zRvPiwIXwK-FO4PMgfhCPWoV4-l9Uqd-IfGbB0bSe", "dev_6NTeDUFy.", "on", null]], "records": {"weather": {"per_fgRx8SFU.": 2}}}
-3 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:xXWmwTudGTTsjo8uxCUlYgSJdzqA9GZPEmC4UU5psyT8Ld_Zyw", "dev_hQ5buwGV.", "removed", null], ["s1:KOfCJQhhgtd1LgA1KkxxGh0T_amLYb8xd6HEbZmpSXJQ8M8chxE", "dev_wrHWwYyC.", "on", null]], "records": {"weather": {"per_jbSNVd8N.": 2}}}
+2 problems
 ```

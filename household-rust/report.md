@@ -2,9 +2,8 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes**
-- Reinstall: the new install didn't get a device of its own (it would write over the old install's things)
-- Leave and join again: the app wasn't joined to Plenty Connect after the reinstall (its Plenty Connect page offers to join)
+- Nothing happened after tapping **Settings > Backups > Back up now, Never**
+- Fresh install after Plenty Connect was joined: the app didn't join through Use Plenty Connect?
 - screenshots allowed in org.plentysoftware.weather.debug before its first start (run-as)
 
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -30,112 +29,159 @@ light: main screen
 ![light: tab Today](shots/003-light-tab-today.png)  
 light: tab Today
 
-![light: tab Week](shots/004-light-tab-week.png)  
+![light: tab Hourly](shots/004-light-tab-hourly.png)  
+light: tab Hourly
+
+![light: tab Week](shots/005-light-tab-week.png)  
 light: tab Week
 
-![light: tab Radar](shots/005-light-tab-radar.png)  
+![light: tab Radar](shots/006-light-tab-radar.png)  
 light: tab Radar
 
-![light: tab Alerts](shots/006-light-tab-alerts.png)  
+![light: tab Alerts](shots/007-light-tab-alerts.png)  
 light: tab Alerts
 
-![light: top bar From your old phone (place). Switch place](shots/007-light-top-bar-from-your-old-phone-place-switch-place.png)  
-light: top bar From your old phone (place). Switch place
-
-![light: top bar From your old phone (place), showing](shots/008-light-top-bar-from-your-old-phone-place-showing.png)  
-light: top bar From your old phone (place), showing
-
-![light: top bar Brisbane](shots/009-light-top-bar-brisbane.png)  
-light: top bar Brisbane
-
-![light: settings](shots/010-light-settings.png)  
+![light: settings](shots/008-light-settings.png)  
 light: settings
 
-![Settings > Plenty Connect](shots/011-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/009-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-- Settings > Plenty Connect > Sync now: changed something on the page
+![Settings > Plenty Connect > Join Plenty Connect](shots/010-settings-plenty-connect-join-plenty-connect.png)  
+Settings > Plenty Connect > Join Plenty Connect
 
-![Settings > Plenty Connect > Sync now (changed)](shots/012-settings-plenty-connect-sync-now-changed.png)  
-Settings > Plenty Connect > Sync now (changed)
+- Settings > Plenty Connect > Join Plenty Connect: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/013-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes
+![Settings > Plenty Connect > Join Plenty Connect > Scan the QR code](shots/011-settings-plenty-connect-join-plenty-connect-scan-the-qr-code.png)  
+Settings > Plenty Connect > Join Plenty Connect > Scan the QR code
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
+- Settings > Plenty Connect > Join Plenty Connect > Scan the QR code: opened a dialog
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: **nothing happened**
+- Settings > Plenty Connect > Join Plenty Connect > Paste: changed something on the page
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
+![Settings > Plenty Connect > Join Plenty Connect > Paste (changed)](shots/012-settings-plenty-connect-join-plenty-connect-paste-changed.png)  
+Settings > Plenty Connect > Join Plenty Connect > Paste (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)](shots/014-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)
+- Settings > Plenty Connect > Join Plenty Connect > Join: changed something on the page
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
+![Settings > Plenty Connect > Join Plenty Connect > Join (changed)](shots/013-settings-plenty-connect-join-plenty-connect-join-changed.png)  
+Settings > Plenty Connect > Join Plenty Connect > Join (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)](shots/015-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)
+![Settings > Other ways to sync](shots/014-settings-other-ways-to-sync.png)  
+Settings > Other ways to sync
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
+- Settings > Other ways to sync: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)](shots/016-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)
+![Settings > Other ways to sync > Sync with another device, Off](shots/015-settings-other-ways-to-sync-sync-with-another-device-off.png)  
+Settings > Other ways to sync > Sync with another device, Off
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
+- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)](shots/017-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)
+![Settings > Other ways to sync > Sync with another device, Off > Pair a device](shots/016-settings-other-ways-to-sync-sync-with-another-device-off-pai.png)  
+Settings > Other ways to sync > Sync with another device, Off > Pair a device
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
+- Settings > Other ways to sync > Sync with another device, Off > Pair a device: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)](shots/018-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)
+![Settings > Other ways to sync > Sync through a folder, Off](shots/017-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
+Settings > Other ways to sync > Sync through a folder, Off
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)](shots/019-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)
+- Settings > Other ways to sync > Sync through a folder, Off > Choose folder, None: opened another app (com.google.android.documentsui)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel](shots/020-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel
+- Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, Not locked: changed something on the page
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: opened a new screen
+![Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, Not locked (changed)](shots/018-settings-other-ways-to-sync-sync-through-a-folder-off-lock-t.png)  
+Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, Not locked (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Brisbane. Switch place](shots/021-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Brisbane. Switch place
+![Settings > Your data](shots/019-settings-your-data.png)  
+Settings > Your data
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Brisbane. Switch place: opened a new screen
+- Settings > Your data: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Settings](shots/022-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Settings
+- Settings > Your data > Choose what to export: changed something on the page
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Settings: opened a new screen
+![Settings > Your data > Choose what to export (changed)](shots/020-settings-your-data-choose-what-to-export-changed.png)  
+Settings > Your data > Choose what to export (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > From your old phone (place)](shots/023-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > From your old phone (place)
+- Settings > Your data > Choose what to import: changed something on the page
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > From your old phone (place): opened a new screen
+![Settings > Your data > Choose what to import (changed)](shots/021-settings-your-data-choose-what-to-import-changed.png)  
+Settings > Your data > Choose what to import (changed)
+
+- Settings > Your data > Transfer between devices: changed something on the page
+
+![Settings > Your data > Transfer between devices (changed)](shots/022-settings-your-data-transfer-between-devices-changed.png)  
+Settings > Your data > Transfer between devices (changed)
+
+- Settings > Your data > What's stored: changed something on the page
+
+![Settings > Your data > What's stored (changed)](shots/023-settings-your-data-what-s-stored-changed.png)  
+Settings > Your data > What's stored (changed)
+
+![Settings > Backups](shots/024-settings-backups.png)  
+Settings > Backups
+
+- Settings > Backups: opened a new screen
+
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+
+- Settings > Backups > How often, Off: changed something on the page
+
+![Settings > Backups > How often, Off (changed)](shots/025-settings-backups-how-often-off-changed.png)  
+Settings > Backups > How often, Off (changed)
+
+- Settings > Backups > Keep, The newest 7: changed something on the page
+
+![Settings > Backups > Keep, The newest 7 (changed)](shots/026-settings-backups-keep-the-newest-7-changed.png)  
+Settings > Backups > Keep, The newest 7 (changed)
+
+- Settings > Backups > Password for backups: changed something on the page
+
+![Settings > Backups > Password for backups (changed)](shots/027-settings-backups-password-for-backups-changed.png)  
+Settings > Backups > Password for backups (changed)
+
+- Settings > Backups > Back up now, Never: **nothing happened**
+
+- Settings > Backups > Restore from a backup: opened another app (com.google.android.documentsui)
+
+![Settings > Recycle bin](shots/028-settings-recycle-bin.png)  
+Settings > Recycle bin
+
+- Settings > Recycle bin: opened a new screen
+
+- Settings > Recycle bin > Use the recycle bin: changed something on the page
+
+![Settings > Recycle bin > Use the recycle bin (changed)](shots/029-settings-recycle-bin-use-the-recycle-bin-changed.png)  
+Settings > Recycle bin > Use the recycle bin (changed)
+
+![Settings > Places](shots/030-settings-places.png)  
+Settings > Places
+
+- Settings > Places: opened a new screen
+
+- Settings > Places > Use my location: changed something on the page
+
+![Settings > Places > Use my location (changed)](shots/031-settings-places-use-my-location-changed.png)  
+Settings > Places > Use my location (changed)
+
+![Settings > Places > Mendocino County. Switch place](shots/032-settings-places-mendocino-county-switch-place.png)  
+Settings > Places > Mendocino County. Switch place
+
+- Settings > Places > Mendocino County. Switch place: opened a new screen
+
+![Settings > Places > Mendocino County. Switch place > Mendocino County, My location · follows the phone, 60°, showing](shots/033-settings-places-mendocino-county-switch-place-mendocino-coun.png)  
+Settings > Places > Mendocino County. Switch place > Mendocino County, My location · follows the phone, 60°, showing
+
+- Settings > Places > Mendocino County. Switch place > Mendocino County, My location · follows the phone, 60°, showing: opened a new screen
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:Qqe5yKpf4mTIt7pxX9WQPPqMG94kxULPDYYN5eYYl9CZKTu_9w", "dev_uPcCy4Et.", "removed", null], ["s1:_pBpNy4ejxBBRavUgkr01kjKVPtksRXBsXQqJWrKK2uH16wjSAo", "dev_F9_AbHxu.", "on", null], ["s1:o4rYqFPqPZ06VB-SERy3FefH7uTmBc_zRvPiwIXwK-FO4PMgfhCPWoV4-l9Uqd-IfGbB0bSe", "dev_6NTeDUFy.", "on", null]], "records": {"weather": {"per_fgRx8SFU.": 2}}}
-
-- screenshots allowed in org.plentysoftware.weather.debug before its first start (run-as)
-
-- uninstalled and installed again: {"devices": [["s1:Qqe5yKpf4mTIt7pxX9WQPPqMG94kxULPDYYN5eYYl9CZKTu_9w", "dev_uPcCy4Et.", "removed", null], ["s1:_pBpNy4ejxBBRavUgkr01kjKVPtksRXBsXQqJWrKK2uH16wjSAo", "dev_F9_AbHxu.", "on", null], ["s1:o4rYqFPqPZ06VB-SERy3FefH7uTmBc_zRvPiwIXwK-FO4PMgfhCPWoV4-l9Uqd-IfGbB0bSe", "dev_6NTeDUFy.", "on", null]], "records": {"weather": {"per_fgRx8SFU.": 2}}}
-
-![reinstalled: main screen](shots/024-reinstalled-main-screen.png)  
-reinstalled: main screen
-
-![Plenty Connect page](shots/025-plenty-connect-page.png)  
-Plenty Connect page
-
-![Plenty Connect page: no Disconnect this app](shots/026-plenty-connect-page-no-disconnect-this-app.png)  
-Plenty Connect page: no Disconnect this app
+- first install, after the Plenty Connect app: {"devices": [["s1:xXWmwTudGTTsjo8uxCUlYgSJdzqA9GZPEmC4UU5psyT8Ld_Zyw", "dev_hQ5buwGV.", "removed", null], ["s1:KOfCJQhhgtd1LgA1KkxxGh0T_amLYb8xd6HEbZmpSXJQ8M8chxE", "dev_wrHWwYyC.", "on", null]], "records": {"weather": {"per_jbSNVd8N.": 2}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -153,5 +199,5 @@ Plenty Connect page: no Disconnect this app
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-mI9gF2
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-k4cLPw
 ```
