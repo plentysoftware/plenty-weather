@@ -210,6 +210,15 @@ pub(crate) fn add(win: &WeatherWindow, st: &mut Ui, phone: &dyn AppPhone, p: Pla
     st.failed = None;
     st.results.clear();
     win.set_place_search(SharedString::new());
+    // added from Settings › Places' Pick on a map: back to that list, where it now is (Back from the main screen
+    // after it closed the app; Screens, 18 Dec 2026)
+    if win.get_screen() == 6 && st.map_from == 4 {
+        st.map = None;
+        show_places(win, st, phone);
+        say(win, Some(said));
+        phone.widgets_changed();
+        return;
+    }
     st.tab = 0;
     win.set_screen(0);
     crate::tabs::refresh(win, st, phone, false);
@@ -574,6 +583,8 @@ pub(crate) fn open_map(win: &WeatherWindow, st: &mut Ui, phone: &dyn AppPhone) {
     win.set_map_name(SharedString::new());
     win.set_map_line(w("w_tap_map_first").into());
     win.set_map_problem(SharedString::new());
+    // where Back and Add go after: Settings › Places when it was opened there
+    st.map_from = win.get_screen();
     win.set_screen(6);
     show_map(win, st, phone);
 }
@@ -739,6 +750,10 @@ pub(crate) fn wire(win: &WeatherWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn App
     on!(win, st, phone, on_map_back, || {
         let mut s = st.borrow_mut();
         s.map = None;
+        if s.map_from == 4 {
+            show_places(&win, &mut s, phone.as_ref());
+            return;
+        }
         win.set_screen(win.get_places_from().max(0));
         if win.get_screen() == 6 {
             win.set_screen(0);

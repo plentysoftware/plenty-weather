@@ -448,6 +448,8 @@ pub(crate) struct Ui {
     pub genuine: Option<bool>,
     /// A place shared in before first open, added after Start fresh.
     pub pending_place: Option<String>,
+    /// The screen Pick on a map was opened from (4: Settings › Places).
+    pub map_from: i32,
     pub check: Vec<weather::check::Outcome>,
     pub ss_back: i32,
     pub join_link: Option<plenty_sync::link::JoinLink>,
@@ -860,6 +862,7 @@ pub fn run(win: &WeatherWindow, phone: Rc<dyn AppPhone>, opened_at: Option<Strin
         welcome: None,
         genuine: phone.genuine(),
         pending_place: None,
+        map_from: 0,
     }));
     OPEN.with(|o| *o.borrow_mut() = Some((st.clone(), phone.clone())));
     {

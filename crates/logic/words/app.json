@@ -81,6 +81,9 @@
     "wa_help_q_place": "How do I add a place?",
     "wa_help_a_place": "Tap the place's name at the top, then Add a place: search for a town, suburb or postcode, use where you are, pick it on a map, or paste a map link. A place shared from Plenty Maps or a map app comes in too.",
     "wa_help_q_alerts": "Why didn't I get a warning?",
-    "wa_help_a_alerts": "Weather checks every so often while the phone lets it (Settings › Notifications). Allow notifications, and in Permissions let Weather run in the background; Emergencies can come through Do Not Disturb if you allow it."
+    "wa_help_a_alerts": "Weather checks every so often while the phone lets it (Settings › Notifications). Allow notifications, and in Permissions let Weather run in the background; Emergencies can come through Do Not Disturb if you allow it.",
+    "wa_dnd_title": "Let emergencies through Do Not Disturb?",
+    "wa_dnd_text": "Android asks you to allow Plenty Weather in its Do Not Disturb settings. Only the Bureau's most urgent warnings use it.",
+    "wa_dnd_open": "Open the settings"
   }
 }
