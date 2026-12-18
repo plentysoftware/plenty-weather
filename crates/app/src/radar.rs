@@ -222,6 +222,12 @@ fn tick(weak: slint::Weak<WeatherWindow>, run: u32, delay: Duration) {
 }
 
 pub(crate) fn wire(win: &WeatherWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
+    // the problem card's Try again: the radar fetched afresh
+    on!(win, st, phone, on_radar_retry, || {
+        let mut s = st.borrow_mut();
+        s.radar.key = None;
+        show(&win, &mut s, phone.as_ref());
+    });
     on!(win, st, phone, on_radar_play, || {
         let mut s = st.borrow_mut();
         s.radar.run = s.radar.run.wrapping_add(1);
