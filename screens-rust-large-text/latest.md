@@ -1,24 +1,37 @@
 # screens-rust-large-text: failure
 
-- commit: b570cf7bf1c7f22e9b70249d21f69c3358ffe8da
+- commit: f731427df246f0c69e7704ed8b4673721a13ec7d
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50374106312
-- time: 2026-12-18T21:14:40Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50395002673
+- time: 2026-12-18T23:13:54Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: large-text: Settings › Backups › How often, Off
+walk: large-text: Settings › Backups › Keep, The newest 7
+walk: large-text: Settings › Backups › Password for backups
+walk: large-text: Settings › Backups › Back up now, Never
+walk: large-text: Settings › Backups › Restore from a backup
+walk: large-text: Settings › Recycle bin
+walk: large-text: Settings › Recycle bin › Use the recycle bin
+walk: large-text: Settings › Recycle bin › Cancel
+walk: large-text: Settings › Places
+walk: large-text: Settings › Places › More for Bohle Plains
+walk: large-text: Settings › Places › Share with someone
+walk: large-text: Settings › Places › More for Cairns
+walk: large-text: Settings › Places › Move up
+walk: large-text: Settings › Places › More for London
+walk: large-text: Settings › Places › Move down
 walk: large-text: Settings › Places › Use my location
 walk: large-text: Settings › Places › Pick on a map
 walk: large-text: Settings › Places › Pick on a map › Map. Tap to drop the pin
 walk: large-text: Settings › Places › Pick on a map › Zoom in
 walk: large-text: Settings › Places › Pick on a map › Zoom out
 walk: large-text: Settings › Places › Pick on a map › Add
-PROBLEM: large-text: Settings › Places › Pick on a map › Add: the walk lost its place: the app went away (closed, or another app came in front) (picture 043.png)
-RECOVERED: large-text: back on Settings › Places › Pick on a map, Add skipped, carrying on
-PROBLEM: large-text: Settings › Places: the walk lost its place: the app went away (closed, or another app came in front) (picture 044.png)
+PROBLEM: large-text: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 041.png)
 RECOVERED: large-text: back on Settings, Places skipped, carrying on
 walk: large-text: Settings › Weather sources
 walk: large-text: Settings › Weather units
@@ -50,8 +63,7 @@ walk: large-text: Settings › Connection check
 walk: large-text: Settings › Notifications
 walk: large-text: Settings › Notifications › Weather warnings
 walk: large-text: Settings › Notifications › Emergencies get through Do Not Disturb
-PROBLEM: large-text: Settings › Notifications › Emergencies get through Do Not Disturb: the app went away (closed, or another app came in front) (picture 074.png)
-RECOVERED: large-text: back on Settings › Notifications, Emergencies get through Do Not Disturb skipped, carrying on
+walk: large-text: Settings › Notifications › Cancel
 walk: large-text: Settings › Notifications › Which places, All my places
 walk: large-text: Settings › Notifications › Check every, 30 minutes
 walk: large-text: Settings › Notifications › Rain starting soon
@@ -61,8 +73,6 @@ walk: large-text: Settings › Permissions
 walk: large-text: Settings › Permissions › Notifications, Allowed. For BOM warnings, rain starting soon and the morning forecast (pick which in Notification settings).
 walk: large-text: Settings › Permissions › Through Do Not Disturb, Not allowed. Lets emergency warnings (cyclones, the most serious storms) sound even when Do Not Disturb is on. Only if you turn on "Emergencies get through Do Not Disturb" in Notification settings.
 walk: large-text: Settings › Permissions › Battery, Not allowed. Lets Android run Weather's warning checks and widget updates on time. Without it, Android may hold them back to save battery, so a warning can come late.
-walk: large-text: Settings › Permissions › Internet, Allowed. To ask BOM and Open-Meteo for the weather, and your Plenty Connect server for your places if you use one. Android gives every app this one: it can't be turned off.
-walk: large-text: Settings › Permissions › App permissions
 walk: large-text: Settings › Make it yours
 walk: large-text: Settings › Make it yours › Widgets. 0 on your home screen
 walk: large-text: Settings › Make it yours › Widgets. 0 on your home screen › Add a widget
@@ -109,14 +119,6 @@ walk: large-text: Settings › Privacy and security › Rough location for outsi
 walk: large-text: Settings › Privacy and security › What this app sent. 7 addresses this month
 walk: large-text: Settings › Privacy and security › Share today's forecast
 walk: large-text: Settings › Help
-walk: large-text: Settings › Help › Where does the weather come from?
-walk: large-text: Settings › Help › How do I add a place?
-walk: large-text: Settings › Help › Why didn't I get a warning?
-walk: large-text: Settings › Help › Is it really free? What's the catch?
-walk: large-text: Settings › Help › Do I need a server or an account?
-walk: large-text: Settings › Help › How do I keep my things safe?
-walk: large-text: Settings › Help › How do I get updates?
-walk: large-text: Settings › Help › More help on the web
 walk: large-text: Settings › About
 walk: large-text: Settings › About › App version, 0.22.0
 walk: large-text: Settings › About › Core version, 0.33.0
@@ -125,9 +127,7 @@ walk: large-text: Settings › About › What's new
 walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: large-text: Settings › About › Privacy
 walk: large-text: Settings › Plenty Software
-123 screenshots, 3 problems: out/report.md
-Every problem found (3, each printed as PROBLEM when found):
-  1. large-text: Settings › Places › Pick on a map › Add: the walk lost its place: the app went away (closed, or another app came in front) (picture 043.png)
-  2. large-text: Settings › Places: the walk lost its place: the app went away (closed, or another app came in front) (picture 044.png)
-  3. large-text: Settings › Notifications › Emergencies get through Do Not Disturb: the app went away (closed, or another app came in front) (picture 074.png)
+118 screenshots, 1 problems: out/report.md
+Every problem found (1, each printed as PROBLEM when found):
+  1. large-text: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 041.png)
 ```
