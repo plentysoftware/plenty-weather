@@ -1,133 +1,133 @@
 # screens-rust-tablet: failure
 
-- commit: 6fcf88cfc42b5ac31b2500c50a3df4e906799bce
+- commit: f731427df246f0c69e7704ed8b4673721a13ec7d
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50247179860
-- time: 2026-12-18T08:10:32Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50395002673
+- time: 2026-12-18T22:53:22Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-warning: plenty-weather@0.22.0:     --> /home/runner/work/plenty-weather/plenty-weather/crates/app/ui/weather.slint:602:51
-warning: plenty-weather@0.22.0:      |
-warning: plenty-weather@0.22.0:  602 |                     changed shown-tab => { scroll.viewport-y = 0px; }
-warning: plenty-weather@0.22.0:      |                                                   ^^^^^^^^^^
-    Finished `release` profile [optimized] target(s) in 1m 54s
-     Copying libraries to /home/runner/work/plenty-weather/plenty-weather/crates/app/jniLibs
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources
-> Task :shell:generateDebugResources
-> Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
-> Task :app:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :shell:parseDebugLocalResources
-> Task :app:parseDebugLocalResources
-> Task :shell:mergeDebugAssets
-> Task :shell:generateDebugRFile
-> Task :app:generateDebugRFile
-> Task :shell:compileDebugKotlin NO-SOURCE
-
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:mergeDebugAssets
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugAssets
-> Task :app:generateDebugGlobalSynthetics
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :shell:writeDebugAarMetadata
-> Task :app:mapDebugSourceSetPaths
-> Task :app:checkDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-> Task :app:mergeDebugResources
-> Task :shell:mapDebugSourceSetPaths
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-weather/plenty-weather/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
-
-> Task :shell:compileDebugLibraryResources
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-weather/plenty-weather/android/app/src/main/AndroidManifest.xml:20:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-
-> Task :app:mergeLibDexDebug
-> Task :app:processDebugManifest
-> Task :app:mergeDebugJniLibFolders
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :app:processDebugManifestForPackage
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:mergeDebugNativeLibs
-> Task :app:processDebugResources
-> Task :app:mergeExtDexDebug
-> Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :shell:checkDebugAarMetadata
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_weather.so. Run with --info option to learn more.
-
-> Task :shell:extractDebugAnnotations
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
-There are no .so files available to package in the APK for arm64-v8a.
-
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797579702379.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 55s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-39 screenshots, 1 problems: out/report.md
+walk: tablet: Settings › Places › More for Cairns
+walk: tablet: Settings › Places › More for London
+walk: tablet: Settings › Places › Use my location
+walk: tablet: Settings › Places › Pick on a map
+walk: tablet: Settings › Places › Pick on a map › Map. Tap to drop the pin
+walk: tablet: Settings › Places › Pick on a map › Zoom in
+walk: tablet: Settings › Places › Pick on a map › Zoom out
+walk: tablet: Settings › Places › Pick on a map › Add
+PROBLEM: tablet: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 038.png)
+RECOVERED: tablet: back on Settings, Places skipped, carrying on
+walk: tablet: Settings › Weather sources
+walk: tablet: Settings › Weather sources › Forecast and written outlook, BOM
+walk: tablet: Settings › Weather sources › Hourly and 14 days, Best match
+walk: tablet: Settings › Weather sources › Current conditions, Nearest BOM station
+walk: tablet: Settings › Weather sources › Rain radar, BOM
+walk: tablet: Settings › Weather sources › Warnings, BOM
+walk: tablet: Settings › Weather sources › Air quality and pollen, Open-Meteo
+walk: tablet: Settings › Weather sources › How to reach Open-Meteo, Free service
+walk: tablet: Settings › Weather units
+walk: tablet: Settings › Weather units › Wind, From Format: km/h
+walk: tablet: Settings › Weather units › Pressure, From Format: hPa
+walk: tablet: Settings › Weather units › Format
+walk: tablet: Settings › Weather units › Format › Units, Region default: Metric
+walk: tablet: Settings › Weather units › Format › Temperature, Region default: Celsius (°C)
+walk: tablet: Settings › Weather units › Format › Currency, Region default: AUD
+walk: tablet: Settings › Weather units › Format › Thousands marks, $1,234.00
+walk: tablet: Settings › Weather units › Format › Energy, Region default: Kilojoules (kJ)
+walk: tablet: Settings › Weather units › Format › Date format, Region default: 18/12/2026
+walk: tablet: Settings › Weather units › Format › Time format, Region default: 12-hour
+walk: tablet: Settings › Weather units › Format › First day of the week, Region default: Monday
+walk: tablet: Settings › Today screen
+walk: tablet: Settings › Today screen › Wind
+walk: tablet: Settings › Today screen › Rain
+walk: tablet: Settings › Today screen › Air quality
+walk: tablet: Settings › Today screen › Humidity
+walk: tablet: Settings › Today screen › UV index
+walk: tablet: Settings › Today screen › Visibility
+walk: tablet: Settings › Today screen › Pressure
+walk: tablet: Settings › Today screen › Feels like
+walk: tablet: Settings › Today screen › Sunrise and sunset
+walk: tablet: Settings › Today screen › Moon
+walk: tablet: Settings › Today screen › Fire danger
+walk: tablet: Settings › Today screen › Pollen
+walk: tablet: Settings › Connection check
+walk: tablet: Settings › Notifications
+walk: tablet: Settings › Permissions
+walk: tablet: Settings › Permissions › Notifications, Allowed. For BOM warnings, rain starting soon and the morning forecast (pick which in Notification settings).
+walk: tablet: Settings › Permissions › Through Do Not Disturb, Not allowed. Lets emergency warnings (cyclones, the most serious storms) sound even when Do Not Disturb is on. Only if you turn on "Emergencies get through Do Not Disturb" in Notification settings.
+walk: tablet: Settings › Permissions › Battery, Not allowed. Lets Android run Weather's warning checks and widget updates on time. Without it, Android may hold them back to save battery, so a warning can come late.
+walk: tablet: Settings › Permissions › Internet, Allowed. To ask BOM and Open-Meteo for the weather, and your Plenty Connect server for your places if you use one. Android gives every app this one: it can't be turned off.
+walk: tablet: Settings › Permissions › App permissions
+walk: tablet: Settings › Make it yours
+walk: tablet: Settings › Make it yours › Widgets. 0 on your home screen
+walk: tablet: Settings › Make it yours › Widgets. 0 on your home screen › Add a widget
+walk: tablet: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets, Every hour
+walk: tablet: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets now
+walk: tablet: Settings › Make it yours › Add the Quick Settings tile
+walk: tablet: Settings › Make it yours › Add the Quick Settings tile › Widgets. 0 on your home screen
+walk: tablet: Settings › Make it yours › Theme, Follow phone
+walk: tablet: Settings › Make it yours › App colour
+walk: tablet: Settings › Make it yours › Accent
+walk: tablet: Settings › Make it yours › Same colours in every Plenty app
+walk: tablet: Settings › Make it yours › Style, Plenty
+walk: tablet: Settings › Make it yours › Corners, Round
+walk: tablet: Settings › Make it yours › Spacing, Normal
+walk: tablet: Settings › Make it yours › Names under the tabs, Always
+walk: tablet: Settings › Accessibility
+walk: tablet: Settings › Accessibility › Text size, Normal
+walk: tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: tablet: Settings › Accessibility › Bold text
+walk: tablet: Settings › Accessibility › High contrast
+walk: tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: tablet: Settings › Accessibility › Easier reading spacing
+walk: tablet: Settings › Accessibility › Show ticks on switches
+walk: tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: tablet: Settings › Accessibility › Bigger buttons
+walk: tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: tablet: Settings › Accessibility › No swiping
+walk: tablet: Settings › Accessibility › Less motion
+walk: tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: tablet: Settings › Accessibility › Messages stay longer
+walk: tablet: Settings › Accessibility › Phone's accessibility settings
+walk: tablet: Settings › Language and region
+walk: tablet: Settings › Language and region › Language, English
+walk: tablet: Settings › Language and region › Region, As the phone: Australia
+walk: tablet: Settings › Language and region › Format
+walk: tablet: Settings › Format
+walk: tablet: Settings › Privacy and security
+walk: tablet: Settings › Privacy and security › App lock, Off
+walk: tablet: Settings › Privacy and security › Hide from screenshots
+walk: tablet: Settings › Privacy and security › Bureau of Meteorology. Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off.
+walk: tablet: Settings › Privacy and security › Bureau of Meteorology
+walk: tablet: Settings › Privacy and security › Hourly detail, the 14 days, the next hour, air quality and place search (api.open-meteo.com, or your own key or server). The weather can't be shown without it.
+walk: tablet: Settings › Privacy and security › OpenStreetMap. The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates.
+walk: tablet: Settings › Privacy and security › OpenStreetMap
+walk: tablet: Settings › Privacy and security › Offline mode
+walk: tablet: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: tablet: Settings › Privacy and security › Rough location for outside services
+walk: tablet: Settings › Privacy and security › What this app sent. 7 addresses this month
+walk: tablet: Settings › Privacy and security › Share today's forecast
+walk: tablet: Settings › Help
+walk: tablet: Settings › Help › Where does the weather come from?
+walk: tablet: Settings › Help › How do I add a place?
+walk: tablet: Settings › Help › Why didn't I get a warning?
+walk: tablet: Settings › Help › Is it really free? What's the catch?
+walk: tablet: Settings › Help › Do I need a server or an account?
+walk: tablet: Settings › Help › How do I keep my things safe?
+walk: tablet: Settings › Help › How do I get updates?
+walk: tablet: Settings › Help › More help on the web
+walk: tablet: Settings › About
+walk: tablet: Settings › About › App version, 0.22.0
+walk: tablet: Settings › About › Core version, 0.33.0
+walk: tablet: Settings › About › Made by, Plenty Software
+walk: tablet: Settings › About › What's new
+walk: tablet: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: tablet: Settings › About › Privacy
+walk: tablet: Settings › Plenty Software
+121 screenshots, 1 problems: out/report.md
+Every problem found (1, each printed as PROBLEM when found):
+  1. tablet: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 038.png)
 ```

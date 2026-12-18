@@ -2,96 +2,285 @@
 
 ## Problems
 
-- tablet: the walk didn't come back to Settings (it ended on another app)
+- tablet: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 038.png)
 
 The app's language: en-AU.
 
 ## tablet
 
-- `001.png` tablet: main screen
-- `002.png` tablet: the Week tab
+- `001.png` tablet: Join Plenty Connect
+- `002.png` tablet: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` tablet: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` tablet: main screen
+- `005.png` tablet: the Week tab
   - Week tab: pictured
-- `003.png` tablet: the Radar tab
+- `006.png` tablet: the Radar tab
   - Radar tab: pictured
-- `004.png` tablet: Settings
-- `005.png` tablet: Settings › Plenty Connect
+- `007.png` tablet: Settings
+- `008.png` tablet: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `006.png` tablet: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `007.png` tablet: Settings › Other ways to sync
+- `009.png` tablet: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `010.png` tablet: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `008.png` tablet: Settings › Other ways to sync › Sync with another device, Off
+- `011.png` tablet: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `009.png` tablet: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `012.png` tablet: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `010.png` tablet: Settings › Other ways to sync › Sync through a folder, Off
+- `013.png` tablet: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `011.png` tablet: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, Not locked (over the page)
+- `014.png` tablet: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, Not locked (over the page)
   - Lock the sync files, Not locked: changed the page
-- `012.png` tablet: Settings › Your data
+- `015.png` tablet: Settings › Your data
   - Your data: opened Your data
-- `013.png` tablet: Settings › Your data › Choose what to export (over the page)
+- `016.png` tablet: Settings › Your data › Choose what to export (over the page)
   - Choose what to export: opened a dialog
   - Choose what to import: opened another app or Android's own screen
-- `014.png` tablet: Settings › Your data › Transfer between devices
+- `017.png` tablet: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `015.png` tablet: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog
-- `016.png` tablet: Settings › Your data › Transfer between devices › Share (over the page)
-  - Share: opened a dialog
-- `017.png` tablet: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `018.png` tablet: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `019.png` tablet: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `020.png` tablet: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
-- `018.png` tablet: Settings › Your data › Transfer between devices › OK (over the page)
-  - OK: changed the page
-- `019.png` tablet: Settings › Your data › What's stored (over the page)
+- `021.png` tablet: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `020.png` tablet: Settings › Backups
+- `022.png` tablet: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `021.png` tablet: Settings › Backups › How often, Off (over the page)
+- `023.png` tablet: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `022.png` tablet: Settings › Backups › Keep, The newest 7 (a list of 9)
+- `024.png` tablet: Settings › Backups › Keep, The newest 7 (a list of 9)
   - Keep, The newest 7: opened a list of 9 choices
-- `023.png` tablet: Settings › Backups › Password for backups (switched)
+- `025.png` tablet: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `024.png` tablet: Settings › Backups › Cancel (over the page)
+- `026.png` tablet: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `025.png` tablet: Settings › Backups › Back up now, Never (over the page)
+- `027.png` tablet: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
   - Restore from a backup: opened another app or Android's own screen
-- `026.png` tablet: Settings › Recycle bin
+- `028.png` tablet: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `027.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
+- `029.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `028.png` tablet: Settings › Recycle bin › Cancel (over the page)
+- `030.png` tablet: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `029.png` tablet: Settings › Places
+- `031.png` tablet: Settings › Places
   - Places: opened Places
-- `030.png` tablet: Settings › Places › More for Bohle Plains (over the page)
-  - More for Bohle Plains: changed the page
-- `031.png` tablet: Settings › Places › Share with someone (over the page)
-  - Share with someone: opened a dialog
-- `032.png` tablet: Settings › Places › More for Cairns (over the page)
-  - More for Cairns: changed the page
-- `033.png` tablet: Settings › Places › Move up (over the page)
-  - Move up: changed the page
+- `032.png` tablet: Settings › Places › More for Bohle Plains (over the page)
+  - More for Bohle Plains: opened a dialog
+- `033.png` tablet: Settings › Places › More for Cairns (over the page)
+  - More for Cairns: opened a dialog
 - `034.png` tablet: Settings › Places › More for London (over the page)
-  - More for London: changed the page
-- `035.png` tablet: Settings › Places › Move down (over the page)
-  - Move down: changed the page
-- `036.png` tablet: Settings › Places › Use my location (over the page)
+  - More for London: opened a dialog
+- `035.png` tablet: Settings › Places › Use my location (over the page)
   - Use my location: opened a dialog
-- `037.png` tablet: Settings › Places › Pick on a map
+- `036.png` tablet: Settings › Places › Pick on a map
   - Pick on a map: opened Pick on a map
-- `038.png` tablet: Settings › Places › Pick on a map › Map. Tap to drop the pin (over the page)
+- `037.png` tablet: Settings › Places › Pick on a map › Map. Tap to drop the pin (over the page)
   - Map. Tap to drop the pin: changed the page
   - Zoom in: did nothing on screen
   - Zoom out: did nothing on screen
-- `039.png` tablet: Settings › Places › Pick on a map › Add
-  - Add: opened 2 of 3
-  - (came back to , not Pick on a map)
-  - (came back to , not Places)
-  - (came back to , not Settings)
+  - Add: did nothing on screen
+  - (came back to Pick on a map, not Places)
+  - (came back to Pick on a map, not Settings)
+  - PROBLEM: tablet: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 038.png)
+  - (brought the app back to Settings, Places skipped: carrying on)
+- `039.png` tablet: Settings › Weather sources
+  - Weather sources: opened Weather sources
+- `040.png` tablet: Settings › Weather sources › Forecast and written outlook, BOM (over the page)
+  - Forecast and written outlook, BOM: opened a dialog
+- `041.png` tablet: Settings › Weather sources › Hourly and 14 days, Best match (a list of 12)
+  - Hourly and 14 days, Best match: opened a list of 12 choices
+- `042.png` tablet: Settings › Weather sources › Current conditions, Nearest BOM station (over the page)
+  - Current conditions, Nearest BOM station: opened a dialog
+- `043.png` tablet: Settings › Weather sources › Rain radar, BOM (over the page)
+  - Rain radar, BOM: opened a dialog
+- `044.png` tablet: Settings › Weather sources › Warnings, BOM (over the page)
+  - Warnings, BOM: opened a dialog
+- `045.png` tablet: Settings › Weather sources › Air quality and pollen, Open-Meteo (over the page)
+  - Air quality and pollen, Open-Meteo: opened a dialog
+- `046.png` tablet: Settings › Weather sources › How to reach Open-Meteo, Free service (over the page)
+  - How to reach Open-Meteo, Free service: opened a dialog
+- `047.png` tablet: Settings › Weather units
+  - Weather units: opened Weather units
+- `048.png` tablet: Settings › Weather units › Wind, From Format: km/h (over the page)
+  - Wind, From Format: km/h: opened a dialog
+- `049.png` tablet: Settings › Weather units › Pressure, From Format: hPa (over the page)
+  - Pressure, From Format: hPa: opened a dialog
+- `050.png` tablet: Settings › Weather units › Format
+  - Format: opened Format
+- `051.png` tablet: Settings › Weather units › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `052.png` tablet: Settings › Weather units › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `053.png` tablet: Settings › Weather units › Format › Currency, Region default: AUD (a list of 14)
+  - Currency, Region default: AUD: opened a list of 14 choices
+- `054.png` tablet: Settings › Weather units › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `055.png` tablet: Settings › Weather units › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `056.png` tablet: Settings › Weather units › Format › Date format, Region default: 18/12/2026 (a list of 10)
+  - Date format, Region default: 18/12/2026: opened a list of 10 choices
+- `057.png` tablet: Settings › Weather units › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `058.png` tablet: Settings › Weather units › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `059.png` tablet: Settings › Today screen
+  - Today screen: opened Today screen
+- `060.png` tablet: Settings › Today screen › Wind (switched)
+  - Wind: switched on, then back
+- `061.png` tablet: Settings › Today screen › Rain (switched)
+  - Rain: switched on, then back
+- `062.png` tablet: Settings › Today screen › Air quality (switched)
+  - Air quality: switched on, then back
+- `063.png` tablet: Settings › Today screen › Humidity (switched)
+  - Humidity: switched on, then back
+- `064.png` tablet: Settings › Today screen › UV index (switched)
+  - UV index: switched on, then back
+- `065.png` tablet: Settings › Today screen › Visibility (switched)
+  - Visibility: switched on, then back
+- `066.png` tablet: Settings › Today screen › Pressure (switched)
+  - Pressure: switched on, then back
+- `067.png` tablet: Settings › Today screen › Feels like (switched)
+  - Feels like: switched on, then back
+- `068.png` tablet: Settings › Today screen › Sunrise and sunset (switched)
+  - Sunrise and sunset: switched on, then back
+- `069.png` tablet: Settings › Today screen › Moon (switched)
+  - Moon: switched on, then back
+- `070.png` tablet: Settings › Today screen › Fire danger (switched)
+  - Fire danger: switched on, then back
+- `071.png` tablet: Settings › Today screen › Pollen (switched)
+  - Pollen: switched on, then back
+- `072.png` tablet: Settings › Connection check (over the page)
+  - Connection check: opened a dialog
+  - Notifications: did nothing on screen
+- `073.png` tablet: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. For BOM warnings, rain starting soon and the morning forecast (pick which in Notification settings).: opened another app or Android's own screen
+  - Through Do Not Disturb, Not allowed. Lets emergency warnings (cyclones, the most serious storms) sound even when Do Not Disturb is on. Only if you turn on "Emergencies get through Do Not Disturb" in Notification settings.: opened another app or Android's own screen
+  - Battery, Not allowed. Lets Android run Weather's warning checks and widget updates on time. Without it, Android may hold them back to save battery, so a warning can come late.: did nothing on screen
+  - Internet, Allowed. To ask BOM and Open-Meteo for the weather, and your Plenty Connect server for your places if you use one. Android gives every app this one: it can't be turned off.: did nothing on screen
+  - App permissions: opened another app or Android's own screen
+- `074.png` tablet: Settings › Make it yours
+  - Make it yours: opened Make it yours
+- `075.png` tablet: Settings › Make it yours › Widgets. 0 on your home screen
+  - Widgets. 0 on your home screen: opened Widgets
+  - Add a widget: opened another app or Android's own screen
+- `076.png` tablet: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets, Every hour (over the page)
+  - Update widgets, Every hour: opened a dialog
+- `077.png` tablet: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets now (over the page)
+  - Update widgets now: changed the page
+- `078.png` tablet: Settings › Make it yours › Add the Quick Settings tile
+  - Add the Quick Settings tile: opened 
+- `079.png` tablet: Settings › Make it yours › Add the Quick Settings tile › Widgets. 0 on your home screen
+  - Widgets. 0 on your home screen: opened Widgets
+  - (came back to Make it yours, not )
+- `080.png` tablet: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `081.png` tablet: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `082.png` tablet: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `083.png` tablet: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+  - Style, Plenty: did nothing on screen
+- `084.png` tablet: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `085.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `086.png` tablet: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `087.png` tablet: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `088.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `089.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `090.png` tablet: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `091.png` tablet: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `092.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `093.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `094.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `095.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `096.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `097.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `098.png` tablet: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `099.png` tablet: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `100.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `101.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `102.png` tablet: Settings › Language and region
+  - Language and region: opened Language and region
+- `103.png` tablet: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `104.png` tablet: Settings › Language and region › Region, As the phone: Australia (a list of 14)
+  - Region, As the phone: Australia: opened a list of 14 choices
+- `105.png` tablet: Settings › Language and region › Format
+  - Format: opened Format
+- `106.png` tablet: Settings › Format
+  - Format: opened Format
+- `107.png` tablet: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `108.png` tablet: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `109.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `110.png` tablet: Settings › Privacy and security › Bureau of Meteorology. Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off. (switched)
+  - Bureau of Meteorology. Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off.: switched on, then back
+- `111.png` tablet: Settings › Privacy and security › Bureau of Meteorology (switched)
+  - Bureau of Meteorology: switched on, then back
+  - Hourly detail, the 14 days, the next hour, air quality and place search (api.open-meteo.com, or your own key or server). The weather can't be shown without it.: did nothing on screen
+- `112.png` tablet: Settings › Privacy and security › OpenStreetMap. The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates. (switched)
+  - OpenStreetMap. The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates.: switched on, then back
+- `113.png` tablet: Settings › Privacy and security › OpenStreetMap (switched)
+  - OpenStreetMap: switched on, then back
+- `114.png` tablet: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `115.png` tablet: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `116.png` tablet: Settings › Privacy and security › Rough location for outside services (switched)
+  - Rough location for outside services: switched on, then back
+  - What this app sent. 7 addresses this month: did nothing on screen
+- `117.png` tablet: Settings › Privacy and security › Share today's forecast (switched)
+  - Share today's forecast: switched on, then back
+- `118.png` tablet: Settings › Help
+  - Help: opened Help
+  - Where does the weather come from?: did nothing on screen
+  - How do I add a place?: did nothing on screen
+  - Why didn't I get a warning?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `119.png` tablet: Settings › About
+  - About: opened About
+- `120.png` tablet: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `121.png` tablet: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
