@@ -2,85 +2,94 @@
 
 ## Problems
 
-None.
+- normal: the walk didn't come back to Settings (it ended on another app)
+
+The app's language: en-AU.
 
 ## normal
 
 - `001.png` normal: main screen
-- `002.png` normal: Settings
-- `003.png` normal: Settings › Plenty Connect
+- `002.png` normal: the Hourly tab
+  - Hourly tab: pictured
+- `003.png` normal: the Week tab
+  - Week tab: pictured
+- `004.png` normal: the Radar tab
+  - Radar tab: pictured
+- `005.png` normal: Settings
+- `006.png` normal: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `004.png` normal: Settings › Plenty Connect › OK (over the page)
-  - OK: changed the page
-- `005.png` normal: Settings › Plenty Connect › Paste a join link (over the page)
+- `007.png` normal: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `006.png` normal: Settings › Other ways to sync
+- `008.png` normal: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-  - Sync with another device, Off: did nothing on screen
-  - Sync through a folder, Off: did nothing on screen
-- `007.png` normal: Settings › Your data
+- `009.png` normal: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `010.png` normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `011.png` normal: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `012.png` normal: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, Not locked (over the page)
+  - Lock the sync files, Not locked: changed the page
+- `013.png` normal: Settings › Your data
   - Your data: opened Your data
-- `008.png` normal: Settings › Your data › Choose what to export (over the page)
+- `014.png` normal: Settings › Your data › Choose what to export (over the page)
   - Choose what to export: opened a dialog
   - Choose what to import: opened another app or Android's own screen
-- `009.png` normal: Settings › Your data › Transfer between devices
+- `015.png` normal: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `010.png` normal: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog
-- `011.png` normal: Settings › Your data › Transfer between devices › Share (over the page)
+  - Save to a folder: did nothing on screen
+- `016.png` normal: Settings › Your data › Transfer between devices › Share (over the page)
   - Share: opened a dialog
-- `012.png` normal: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `017.png` normal: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
-- `013.png` normal: Settings › Your data › Transfer between devices › OK (over the page)
-  - OK: changed the page
-- `014.png` normal: Settings › Your data › What's stored (over the page)
+  - Scan another device's code: did nothing on screen
+- `018.png` normal: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `015.png` normal: Settings › Backups
+- `019.png` normal: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `016.png` normal: Settings › Backups › How often, Off (over the page)
+- `020.png` normal: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `017.png` normal: Settings › Backups › Keep, The newest 7 (a list of 9)
+- `021.png` normal: Settings › Backups › Keep, The newest 7 (a list of 9)
   - Keep, The newest 7: opened a list of 9 choices
-- `018.png` normal: Settings › Backups › Password for backups (switched)
+- `022.png` normal: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `019.png` normal: Settings › Backups › Cancel (over the page)
+- `023.png` normal: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `020.png` normal: Settings › Backups › Back up now, Never (over the page)
+- `024.png` normal: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
-  - Restore from a backup: opened another app or Android's own screen
-- `021.png` normal: Settings › Recycle bin
+  - Restore from a backup: did nothing on screen
+- `025.png` normal: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `022.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
+- `026.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `023.png` normal: Settings › Recycle bin › Cancel (over the page)
+- `027.png` normal: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `024.png` normal: Settings › Places
+- `028.png` normal: Settings › Places
   - Places: opened Places
-- `025.png` normal: Settings › Places › More for Bohle Plains (over the page)
+- `029.png` normal: Settings › Places › More for Bohle Plains (over the page)
   - More for Bohle Plains: changed the page
-- `026.png` normal: Settings › Places › Share with someone (over the page)
+- `030.png` normal: Settings › Places › Share with someone (over the page)
   - Share with someone: opened a dialog
-- `027.png` normal: Settings › Places › More for Cairns (over the page)
+- `031.png` normal: Settings › Places › More for Cairns (over the page)
   - More for Cairns: changed the page
-- `028.png` normal: Settings › Places › Move up (over the page)
+- `032.png` normal: Settings › Places › Move up (over the page)
   - Move up: changed the page
-- `029.png` normal: Settings › Places › More for London (over the page)
+- `033.png` normal: Settings › Places › More for London (over the page)
   - More for London: changed the page
-- `030.png` normal: Settings › Places › Move down (over the page)
+- `034.png` normal: Settings › Places › Move down (over the page)
   - Move down: changed the page
-- `031.png` normal: Settings › Places › Use my location (over the page)
+- `035.png` normal: Settings › Places › Use my location (over the page)
   - Use my location: opened a dialog
-- `032.png` normal: Settings › Places › Pick on a map
+- `036.png` normal: Settings › Places › Pick on a map
   - Pick on a map: opened Pick on a map
-- `033.png` normal: Settings › Places › Pick on a map › Map. Tap to drop the pin (over the page)
+- `037.png` normal: Settings › Places › Pick on a map › Map. Tap to drop the pin (over the page)
   - Map. Tap to drop the pin: changed the page
   - Zoom in: did nothing on screen
   - Zoom out: did nothing on screen
-- `034.png` normal: Settings › Places › Pick on a map › Add
+- `038.png` normal: Settings › Places › Pick on a map › Add
   - Add: opened 2 of 3
   - (came back to , not Pick on a map)
   - (came back to , not Places)
