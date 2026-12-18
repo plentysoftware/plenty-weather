@@ -1,9 +1,9 @@
 # household-rust-release: success
 
-- commit: 6fcf88cfc42b5ac31b2500c50a3df4e906799bce
+- commit: b570cf7bf1c7f22e9b70249d21f69c3358ffe8da
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50251606907
-- time: 2026-12-18T08:26:11Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50394636066
+- time: 2026-12-18T22:17:25Z
 
 ## Errors
 ```
@@ -63,8 +63,8 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-conn
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
+> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:114:19 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
@@ -86,7 +86,7 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-conn
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797581507425.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797631445786.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -96,7 +96,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 6s
+BUILD SUCCESSFUL in 3m 9s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.weather before its first start (su)
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:S0ifkUYMjfbExp6bp2LHx_GAjTOX_k5JfcoHGq2FxLa1TWUG7A", "dev_4L6K9Jej.", "removed", null], ["s1:UCTPNNtxvG9lun6xpyfvMEEfX7GZ0Ksb3Rqyd0Zlo2D7AN8ANV4", "dev_DxIhm1VS.", "on", null], ["s1:X9x7CwpTjtgS_HiscfMV0SwXLWNM3CxG6yUYS3c-55hs1aV8k_DesE8DT4s6ycbuBcXTGEfy", "dev_5T5tl-Kw.", "on", null]], "records": {"weather": {"per_m3403M-o.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:WtS-ZC_mwbyWjFq-AIq4l8SqFoe91ata2ts_2U5AF1x7IfKwpw", "dev_AL1hv8f2.", "removed", null], ["s1:I5MbQhhhJ-i5_Lu6khaFz0ymcyR0H_z1o49dOMPTrRAzmvlWiTk", "dev_Dd5dKZRW.", "on", null], ["s1:uQWl7GlvyfRy6GxPJexGl6fntVZnXz5fffgMCiDL5SD38RYE_eqOXUCI79S2bpZzp_2NiWj1", "dev_GDqcNQnt.", "on", null]], "records": {"weather": {"per_AzFn7lTn.": 2}}}
 - screenshots allowed in org.plentysoftware.weather before its first start (su)
-- uninstalled and installed again: {"devices": [["s1:S0ifkUYMjfbExp6bp2LHx_GAjTOX_k5JfcoHGq2FxLa1TWUG7A", "dev_4L6K9Jej.", "removed", null], ["s1:UCTPNNtxvG9lun6xpyfvMEEfX7GZ0Ksb3Rqyd0Zlo2D7AN8ANV4", "dev_DxIhm1VS.", "on", null], ["s1:X9x7CwpTjtgS_HiscfMV0SwXLWNM3CxG6yUYS3c-55hs1aV8k_DesE8DT4s6ycbuBcXTGEfy", "dev_5T5tl-Kw.", "on", null]], "records": {"weather": {"per_m3403M-o.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:WtS-ZC_mwbyWjFq-AIq4l8SqFoe91ata2ts_2U5AF1x7IfKwpw", "dev_AL1hv8f2.", "removed", null], ["s1:I5MbQhhhJ-i5_Lu6khaFz0ymcyR0H_z1o49dOMPTrRAzmvlWiTk", "dev_Dd5dKZRW.", "on", null], ["s1:uQWl7GlvyfRy6GxPJexGl6fntVZnXz5fffgMCiDL5SD38RYE_eqOXUCI79S2bpZzp_2NiWj1", "dev_GDqcNQnt.", "on", null]], "records": {"weather": {"per_AzFn7lTn.": 2}}}
 3 problems
 ```
