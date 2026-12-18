@@ -1,15 +1,20 @@
 # screens-rust: failure
 
-- commit: b570cf7bf1c7f22e9b70249d21f69c3358ffe8da
+- commit: f731427df246f0c69e7704ed8b4673721a13ec7d
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50374106312
-- time: 2026-12-18T20:57:35Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50395002673
+- time: 2026-12-18T23:08:04Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: normal: Settings › Recycle bin › Use the recycle bin
+walk: normal: Settings › Recycle bin › Cancel
+walk: normal: Settings › Places
+walk: normal: Settings › Places › More for Bohle Plains
+walk: normal: Settings › Places › More for Cairns
 walk: normal: Settings › Places › More for London
 walk: normal: Settings › Places › Use my location
 walk: normal: Settings › Places › Pick on a map
@@ -17,9 +22,7 @@ walk: normal: Settings › Places › Pick on a map › Map. Tap to drop the pin
 walk: normal: Settings › Places › Pick on a map › Zoom in
 walk: normal: Settings › Places › Pick on a map › Zoom out
 walk: normal: Settings › Places › Pick on a map › Add
-PROBLEM: normal: Settings › Places › Pick on a map › Add: the walk lost its place: the app went away (closed, or another app came in front) (picture 039.png)
-RECOVERED: normal: back on Settings › Places › Pick on a map, Add skipped, carrying on
-PROBLEM: normal: Settings › Places: the walk lost its place: the app went away (closed, or another app came in front) (picture 040.png)
+PROBLEM: normal: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 038.png)
 RECOVERED: normal: back on Settings, Places skipped, carrying on
 walk: normal: Settings › Weather sources
 walk: normal: Settings › Weather sources › Forecast and written outlook, BOM
@@ -58,8 +61,7 @@ walk: normal: Settings › Connection check
 walk: normal: Settings › Notifications
 walk: normal: Settings › Notifications › Weather warnings
 walk: normal: Settings › Notifications › Emergencies get through Do Not Disturb
-PROBLEM: normal: Settings › Notifications › Emergencies get through Do Not Disturb: the app went away (closed, or another app came in front) (picture 077.png)
-RECOVERED: normal: back on Settings › Notifications, Emergencies get through Do Not Disturb skipped, carrying on
+walk: normal: Settings › Notifications › Cancel
 walk: normal: Settings › Notifications › Which places, All my places
 walk: normal: Settings › Notifications › Check every, 30 minutes
 walk: normal: Settings › Notifications › Rain starting soon
@@ -124,10 +126,8 @@ walk: normal: Settings › About › What's new
 walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: normal: Settings › About › Privacy
 walk: normal: Settings › Plenty Software
-119 screenshots, 4 problems: out/report.md
-Every problem found (4, each printed as PROBLEM when found):
+115 screenshots, 2 problems: out/report.md
+Every problem found (2, each printed as PROBLEM when found):
   1. normal: Join Plenty Connect hasn't Scan the QR code, Paste, Join (Scan and Paste go together) (picture 002.png)
-  2. normal: Settings › Places › Pick on a map › Add: the walk lost its place: the app went away (closed, or another app came in front) (picture 039.png)
-  3. normal: Settings › Places: the walk lost its place: the app went away (closed, or another app came in front) (picture 040.png)
-  4. normal: Settings › Notifications › Emergencies get through Do Not Disturb: the app went away (closed, or another app came in front) (picture 077.png)
+  2. normal: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 038.png)
 ```
