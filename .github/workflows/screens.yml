@@ -74,7 +74,8 @@ jobs:
     name: screens (${{ matrix.variant }})
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    # a walk to Settings' last row, Privacy and security and About takes longer since Plenty Core 0.32.0
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:

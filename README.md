@@ -57,7 +57,7 @@ Plenty Weather puts the Bureau of Meteorology's forecasts, live radar and warnin
 - **Today's forecast for your other Plenty apps**: Plenty Clock can read today's forecast for your first place aloud when you stop a morning alarm. Only Plenty apps can read it, and you can turn it off.
 - **Like the family**: The same look, settings (in the same order), recycle bin and Export everything as the other Plenty apps, a Permissions page that shows what Weather may use, and a connection check that shows which weather service is slow or out. Temperature, rain and distance units come from Format, like every Plenty app.
 - **Plenty Connect**: your places and settings (never the weather itself) synced and backed up with your household's own server, over an encrypted link, so a new phone gets them back. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
-- **Sync without a server**: sync through a folder you pick (a USB stick, Syncthing, a cloud folder), locked with a password. (Pairing two phones over your Wi-Fi is coming back in a later version.)
+- **Sync without a server**: sync through a folder you pick (a USB stick, Syncthing, a cloud folder), locked with a password, or pair two devices on your Wi-Fi with a QR code.
 - **Your data**: choose what to export or import, with a tick box for each part (your settings too), or move everything to a new phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern), Hide from screenshots, and whether other Plenty apps may read today's forecast.
@@ -115,7 +115,7 @@ Coordinates (like `-19.26, 146.82` or `19.26 S 146.82 E`), `geo:` links, and lin
 
 Your places (in order) and your settings: Weather's own (sources, wind and pressure units, tiles, notifications, radar range) and the family look (Make it yours, Accessibility, Language and region, Format). Never the weather, your location, your Open-Meteo key or your own server's address. Only you can see them. It needs a Plenty Connect server that keeps Weather's places (0.20.0 or newer): if yours is older, Settings › Plenty Connect says it needs an update, and everything stays on your phone until then.
 
-A sync folder (**Settings › Plenty Connect › Other ways to sync**) keeps the same places and settings in step between your phones, with or without a server. (Pairing two phones over your Wi-Fi is coming back in a later version.)
+A sync folder (**Settings › Plenty Connect › Other ways to sync**) keeps the same places and settings in step between your phones, with or without a server.
 
 </details>
 
