@@ -1,25 +1,19 @@
 # screens-rust-sideways: success
 
-- commit: cd7ac7bfa025e1e597fa5a42d89a4b892b031807
+- commit: ef21c895dcc6333ffd0a1dd448ed21d91351bf36
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50425290296
-- time: 2026-12-19T02:19:46Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50446622472
+- time: 2026-12-19T05:58:40Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: sideways: Settings › Backups › Backup folder, Not chosen
-walk: sideways: Settings › Backups › How often, Off
-walk: sideways: Settings › Backups › Keep, The newest 7
-walk: sideways: Settings › Backups › Password for backups
 walk: sideways: Settings › Backups › Cancel
 walk: sideways: Settings › Backups › Back up now, Never
 walk: sideways: Settings › Backups › Restore from a backup
 walk: sideways: Settings › Recycle bin
-walk: sideways: Settings › Recycle bin › Use the recycle bin
-walk: sideways: Settings › Recycle bin › Cancel
 walk: sideways: Settings › Places
 walk: sideways: Settings › Places › More for Bohle Plains
 walk: sideways: Settings › Places › More for Cairns
@@ -33,13 +27,6 @@ walk: sideways: Settings › Places › Pick on a map › Add
 walk: sideways: Settings › Places › Enter coordinates or paste a map link
 walk: sideways: Settings › Places › Import from Plenty Maps
 walk: sideways: Settings › Weather sources
-walk: sideways: Settings › Weather sources › Forecast and written outlook, BOM
-walk: sideways: Settings › Weather sources › Hourly and 14 days, Best match
-walk: sideways: Settings › Weather sources › Current conditions, Nearest BOM station
-walk: sideways: Settings › Weather sources › Rain radar, BOM
-walk: sideways: Settings › Weather sources › Warnings, BOM
-walk: sideways: Settings › Weather sources › Air quality and pollen, Open-Meteo
-walk: sideways: Settings › Weather sources › How to reach Open-Meteo, Free service
 walk: sideways: Settings › Weather units
 walk: sideways: Settings › Weather units › Wind, From Format: km/h
 walk: sideways: Settings › Weather units › Pressure, From Format: hPa
@@ -81,6 +68,19 @@ walk: sideways: Settings › Permissions › Battery, Not allowed. Lets Android 
 walk: sideways: Settings › Permissions › Internet, Allowed. To ask BOM and Open-Meteo for the weather, and your Plenty Connect server for your places if you use one. Android gives every app this one: it can't be turned off.
 walk: sideways: Settings › Permissions › App permissions
 walk: sideways: Settings › Make it yours
+walk: sideways: Settings › Make it yours › Widgets. 0 on your home screen
+walk: sideways: Settings › Make it yours › Widgets. 0 on your home screen › Add a widget
+walk: sideways: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets, Every hour
+walk: sideways: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets now
+walk: sideways: Settings › Make it yours › Add the Quick Settings tile
+walk: sideways: Settings › Make it yours › Theme, Follow phone
+walk: sideways: Settings › Make it yours › App colour
+walk: sideways: Settings › Make it yours › Accent
+walk: sideways: Settings › Make it yours › Same colours in every Plenty app
+walk: sideways: Settings › Make it yours › Style, Plenty
+walk: sideways: Settings › Make it yours › Corners, Round
+walk: sideways: Settings › Make it yours › Spacing, Normal
+walk: sideways: Settings › Make it yours › Names under the tabs, Always
 walk: sideways: Settings › Accessibility
 walk: sideways: Settings › Accessibility › Text size, Normal
 walk: sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
@@ -129,5 +129,5 @@ walk: sideways: Settings › About › What's new
 walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-105 screenshots, 0 problems: out/report.md
+107 screenshots, 0 problems: out/report.md
 ```
