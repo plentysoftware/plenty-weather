@@ -1,133 +1,133 @@
 # screens-sideways: success
 
-- commit: 6c7b6216449f1ecff7004ff9f35903657b506db0
+- commit: ef21c895dcc6333ffd0a1dd448ed21d91351bf36
 - ref: main
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/49731964959
-- time: 2026-12-16T07:31:11Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50455093736
+- time: 2026-12-19T07:31:47Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:64 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:68:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:88:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:242:34 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:261:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/FingerprintTab.kt:22:35 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:20:37 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:232:23 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/RenamePatternTab.kt:135:24 Java type mismatch: inferred type is 'Date?', but 'Date' was expected.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:332:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:221:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:590:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:436:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-
-> Task :plenty-apps:commons:compileDebugJavaWithJavac
-> Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarDebug
-> Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-
-> Task :app:compileFossDebugKotlin
-w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/Bom.kt:214:45 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
-w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/PlaceAdder.kt:56:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/RadarPanel.kt:58:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/RadarPanel.kt:142:16 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-
-> Task :app:compileFossDebugJavaWithJavac
-> Task :app:compressFossDebugJavaRes
-> Task :app:mergeFossDebugJavaResource
-> Task :app:dexBuilderFossDebug
-> Task :app:mergeProjectDexFossDebug
-> Task :app:mergeLibDexFossDebug
-> Task :app:packageFossDebug
-> Task :app:createFossDebugApkListingFileRedirect
-> Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797401224085.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 1m 45s
-62 actionable tasks: 62 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-Screen: sideways, 2400x1080, text 1x
-
-## light
-
-- test data from tools/screens_seed.sh: added
-- Settings > Plenty Connect: opened a new screen
-- Settings > Plenty Connect > Scan the QR code: opened a dialog
-- Settings > Plenty Connect > About Scan the QR code: opened a dialog
-- Settings > Plenty Connect > Paste a join link: opened a dialog
-- Settings > Other ways to sync: opened a new screen
-- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
-- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
-- Settings > Other ways to sync > About Sync through a folder: opened a dialog
-- Settings > Your data: opened a new screen
-- Settings > Your data > Choose what to export: opened a dialog
-- Settings > Your data > About Choose what to export: opened a dialog
-- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
-- Settings > Your data > About Choose what to import: opened a dialog
-- Settings > Your data > Move to a new phone: opened a new screen
-- Settings > Your data > About Move to a new phone: opened a dialog
-- Settings > Your data > What's stored: opened a dialog
-- Settings > Your data > About What's stored: opened a dialog
-- Settings > Recycle bin: opened a new screen
-- Settings > Places: opened a new screen
-- Settings > Places > Bohle Plains, QLD 4817: opened a new screen
-
-## dark (true black)
-
-- test data from tools/screens_seed.sh: added
-- Settings > Plenty Connect: opened a new screen
-- Settings > Other ways to sync: opened a new screen
-- Settings > Your data: opened a new screen
-- Settings > Recycle bin: opened a new screen
-- Settings > Places: opened a new screen
-- Settings > Weather sources: opened a new screen
-- Settings > Weather units: opened a new screen
-- Settings > Today screen: opened a new screen
-- Settings > Notifications: opened a new screen
-- Settings > Permissions: opened a new screen
-- Settings > Make it yours: opened a new screen
-- Settings > Accessibility: opened a new screen
-- Settings > Language and region: opened a new screen
-- Settings > Format: opened a new screen
-- Settings > Privacy and security: opened a new screen
-- Settings > Connection check: opened a dialog
-- Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen
-
-## The icon on the home screen
-
-0 problems
+walk: sideways: Settings › Backups › How often, Off
+walk: sideways: Settings › Backups › Keep, The newest 7
+walk: sideways: Settings › Backups › Password for backups
+walk: sideways: Settings › Backups › Cancel
+walk: sideways: Settings › Backups › Back up now, Never
+walk: sideways: Settings › Backups › Restore from a backup
+walk: sideways: Settings › Recycle bin
+walk: sideways: Settings › Places
+walk: sideways: Settings › Places › More for Bohle Plains
+walk: sideways: Settings › Places › More for Cairns
+walk: sideways: Settings › Places › More for London
+walk: sideways: Settings › Places › Use my location
+walk: sideways: Settings › Places › Pick on a map
+walk: sideways: Settings › Places › Pick on a map › Map. Tap to drop the pin
+walk: sideways: Settings › Places › Pick on a map › Zoom in
+walk: sideways: Settings › Places › Pick on a map › Zoom out
+walk: sideways: Settings › Places › Pick on a map › Add
+walk: sideways: Settings › Places › Enter coordinates or paste a map link
+walk: sideways: Settings › Places › Import from Plenty Maps
+walk: sideways: Settings › Weather sources
+walk: sideways: Settings › Weather sources › Forecast and written outlook, BOM
+walk: sideways: Settings › Weather sources › Hourly and 14 days, Best match
+walk: sideways: Settings › Weather sources › Current conditions, Nearest BOM station
+walk: sideways: Settings › Weather sources › Rain radar, BOM
+walk: sideways: Settings › Weather sources › Warnings, BOM
+walk: sideways: Settings › Weather sources › Air quality and pollen, Open-Meteo
+walk: sideways: Settings › Weather sources › How to reach Open-Meteo, Free service
+walk: sideways: Settings › Weather units
+walk: sideways: Settings › Weather units › Wind, From Format: km/h
+walk: sideways: Settings › Weather units › Pressure, From Format: hPa
+walk: sideways: Settings › Weather units › Format
+walk: sideways: Settings › Weather units › Format › Units, Region default: Metric
+walk: sideways: Settings › Weather units › Format › Temperature, Region default: Celsius (°C)
+walk: sideways: Settings › Weather units › Format › Currency, Region default: AUD
+walk: sideways: Settings › Weather units › Format › Thousands marks, $1,234.00
+walk: sideways: Settings › Weather units › Format › Energy, Region default: Kilojoules (kJ)
+walk: sideways: Settings › Weather units › Format › Date format, Region default: 19/12/2026
+walk: sideways: Settings › Weather units › Format › Time format, Region default: 12-hour
+walk: sideways: Settings › Weather units › Format › First day of the week, Region default: Monday
+walk: sideways: Settings › Today screen
+walk: sideways: Settings › Today screen › Wind
+walk: sideways: Settings › Today screen › Rain
+walk: sideways: Settings › Today screen › Air quality
+walk: sideways: Settings › Today screen › Humidity
+walk: sideways: Settings › Today screen › UV index
+walk: sideways: Settings › Today screen › Visibility
+walk: sideways: Settings › Today screen › Pressure
+walk: sideways: Settings › Today screen › Feels like
+walk: sideways: Settings › Today screen › Sunrise and sunset
+walk: sideways: Settings › Today screen › Moon
+walk: sideways: Settings › Today screen › Fire danger
+walk: sideways: Settings › Today screen › Pollen
+walk: sideways: Settings › Connection check
+walk: sideways: Settings › Notifications
+walk: sideways: Settings › Notifications › Weather warnings
+walk: sideways: Settings › Notifications › Emergencies get through Do Not Disturb
+walk: sideways: Settings › Notifications › Which places, All my places
+walk: sideways: Settings › Notifications › Check every, 30 minutes
+walk: sideways: Settings › Notifications › Rain starting soon
+walk: sideways: Settings › Notifications › Daily forecast, Off
+walk: sideways: Settings › Notifications › Notification settings
+walk: sideways: Settings › Permissions
+walk: sideways: Settings › Permissions › Notifications, Allowed. For BOM warnings, rain starting soon and the morning forecast (pick which in Notification settings).
+walk: sideways: Settings › Permissions › Through Do Not Disturb, Not allowed. Lets emergency warnings (cyclones, the most serious storms) sound even when Do Not Disturb is on. Only if you turn on "Emergencies get through Do Not Disturb" in Notification settings.
+walk: sideways: Settings › Permissions › Battery, Not allowed. Lets Android run Weather's warning checks and widget updates on time. Without it, Android may hold them back to save battery, so a warning can come late.
+walk: sideways: Settings › Permissions › Internet, Allowed. To ask BOM and Open-Meteo for the weather, and your Plenty Connect server for your places if you use one. Android gives every app this one: it can't be turned off.
+walk: sideways: Settings › Permissions › App permissions
+walk: sideways: Settings › Make it yours
+walk: sideways: Settings › Accessibility
+walk: sideways: Settings › Accessibility › Text size, Normal
+walk: sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: sideways: Settings › Accessibility › Bold text
+walk: sideways: Settings › Accessibility › High contrast
+walk: sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: sideways: Settings › Accessibility › Easier reading spacing
+walk: sideways: Settings › Accessibility › Show ticks on switches
+walk: sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: sideways: Settings › Accessibility › Bigger buttons
+walk: sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: sideways: Settings › Accessibility › No swiping
+walk: sideways: Settings › Accessibility › Less motion
+walk: sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: sideways: Settings › Accessibility › Messages stay longer
+walk: sideways: Settings › Accessibility › Phone's accessibility settings
+walk: sideways: Settings › Language and region
+walk: sideways: Settings › Language and region › Language, English
+walk: sideways: Settings › Language and region › Region, As the phone: Australia
+walk: sideways: Settings › Language and region › Format
+walk: sideways: Settings › Format
+walk: sideways: Settings › Privacy and security
+walk: sideways: Settings › Privacy and security › App lock, Off
+walk: sideways: Settings › Privacy and security › Hide from screenshots
+walk: sideways: Settings › Privacy and security › Bureau of Meteorology. Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off.
+walk: sideways: Settings › Privacy and security › Bureau of Meteorology
+walk: sideways: Settings › Privacy and security › Hourly detail, the 14 days, the next hour, air quality and place search (api.open-meteo.com, or your own key or server). The weather can't be shown without it.
+walk: sideways: Settings › Privacy and security › OpenStreetMap. The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates.
+walk: sideways: Settings › Privacy and security › OpenStreetMap
+walk: sideways: Settings › Privacy and security › Offline mode
+walk: sideways: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: sideways: Settings › Privacy and security › Rough location for outside services
+walk: sideways: Settings › Privacy and security › What this app sent. 7 addresses this month
+walk: sideways: Settings › Privacy and security › Share today's forecast
+walk: sideways: Settings › Help
+walk: sideways: Settings › Help › Where does the weather come from?
+walk: sideways: Settings › Help › How do I add a place?
+walk: sideways: Settings › Help › Why didn't I get a warning?
+walk: sideways: Settings › Help › Is it really free? What's the catch?
+walk: sideways: Settings › Help › Do I need a server or an account?
+walk: sideways: Settings › Help › How do I keep my things safe?
+walk: sideways: Settings › Help › How do I get updates?
+walk: sideways: Settings › Help › More help on the web
+walk: sideways: Settings › About
+walk: sideways: Settings › About › App version, 0.22.0
+walk: sideways: Settings › About › Core version, 0.33.0
+walk: sideways: Settings › About › Made by, Plenty Software
+walk: sideways: Settings › About › What's new
+walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: sideways: Settings › About › Privacy
+walk: sideways: Settings › Plenty Software
+106 screenshots, 0 problems: out/report.md
 ```
