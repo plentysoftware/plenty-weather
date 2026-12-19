@@ -1,9 +1,9 @@
 # household-rust: success
 
-- commit: b570cf7bf1c7f22e9b70249d21f69c3358ffe8da
+- commit: ef21c895dcc6333ffd0a1dd448ed21d91351bf36
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50394636066
-- time: 2026-12-18T22:21:35Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50452776103
+- time: 2026-12-19T06:31:22Z
 
 ## Errors
 ```
@@ -73,7 +73,7 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-conn
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797631646207.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797660980044.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -83,7 +83,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 38s
+BUILD SUCCESSFUL in 1m 53s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.weather.debug before its first start (run-as)
@@ -124,10 +124,10 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Places: opened a new screen
 - Settings > Places > Use my location: changed something on the page
 - Settings > Places > Mendocino County. Switch place: opened a new screen
-- Settings > Places > Mendocino County. Switch place > Mendocino County, My location · follows the phone, 60°, showing: opened a new screen
+- Settings > Places > Mendocino County. Switch place > Mendocino County, My location · follows the phone, 50°, showing: opened a new screen
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:xXWmwTudGTTsjo8uxCUlYgSJdzqA9GZPEmC4UU5psyT8Ld_Zyw", "dev_hQ5buwGV.", "removed", null], ["s1:KOfCJQhhgtd1LgA1KkxxGh0T_amLYb8xd6HEbZmpSXJQ8M8chxE", "dev_wrHWwYyC.", "on", null]], "records": {"weather": {"per_jbSNVd8N.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:um-LEqEL1EAuMlsGBG5v_NJd6neP3ehPPkhqacx8I9VUEXvubg", "dev_DipAUQSj.", "removed", null], ["s1:kBDoMItkkeQkVR1Xd_4KWXQ3C5Lt0-0mtg9wgP4xjaEIaZ20jlY", "dev_SxQd1PdN.", "on", null]], "records": {"weather": {"per_Z--c1-GD.": 2}}}
 2 problems
 ```

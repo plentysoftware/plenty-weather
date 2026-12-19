@@ -172,16 +172,16 @@ Settings > Places > Mendocino County. Switch place
 
 - Settings > Places > Mendocino County. Switch place: opened a new screen
 
-![Settings > Places > Mendocino County. Switch place > Mendocino County, My location · follows the phone, 60°, showing](shots/033-settings-places-mendocino-county-switch-place-mendocino-coun.png)  
-Settings > Places > Mendocino County. Switch place > Mendocino County, My location · follows the phone, 60°, showing
+![Settings > Places > Mendocino County. Switch place > Mendocino County, My location · follows the phone, 50°, showing](shots/033-settings-places-mendocino-county-switch-place-mendocino-coun.png)  
+Settings > Places > Mendocino County. Switch place > Mendocino County, My location · follows the phone, 50°, showing
 
-- Settings > Places > Mendocino County. Switch place > Mendocino County, My location · follows the phone, 60°, showing: opened a new screen
+- Settings > Places > Mendocino County. Switch place > Mendocino County, My location · follows the phone, 50°, showing: opened a new screen
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:xXWmwTudGTTsjo8uxCUlYgSJdzqA9GZPEmC4UU5psyT8Ld_Zyw", "dev_hQ5buwGV.", "removed", null], ["s1:KOfCJQhhgtd1LgA1KkxxGh0T_amLYb8xd6HEbZmpSXJQ8M8chxE", "dev_wrHWwYyC.", "on", null]], "records": {"weather": {"per_jbSNVd8N.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:um-LEqEL1EAuMlsGBG5v_NJd6neP3ehPPkhqacx8I9VUEXvubg", "dev_DipAUQSj.", "removed", null], ["s1:kBDoMItkkeQkVR1Xd_4KWXQ3C5Lt0-0mtg9wgP4xjaEIaZ20jlY", "dev_SxQd1PdN.", "on", null]], "records": {"weather": {"per_Z--c1-GD.": 2}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -199,5 +199,5 @@ Settings > Places > Mendocino County. Switch place > Mendocino County, My locati
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-k4cLPw
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-0w642e
 ```
