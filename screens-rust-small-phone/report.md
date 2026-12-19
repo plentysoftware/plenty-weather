@@ -154,7 +154,7 @@ The app's language: en-AU.
 - `069.png` small-phone: Settings › Today screen › Feels like (switched)
   - Feels like: switched on, then back
 - `070.png` small-phone: Settings › Today screen › Sunrise and sunset (switched)
-  - Sunrise and sunset: switched on, then back
+  - Sunrise and sunset: switched (no change shown), then back
 - `071.png` small-phone: Settings › Today screen › Moon (switched)
   - Moon: switched on, then back
 - `072.png` small-phone: Settings › Today screen › Fire danger (switched)
@@ -203,7 +203,7 @@ The app's language: en-AU.
 - `089.png` small-phone: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
 - `090.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
-  - Same colours in every Plenty app: switched on, then back
+  - Same colours in every Plenty app: switched (no change shown), then back
 - `091.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
 - `092.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
