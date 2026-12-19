@@ -2,29 +2,29 @@
 
 ## Problems
 
-- normal: Join Plenty Connect hasn't Scan the QR code, Paste, Join (Scan and Paste go together) (picture 002.png)
+None.
 
 The app's language: en-AU.
 
 ## normal
 
 - `001.png` normal: Join Plenty Connect
-  - PROBLEM: normal: Join Plenty Connect hasn't Scan the QR code, Paste, Join (Scan and Paste go together) (picture 002.png)
-  - Join Plenty Connect: Scan and Paste together; backed out to Settings
-- `003.png` normal: main screen
-- `004.png` normal: the Hourly tab
+- `002.png` normal: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` normal: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` normal: main screen
+- `005.png` normal: the Hourly tab
   - Hourly tab: pictured
-- `005.png` normal: the Week tab
+- `006.png` normal: the Week tab
   - Week tab: pictured
-- `006.png` normal: the Radar tab
+- `007.png` normal: the Radar tab
   - Radar tab: pictured
-- `007.png` normal: Settings
-- `008.png` normal: Settings › Plenty Connect
+- `008.png` normal: Settings
+- `009.png` normal: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `009.png` normal: Settings › Plenty Connect › Join Plenty Connect
+- `010.png` normal: Settings › Plenty Connect › Join Plenty Connect
   - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
-- `010.png` normal: Settings › Plenty Connect › Plenty Connect (over the page)
-  - Plenty Connect: changed the page
 - `011.png` normal: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
 - `012.png` normal: Settings › Other ways to sync › Sync with another device, Off
@@ -153,109 +153,108 @@ The app's language: en-AU.
 - `068.png` normal: Settings › Today screen › Feels like (switched)
   - Feels like: switched on, then back
 - `069.png` normal: Settings › Today screen › Sunrise and sunset (switched)
-  - Sunrise and sunset: switched on, then back
+  - Sunrise and sunset: switched (no change shown), then back
 - `070.png` normal: Settings › Today screen › Moon (switched)
   - Moon: switched on, then back
 - `071.png` normal: Settings › Today screen › Fire danger (switched)
   - Fire danger: switched on, then back
 - `072.png` normal: Settings › Today screen › Pollen (switched)
   - Pollen: switched on, then back
-- `073.png` normal: Settings › Connection check (over the page)
-  - Connection check: opened a dialog
-- `074.png` normal: Settings › Notifications
+  - Connection check: did nothing on screen
+- `073.png` normal: Settings › Notifications
   - Notifications: opened Notifications
-- `075.png` normal: Settings › Notifications › Weather warnings (switched)
+- `074.png` normal: Settings › Notifications › Weather warnings (switched)
   - Weather warnings: switched on, then back
-- `076.png` normal: Settings › Notifications › Emergencies get through Do Not Disturb (switched)
+- `075.png` normal: Settings › Notifications › Emergencies get through Do Not Disturb (switched)
   - Emergencies get through Do Not Disturb: switched on, then back
-- `077.png` normal: Settings › Notifications › Cancel (over the page)
+- `076.png` normal: Settings › Notifications › Cancel (over the page)
   - Cancel: changed the page
-- `078.png` normal: Settings › Notifications › Which places, All my places (over the page)
+- `077.png` normal: Settings › Notifications › Which places, All my places (over the page)
   - Which places, All my places: opened a dialog
-- `079.png` normal: Settings › Notifications › Check every, 30 minutes (over the page)
+- `078.png` normal: Settings › Notifications › Check every, 30 minutes (over the page)
   - Check every, 30 minutes: opened a dialog
-- `080.png` normal: Settings › Notifications › Rain starting soon (switched)
+- `079.png` normal: Settings › Notifications › Rain starting soon (switched)
   - Rain starting soon: switched (no change shown), then back
-- `081.png` normal: Settings › Notifications › Daily forecast, Off (a list of 9)
+- `080.png` normal: Settings › Notifications › Daily forecast, Off (a list of 9)
   - Daily forecast, Off: opened a list of 9 choices
   - Notification settings: opened another app or Android's own screen
-- `082.png` normal: Settings › Permissions
+- `081.png` normal: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed. For BOM warnings, rain starting soon and the morning forecast (pick which in Notification settings).: opened another app or Android's own screen
   - Through Do Not Disturb, Not allowed. Lets emergency warnings (cyclones, the most serious storms) sound even when Do Not Disturb is on. Only if you turn on "Emergencies get through Do Not Disturb" in Notification settings.: did nothing on screen
   - Battery, Not allowed. Lets Android run Weather's warning checks and widget updates on time. Without it, Android may hold them back to save battery, so a warning can come late.: did nothing on screen
   - Internet, Allowed. To ask BOM and Open-Meteo for the weather, and your Plenty Connect server for your places if you use one. Android gives every app this one: it can't be turned off.: did nothing on screen
   - App permissions: did nothing on screen
-- `083.png` normal: Settings › Make it yours
+- `082.png` normal: Settings › Make it yours
   - Make it yours: opened Make it yours
-- `084.png` normal: Settings › Make it yours › Widgets. 0 on your home screen
+- `083.png` normal: Settings › Make it yours › Widgets. 0 on your home screen
   - Widgets. 0 on your home screen: opened Widgets
   - Add a widget: opened another app or Android's own screen
-- `085.png` normal: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets, Every hour (over the page)
+- `084.png` normal: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets, Every hour (over the page)
   - Update widgets, Every hour: opened a dialog
-- `086.png` normal: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets now (over the page)
+- `085.png` normal: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets now (over the page)
   - Update widgets now: changed the page
-- `087.png` normal: Settings › Make it yours › Add the Quick Settings tile
+- `086.png` normal: Settings › Make it yours › Add the Quick Settings tile
   - Add the Quick Settings tile: opened 
-- `088.png` normal: Settings › Make it yours › Theme, Follow phone (over the page)
+- `087.png` normal: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
-- `089.png` normal: Settings › Make it yours › App colour (a list of 10)
+- `088.png` normal: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `090.png` normal: Settings › Make it yours › Accent (a list of 10)
+- `089.png` normal: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `091.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
-  - Same colours in every Plenty app: switched (no change shown), then back
-- `092.png` normal: Settings › Make it yours › Style, Plenty (over the page)
+- `090.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `091.png` normal: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `093.png` normal: Settings › Make it yours › Corners, Round (over the page)
+- `092.png` normal: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `094.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+- `093.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `095.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `094.png` normal: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `096.png` normal: Settings › Accessibility
+- `095.png` normal: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `097.png` normal: Settings › Accessibility › Text size, Normal (over the page)
+- `096.png` normal: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `098.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `097.png` normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `099.png` normal: Settings › Accessibility › Bold text (switched)
+- `098.png` normal: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `100.png` normal: Settings › Accessibility › High contrast (switched)
+- `099.png` normal: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `101.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `100.png` normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `102.png` normal: Settings › Accessibility › Easier reading spacing (switched)
+- `101.png` normal: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `103.png` normal: Settings › Accessibility › Show ticks on switches (switched)
+- `102.png` normal: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `104.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `103.png` normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `105.png` normal: Settings › Accessibility › Bigger buttons (switched)
+- `104.png` normal: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `106.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `105.png` normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `107.png` normal: Settings › Accessibility › No swiping (switched)
+- `106.png` normal: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `108.png` normal: Settings › Accessibility › Less motion (switched)
+- `107.png` normal: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `109.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `108.png` normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `110.png` normal: Settings › Accessibility › Messages stay longer (switched)
+- `109.png` normal: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `111.png` normal: Settings › Language and region
+- `110.png` normal: Settings › Language and region
   - Language and region: opened Language and region
-- `112.png` normal: Settings › Language and region › Language, English (over the page)
+- `111.png` normal: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `113.png` normal: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+- `112.png` normal: Settings › Language and region › Region, As the phone: Australia (a list of 9)
   - Region, As the phone: Australia: opened a list of 9 choices
-- `114.png` normal: Settings › Language and region › Format
+- `113.png` normal: Settings › Language and region › Format
   - Format: opened Format
-- `115.png` normal: Settings › Format
+- `114.png` normal: Settings › Format
   - Format: opened Format
   - Privacy and security: did nothing on screen
-- `116.png` normal: Settings › Help
+- `115.png` normal: Settings › Help
   - Help: opened Help
   - Where does the weather come from?: did nothing on screen
   - How do I add a place?: did nothing on screen
@@ -265,11 +264,11 @@ The app's language: en-AU.
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `117.png` normal: Settings › About
+- `116.png` normal: Settings › About
   - About: opened About
-- `118.png` normal: Settings › About › App version, 0.22.0 (over the page)
+- `117.png` normal: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `119.png` normal: Settings › About › Core version, 0.33.0 (over the page)
+- `118.png` normal: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: did nothing on screen
