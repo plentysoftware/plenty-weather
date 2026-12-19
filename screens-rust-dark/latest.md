@@ -1,15 +1,17 @@
-# screens-rust-dark: failure
+# screens-rust-dark: success
 
-- commit: cd7ac7bfa025e1e597fa5a42d89a4b892b031807
+- commit: ef21c895dcc6333ffd0a1dd448ed21d91351bf36
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50425290296
-- time: 2026-12-19T02:24:50Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50446622472
+- time: 2026-12-19T06:00:49Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: dark: Settings › Backups › Back up now, Never
+walk: dark: Settings › Backups › Restore from a backup
 walk: dark: Settings › Recycle bin
 walk: dark: Settings › Recycle bin › Use the recycle bin
 walk: dark: Settings › Recycle bin › Cancel
@@ -127,7 +129,5 @@ walk: dark: Settings › About › What's new
 walk: dark: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: dark: Settings › About › Privacy
 walk: dark: Settings › Plenty Software
-119 screenshots, 1 problems: out/report.md
-Every problem found (1, each printed as PROBLEM when found):
-  1. dark: Join Plenty Connect hasn't Scan the QR code, Paste, Join (Scan and Paste go together) (picture 002.png)
+118 screenshots, 0 problems: out/report.md
 ```
