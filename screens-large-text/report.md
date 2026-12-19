@@ -1,370 +1,285 @@
-# Screen check: org.plentysoftware.weather.debug
+# Screens check: org.plentysoftware.weather.debug
 
 ## Problems
 
-None found.
-Screen: large-text, 1080x2400, text 1.5x
-
-
-## light
-
-
-![light: first open 1](shots/001-light-first-open-1.png)  
-light: first open 1
-
-![light: first open 2](shots/002-light-first-open-2.png)  
-light: first open 2
-
-![light: first open 3](shots/003-light-first-open-3.png)  
-light: first open 3
-
-![light: first open 4](shots/004-light-first-open-4.png)  
-light: first open 4
-
-- test data from tools/screens_seed.sh: added
-
-![light: main screen](shots/005-light-main-screen.png)  
-light: main screen
-
-![light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.](shots/006-light-main-screen-warning-severe-thunderstorm-warning-for-to.png)  
-light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
-
-- light: main screen: opened Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
-
-![light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Bohle Plains](shots/007-light-main-screen-warning-severe-thunderstorm-warning-for-to.png)  
-light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Bohle Plains
-
-![light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Settings](shots/008-light-main-screen-warning-severe-thunderstorm-warning-for-to.png)  
-light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Settings
-
-![light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Cairns (changed)](shots/009-light-main-screen-warning-severe-thunderstorm-warning-for-to.png)  
-light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Cairns (changed)
-
-![light: tab Today, tab 1 of 5](shots/010-light-tab-today-tab-1-of-5.png)  
-light: tab Today, tab 1 of 5
-
-![light: tab Hourly, tab 2 of 5](shots/011-light-tab-hourly-tab-2-of-5.png)  
-light: tab Hourly, tab 2 of 5
-
-![light: tab Week, tab 3 of 5](shots/012-light-tab-week-tab-3-of-5.png)  
-light: tab Week, tab 3 of 5
-
-![light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain](shots/013-light-tab-week-tab-3-of-5-today-light-showers-low-73-high-89.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain
-
-- light: tab Week, tab 3 of 5: opened Today: Light showers, low 73°, high 89°, 59% chance of rain
-
-![light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Cairns](shots/014-light-tab-week-tab-3-of-5-today-light-showers-low-73-high-89.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Cairns
-
-![light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Settings](shots/015-light-tab-week-tab-3-of-5-today-light-showers-low-73-high-89.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Settings
-
-![light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Bohle Plains (changed)](shots/016-light-tab-week-tab-3-of-5-today-light-showers-low-73-high-89.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Bohle Plains (changed)
-
-![light: tab Radar, tab 4 of 5](shots/017-light-tab-radar-tab-4-of-5.png)  
-light: tab Radar, tab 4 of 5
-
-![light: tab Alerts, tab 5 of 5](shots/018-light-tab-alerts-tab-5-of-5.png)  
-light: tab Alerts, tab 5 of 5
-
-![light: tab Alerts, tab 5 of 5: STORM](shots/019-light-tab-alerts-tab-5-of-5-storm.png)  
-light: tab Alerts, tab 5 of 5: STORM
-
-- light: tab Alerts, tab 5 of 5: opened STORM
-
-![light: tab Alerts, tab 5 of 5: STORM > Bohle Plains](shots/020-light-tab-alerts-tab-5-of-5-storm-bohle-plains.png)  
-light: tab Alerts, tab 5 of 5: STORM > Bohle Plains
-
-![light: tab Alerts, tab 5 of 5: STORM > Settings](shots/021-light-tab-alerts-tab-5-of-5-storm-settings.png)  
-light: tab Alerts, tab 5 of 5: STORM > Settings
-
-![light: tab Alerts, tab 5 of 5: STORM > Cairns (changed)](shots/022-light-tab-alerts-tab-5-of-5-storm-cairns-changed.png)  
-light: tab Alerts, tab 5 of 5: STORM > Cairns (changed)
-
-![light: top bar Cairns](shots/023-light-top-bar-cairns.png)  
-light: top bar Cairns
-
-![light: settings](shots/024-light-settings.png)  
-light: settings
-
-![Settings > Plenty Connect](shots/025-settings-plenty-connect.png)  
-Settings > Plenty Connect
-
-- Settings > Plenty Connect: opened a new screen
-
-![Settings > Plenty Connect > Scan the QR code](shots/026-settings-plenty-connect-scan-the-qr-code.png)  
-Settings > Plenty Connect > Scan the QR code
-
-- Settings > Plenty Connect > Scan the QR code: opened a dialog
-
-![Settings > Plenty Connect > About Scan the QR code](shots/027-settings-plenty-connect-about-scan-the-qr-code.png)  
-Settings > Plenty Connect > About Scan the QR code
-
-- Settings > Plenty Connect > About Scan the QR code: opened a dialog
-
-![Settings > Plenty Connect > Paste a join link](shots/028-settings-plenty-connect-paste-a-join-link.png)  
-Settings > Plenty Connect > Paste a join link
-
-- Settings > Plenty Connect > Paste a join link: opened a dialog
-
-![Settings > Other ways to sync](shots/029-settings-other-ways-to-sync.png)  
-Settings > Other ways to sync
-
-- Settings > Other ways to sync: opened a new screen
-
-![Settings > Other ways to sync > Sync with your other phone, Off](shots/030-settings-other-ways-to-sync-sync-with-your-other-phone-off.png)  
-Settings > Other ways to sync > Sync with your other phone, Off
-
-- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
-
-![Settings > Other ways to sync > About Sync with your other phone](shots/031-settings-other-ways-to-sync-about-sync-with-your-other-phone.png)  
-Settings > Other ways to sync > About Sync with your other phone
-
-- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
-
-![Settings > Other ways to sync > Sync through a folder, Off](shots/032-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
-Settings > Other ways to sync > Sync through a folder, Off
-
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
-
-![Settings > Other ways to sync > About Sync through a folder](shots/033-settings-other-ways-to-sync-about-sync-through-a-folder.png)  
-Settings > Other ways to sync > About Sync through a folder
-
-- Settings > Other ways to sync > About Sync through a folder: opened a dialog
-
-![Settings > Your data](shots/034-settings-your-data.png)  
-Settings > Your data
-
-- Settings > Your data: opened a new screen
-
-![Settings > Your data > Choose what to export](shots/035-settings-your-data-choose-what-to-export.png)  
-Settings > Your data > Choose what to export
-
-- Settings > Your data > Choose what to export: opened a dialog
-
-![Settings > Your data > About Choose what to export](shots/036-settings-your-data-about-choose-what-to-export.png)  
-Settings > Your data > About Choose what to export
-
-- Settings > Your data > About Choose what to export: opened a dialog
-
-- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
-
-![Settings > Your data > About Choose what to import](shots/037-settings-your-data-about-choose-what-to-import.png)  
-Settings > Your data > About Choose what to import
-
-- Settings > Your data > About Choose what to import: opened a dialog
-
-![Settings > Your data > Move to a new phone](shots/038-settings-your-data-move-to-a-new-phone.png)  
-Settings > Your data > Move to a new phone
-
-- Settings > Your data > Move to a new phone: opened a new screen
-
-![Settings > Your data > About Move to a new phone](shots/039-settings-your-data-about-move-to-a-new-phone.png)  
-Settings > Your data > About Move to a new phone
-
-- Settings > Your data > About Move to a new phone: opened a dialog
-
-![Settings > Your data > What's stored](shots/040-settings-your-data-what-s-stored.png)  
-Settings > Your data > What's stored
-
-- Settings > Your data > What's stored: opened a dialog
-
-![Settings > Your data > About What's stored](shots/041-settings-your-data-about-what-s-stored.png)  
-Settings > Your data > About What's stored
-
-- Settings > Your data > About What's stored: opened a dialog
-
-![Settings > Recycle bin](shots/042-settings-recycle-bin.png)  
-Settings > Recycle bin
-
-- Settings > Recycle bin: opened a new screen
-
-![Settings > Places](shots/043-settings-places.png)  
-Settings > Places
-
-- Settings > Places: opened a new screen
-
-![Settings > Places > Bohle Plains, QLD 4817](shots/044-settings-places-bohle-plains-qld-4817.png)  
-Settings > Places > Bohle Plains, QLD 4817
-
-- Settings > Places > Bohle Plains, QLD 4817: opened a new screen
-
-
-## dark (true black)
-
-
-![dark (true black): first open 1](shots/045-dark-true-black-first-open-1.png)  
-dark (true black): first open 1
-
-![dark (true black): first open 2](shots/046-dark-true-black-first-open-2.png)  
-dark (true black): first open 2
-
-![dark (true black): first open 3](shots/047-dark-true-black-first-open-3.png)  
-dark (true black): first open 3
-
-![dark (true black): first open 4](shots/048-dark-true-black-first-open-4.png)  
-dark (true black): first open 4
-
-- test data from tools/screens_seed.sh: added
-
-![dark (true black): main screen](shots/049-dark-true-black-main-screen.png)  
-dark (true black): main screen
-
-![dark (true black): main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.](shots/050-dark-true-black-main-screen-warning-severe-thunderstorm-warn.png)  
-dark (true black): main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
-
-- dark (true black): main screen: opened Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
-
-![dark (true black): main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Bohle Plains](shots/051-dark-true-black-main-screen-warning-severe-thunderstorm-warn.png)  
-dark (true black): main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Bohle Plains
-
-![dark (true black): main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Settings](shots/052-dark-true-black-main-screen-warning-severe-thunderstorm-warn.png)  
-dark (true black): main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Settings
-
-![dark (true black): main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Cairns (changed)](shots/053-dark-true-black-main-screen-warning-severe-thunderstorm-warn.png)  
-dark (true black): main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Cairns (changed)
-
-![dark (true black): tab Today, tab 1 of 5](shots/054-dark-true-black-tab-today-tab-1-of-5.png)  
-dark (true black): tab Today, tab 1 of 5
-
-![dark (true black): tab Hourly, tab 2 of 5](shots/055-dark-true-black-tab-hourly-tab-2-of-5.png)  
-dark (true black): tab Hourly, tab 2 of 5
-
-![dark (true black): tab Week, tab 3 of 5](shots/056-dark-true-black-tab-week-tab-3-of-5.png)  
-dark (true black): tab Week, tab 3 of 5
-
-![dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain](shots/057-dark-true-black-tab-week-tab-3-of-5-today-light-showers-low-.png)  
-dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain
-
-- dark (true black): tab Week, tab 3 of 5: opened Today: Light showers, low 73°, high 89°, 59% chance of rain
-
-![dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Cairns](shots/058-dark-true-black-tab-week-tab-3-of-5-today-light-showers-low-.png)  
-dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Cairns
-
-![dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Settings](shots/059-dark-true-black-tab-week-tab-3-of-5-today-light-showers-low-.png)  
-dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Settings
-
-![dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Bohle Plains (changed)](shots/060-dark-true-black-tab-week-tab-3-of-5-today-light-showers-low-.png)  
-dark (true black): tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Bohle Plains (changed)
-
-![dark (true black): tab Radar, tab 4 of 5](shots/061-dark-true-black-tab-radar-tab-4-of-5.png)  
-dark (true black): tab Radar, tab 4 of 5
-
-![dark (true black): tab Alerts, tab 5 of 5](shots/062-dark-true-black-tab-alerts-tab-5-of-5.png)  
-dark (true black): tab Alerts, tab 5 of 5
-
-![dark (true black): tab Alerts, tab 5 of 5: STORM](shots/063-dark-true-black-tab-alerts-tab-5-of-5-storm.png)  
-dark (true black): tab Alerts, tab 5 of 5: STORM
-
-- dark (true black): tab Alerts, tab 5 of 5: opened STORM
-
-![dark (true black): tab Alerts, tab 5 of 5: STORM > Bohle Plains](shots/064-dark-true-black-tab-alerts-tab-5-of-5-storm-bohle-plains.png)  
-dark (true black): tab Alerts, tab 5 of 5: STORM > Bohle Plains
-
-![dark (true black): tab Alerts, tab 5 of 5: STORM > Settings](shots/065-dark-true-black-tab-alerts-tab-5-of-5-storm-settings.png)  
-dark (true black): tab Alerts, tab 5 of 5: STORM > Settings
-
-![dark (true black): tab Alerts, tab 5 of 5: STORM > Cairns (changed)](shots/066-dark-true-black-tab-alerts-tab-5-of-5-storm-cairns-changed.png)  
-dark (true black): tab Alerts, tab 5 of 5: STORM > Cairns (changed)
-
-![dark (true black): top bar Cairns](shots/067-dark-true-black-top-bar-cairns.png)  
-dark (true black): top bar Cairns
-
-![dark (true black): settings](shots/068-dark-true-black-settings.png)  
-dark (true black): settings
-
-![Settings > Plenty Connect](shots/069-settings-plenty-connect.png)  
-Settings > Plenty Connect
-
-- Settings > Plenty Connect: opened a new screen
-
-![Settings > Other ways to sync](shots/070-settings-other-ways-to-sync.png)  
-Settings > Other ways to sync
-
-- Settings > Other ways to sync: opened a new screen
-
-![Settings > Your data](shots/071-settings-your-data.png)  
-Settings > Your data
-
-- Settings > Your data: opened a new screen
-
-![Settings > Recycle bin](shots/072-settings-recycle-bin.png)  
-Settings > Recycle bin
-
-- Settings > Recycle bin: opened a new screen
-
-![Settings > Places](shots/073-settings-places.png)  
-Settings > Places
-
-- Settings > Places: opened a new screen
-
-![Settings > Weather sources](shots/074-settings-weather-sources.png)  
-Settings > Weather sources
-
-- Settings > Weather sources: opened a new screen
-
-![Settings > Weather units](shots/075-settings-weather-units.png)  
-Settings > Weather units
-
-- Settings > Weather units: opened a new screen
-
-![Settings > Today screen](shots/076-settings-today-screen.png)  
-Settings > Today screen
-
-- Settings > Today screen: opened a new screen
-
-![Settings > Notifications](shots/077-settings-notifications.png)  
-Settings > Notifications
-
-- Settings > Notifications: opened a new screen
-
-![Settings > Permissions](shots/078-settings-permissions.png)  
-Settings > Permissions
-
-- Settings > Permissions: opened a new screen
-
-![Settings > Make it yours](shots/079-settings-make-it-yours.png)  
-Settings > Make it yours
-
-- Settings > Make it yours: opened a new screen
-
-![Settings > Accessibility](shots/080-settings-accessibility.png)  
-Settings > Accessibility
-
-- Settings > Accessibility: opened a new screen
-
-![Settings > Language and region](shots/081-settings-language-and-region.png)  
-Settings > Language and region
-
-- Settings > Language and region: opened a new screen
-
-![Settings > Format](shots/082-settings-format.png)  
-Settings > Format
-
-- Settings > Format: opened a new screen
-
-![Settings > Privacy and security](shots/083-settings-privacy-and-security.png)  
-Settings > Privacy and security
-
-- Settings > Privacy and security: opened a new screen
-
-![Settings > Connection check](shots/084-settings-connection-check.png)  
-Settings > Connection check
-
-- Settings > Connection check: opened a dialog
-
-- Settings > Help: opened another app (com.android.chrome)
-
-![Settings > About](shots/085-settings-about.png)  
-Settings > About
-
-- Settings > About: opened a new screen
-
-
-## The icon on the home screen
-
-
-![app drawer](shots/086-app-drawer.png)  
-app drawer
+None.
+
+The app's language: en-AU.
+
+## large-text
+
+- `001.png` large-text: Join Plenty Connect
+- `002.png` large-text: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` large-text: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` large-text: main screen
+- `005.png` large-text: the Hourly tab
+  - Hourly tab: pictured
+- `006.png` large-text: the Week tab
+  - Week tab: pictured
+- `007.png` large-text: the Radar tab
+  - Radar tab: pictured
+- `008.png` large-text: the Alerts tab
+  - Alerts tab: pictured
+- `009.png` large-text: Settings
+- `010.png` large-text: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `011.png` large-text: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `012.png` large-text: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `013.png` large-text: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `014.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `015.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `016.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, Not locked (over the page)
+  - Lock the sync files, Not locked: changed the page
+- `017.png` large-text: Settings › Your data
+  - Your data: opened Your data
+- `018.png` large-text: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+  - Choose what to import: opened another app or Android's own screen
+- `019.png` large-text: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `020.png` large-text: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `021.png` large-text: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+  - Send to a device nearby: did nothing on screen
+  - From a file: opened another app or Android's own screen
+- `022.png` large-text: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `023.png` large-text: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `024.png` large-text: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `025.png` large-text: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `026.png` large-text: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched (no change shown), then back
+- `027.png` large-text: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+  - Restore from a backup: opened another app or Android's own screen
+- `028.png` large-text: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `029.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `030.png` large-text: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `031.png` large-text: Settings › Places
+  - Places: opened Places
+- `032.png` large-text: Settings › Places › More for Bohle Plains (over the page)
+  - More for Bohle Plains: changed the page
+- `033.png` large-text: Settings › Places › Share with someone (over the page)
+  - Share with someone: opened a dialog
+- `034.png` large-text: Settings › Places › More for Cairns (over the page)
+  - More for Cairns: changed the page
+- `035.png` large-text: Settings › Places › Move up (over the page)
+  - Move up: changed the page
+- `036.png` large-text: Settings › Places › More for London (over the page)
+  - More for London: changed the page
+- `037.png` large-text: Settings › Places › Move down (over the page)
+  - Move down: changed the page
+- `038.png` large-text: Settings › Places › Use my location (over the page)
+  - Use my location: opened a dialog
+- `039.png` large-text: Settings › Places › Pick on a map
+  - Pick on a map: opened Pick on a map
+- `040.png` large-text: Settings › Places › Pick on a map › Map. Tap to drop the pin (over the page)
+  - Map. Tap to drop the pin: changed the page
+  - Zoom in: did nothing on screen
+  - Zoom out: did nothing on screen
+- `041.png` large-text: Settings › Places › Pick on a map › Add (back to Places)
+  - Add: closed Pick on a map, back to Places
+  - (opened Pick on a map again to carry on)
+- `042.png` large-text: Settings › Places › Enter coordinates or paste a map link (over the page)
+  - Enter coordinates or paste a map link: opened a dialog
+- `043.png` large-text: Settings › Places › Import from Plenty Maps (over the page)
+  - Import from Plenty Maps: opened a dialog
+  - Weather sources: did nothing on screen
+- `044.png` large-text: Settings › Weather units
+  - Weather units: opened Weather units
+- `045.png` large-text: Settings › Weather units › Wind, From Format: km/h (over the page)
+  - Wind, From Format: km/h: opened a dialog
+- `046.png` large-text: Settings › Weather units › Pressure, From Format: hPa (over the page)
+  - Pressure, From Format: hPa: opened a dialog
+- `047.png` large-text: Settings › Weather units › Format
+  - Format: opened Format
+- `048.png` large-text: Settings › Weather units › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `049.png` large-text: Settings › Weather units › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `050.png` large-text: Settings › Weather units › Format › Currency, Region default: AUD (a list of 9)
+  - Currency, Region default: AUD: opened a list of 9 choices
+- `051.png` large-text: Settings › Weather units › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `052.png` large-text: Settings › Weather units › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `053.png` large-text: Settings › Weather units › Format › Date format, Region default: 19/12/2026 (a list of 9)
+  - Date format, Region default: 19/12/2026: opened a list of 9 choices
+- `054.png` large-text: Settings › Weather units › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `055.png` large-text: Settings › Weather units › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `056.png` large-text: Settings › Today screen
+  - Today screen: opened Today screen
+- `057.png` large-text: Settings › Today screen › Wind (switched)
+  - Wind: switched on, then back
+- `058.png` large-text: Settings › Today screen › Rain (switched)
+  - Rain: switched on, then back
+- `059.png` large-text: Settings › Today screen › Air quality (switched)
+  - Air quality: switched on, then back
+- `060.png` large-text: Settings › Today screen › Humidity (switched)
+  - Humidity: switched on, then back
+- `061.png` large-text: Settings › Today screen › UV index (switched)
+  - UV index: switched on, then back
+- `062.png` large-text: Settings › Today screen › Visibility (switched)
+  - Visibility: switched on, then back
+- `063.png` large-text: Settings › Today screen › Pressure (switched)
+  - Pressure: switched on, then back
+- `064.png` large-text: Settings › Today screen › Feels like (switched)
+  - Feels like: switched on, then back
+- `065.png` large-text: Settings › Today screen › Sunrise and sunset (switched)
+  - Sunrise and sunset: switched on, then back
+- `066.png` large-text: Settings › Today screen › Moon (switched)
+  - Moon: switched on, then back
+- `067.png` large-text: Settings › Today screen › Fire danger (switched)
+  - Fire danger: switched on, then back
+- `068.png` large-text: Settings › Today screen › Pollen (switched)
+  - Pollen: switched on, then back
+- `069.png` large-text: Settings › Connection check (over the page)
+  - Connection check: opened a dialog
+- `070.png` large-text: Settings › Notifications
+  - Notifications: opened Notifications
+- `071.png` large-text: Settings › Notifications › Weather warnings (switched)
+  - Weather warnings: switched on, then back
+- `072.png` large-text: Settings › Notifications › Emergencies get through Do Not Disturb (switched)
+  - Emergencies get through Do Not Disturb: switched on, then back
+- `073.png` large-text: Settings › Notifications › Cancel (over the page)
+  - Cancel: changed the page
+- `074.png` large-text: Settings › Notifications › Which places, All my places (over the page)
+  - Which places, All my places: opened a dialog
+- `075.png` large-text: Settings › Notifications › Check every, 30 minutes (over the page)
+  - Check every, 30 minutes: opened a dialog
+- `076.png` large-text: Settings › Notifications › Rain starting soon (switched)
+  - Rain starting soon: switched on, then back
+  - Daily forecast, Off: did nothing on screen
+  - Notification settings: opened another app or Android's own screen
+- `077.png` large-text: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. For BOM warnings, rain starting soon and the morning forecast (pick which in Notification settings).: opened another app or Android's own screen
+  - Through Do Not Disturb, Not allowed. Lets emergency warnings (cyclones, the most serious storms) sound even when Do Not Disturb is on. Only if you turn on "Emergencies get through Do Not Disturb" in Notification settings.: opened another app or Android's own screen
+  - Battery, Not allowed. Lets Android run Weather's warning checks and widget updates on time. Without it, Android may hold them back to save battery, so a warning can come late.: did nothing on screen
+- `078.png` large-text: Settings › Make it yours
+  - Make it yours: opened Make it yours
+- `079.png` large-text: Settings › Make it yours › Widgets. 0 on your home screen
+  - Widgets. 0 on your home screen: opened Widgets
+  - Add a widget: opened another app or Android's own screen
+- `080.png` large-text: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets, Every hour (over the page)
+  - Update widgets, Every hour: opened a dialog
+- `081.png` large-text: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets now (over the page)
+  - Update widgets now: changed the page
+- `082.png` large-text: Settings › Make it yours › Add the Quick Settings tile
+  - Add the Quick Settings tile: opened 
+- `083.png` large-text: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+  - App colour: did nothing on screen
+- `084.png` large-text: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `085.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `086.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `087.png` large-text: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `088.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+  - Names under the tabs, Always: did nothing on screen
+- `089.png` large-text: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `090.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `091.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `092.png` large-text: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `093.png` large-text: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `094.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `095.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `096.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `097.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `098.png` large-text: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `099.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `100.png` large-text: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `101.png` large-text: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `102.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `103.png` large-text: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `104.png` large-text: Settings › Language and region
+  - Language and region: opened Language and region
+- `105.png` large-text: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `106.png` large-text: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+  - Region, As the phone: Australia: opened a list of 9 choices
+- `107.png` large-text: Settings › Language and region › Format
+  - Format: opened Format
+- `108.png` large-text: Settings › Format
+  - Format: opened Format
+- `109.png` large-text: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `110.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `111.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `112.png` large-text: Settings › Privacy and security › Bureau of Meteorology. Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off. (switched)
+  - Bureau of Meteorology. Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off.: switched on, then back
+- `113.png` large-text: Settings › Privacy and security › OpenStreetMap. The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates. (switched)
+  - OpenStreetMap. The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates.: switched on, then back
+- `114.png` large-text: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `115.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `116.png` large-text: Settings › Privacy and security › Rough location for outside services (switched)
+  - Rough location for outside services: switched on, then back
+- `117.png` large-text: Settings › Privacy and security › What this app sent. 7 addresses this month
+  - What this app sent. 7 addresses this month: opened What this app sent
+- `118.png` large-text: Settings › Privacy and security › Share today's forecast (switched)
+  - Share today's forecast: switched (no change shown), then back
+- `119.png` large-text: Settings › Help
+  - Help: opened Help
+  - Where does the weather come from?: did nothing on screen
+  - How do I add a place?: did nothing on screen
+  - Why didn't I get a warning?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `120.png` large-text: Settings › About
+  - About: opened About
+- `121.png` large-text: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `122.png` large-text: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
