@@ -93,7 +93,9 @@ fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
             Some(plenty_ui::settings::connect(
                 &plenty_ui::settings::Connect {
                     description: None,
-                    note: Some(w("w_connect_note")),
+                    // Weather's note only once joined: before, Join Plenty Connect is the first thing on the page
+                    // (the note pushed it below the fold, where the screens check didn't find it, 19 Dec 2026)
+                    note: joined.then(|| w("w_connect_note")),
                     joined,
                     needs_rejoin: c.is_some_and(|c| c.needs_rejoin()),
                     server: c.and_then(|c| c.server_name()),
