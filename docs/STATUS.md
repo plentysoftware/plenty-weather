@@ -1,8 +1,16 @@
 # Plenty Weather: status
 
+## 0.22.0 released (19 Dec 2026)
+
+- **Released:** https://github.com/plentysoftware/plenty-weather/releases/tag/v0.22.0 (pre-release, beta), from `main` ef21c89, Release run 50455093948, on Plenty Core 0.33.0 (b75dbcd).
+- **Signing:** all three APKs (arm64, armv7, x86_64) checked with `apksigner verify --print-certs`: SHA-256 `1a5e1a45d5a311f2806e65d273ced968aea737f7d70c9c5c8eb4bfe62a45d83b`, the family key.
+- **F-Droid:** plenty-fdroid repo.yml 50456121549 green; https://apps.plentysoftware.org/repo/index-v1.json lists 0.22.0.
+- **Website:** plentysoftware.org deploy.yml 50459062932 green; plentysoftware.org/apps/weather/ shows 0.22.0.
+- **Old releases:** 0.20.4 deleted; 0.21.0 kept as the fallback. Tags kept.
+
 ## Version
 
-Next: **0.22.0** on branch `rust` (below). Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at d0b0cc7`), VERSION_CODE 7 (APKs 71, 72, 73), on Plenty Core 0.14.0 (7f493a9, Weather's pieces). Before it: 0.20.4 (beta), Kotlin on plenty-apps 3c7eaa8.
+Released: **0.22.0 (beta)** (19 Dec 2026, `v0.22.0 at ef21c89`), on Plenty Core 0.33.0 (above). Before it: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at d0b0cc7`), VERSION_CODE 7 (APKs 71, 72, 73), on Plenty Core 0.14.0 (7f493a9, Weather's pieces). Before it: 0.20.4 (beta), Kotlin on plenty-apps 3c7eaa8.
 
 ## The Rust rewrite (branch `rust`)
 
