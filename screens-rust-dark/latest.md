@@ -1,15 +1,16 @@
 # screens-rust-dark: failure
 
-- commit: f731427df246f0c69e7704ed8b4673721a13ec7d
+- commit: 17c07920ca72bd582398214d9a67524596e3300b
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50395002673
-- time: 2026-12-18T23:12:53Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50409033067
+- time: 2026-12-19T01:15:03Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: dark: Settings › Recycle bin
 walk: dark: Settings › Recycle bin › Use the recycle bin
 walk: dark: Settings › Recycle bin › Cancel
 walk: dark: Settings › Places
@@ -22,8 +23,8 @@ walk: dark: Settings › Places › Pick on a map › Map. Tap to drop the pin
 walk: dark: Settings › Places › Pick on a map › Zoom in
 walk: dark: Settings › Places › Pick on a map › Zoom out
 walk: dark: Settings › Places › Pick on a map › Add
-PROBLEM: dark: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 038.png)
-RECOVERED: dark: back on Settings, Places skipped, carrying on
+walk: dark: Settings › Places › Enter coordinates or paste a map link
+walk: dark: Settings › Places › Import from Plenty Maps
 walk: dark: Settings › Weather sources
 walk: dark: Settings › Weather sources › Forecast and written outlook, BOM
 walk: dark: Settings › Weather sources › Hourly and 14 days, Best match
@@ -41,7 +42,7 @@ walk: dark: Settings › Weather units › Format › Temperature, Region defaul
 walk: dark: Settings › Weather units › Format › Currency, Region default: AUD
 walk: dark: Settings › Weather units › Format › Thousands marks, $1,234.00
 walk: dark: Settings › Weather units › Format › Energy, Region default: Kilojoules (kJ)
-walk: dark: Settings › Weather units › Format › Date format, Region default: 18/12/2026
+walk: dark: Settings › Weather units › Format › Date format, Region default: 19/12/2026
 walk: dark: Settings › Weather units › Format › Time format, Region default: 12-hour
 walk: dark: Settings › Weather units › Format › First day of the week, Region default: Monday
 walk: dark: Settings › Today screen
@@ -126,8 +127,7 @@ walk: dark: Settings › About › What's new
 walk: dark: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: dark: Settings › About › Privacy
 walk: dark: Settings › Plenty Software
-117 screenshots, 2 problems: out/report.md
-Every problem found (2, each printed as PROBLEM when found):
+118 screenshots, 1 problems: out/report.md
+Every problem found (1, each printed as PROBLEM when found):
   1. dark: Join Plenty Connect hasn't Scan the QR code, Paste, Join (Scan and Paste go together) (picture 002.png)
-  2. dark: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 038.png)
 ```
