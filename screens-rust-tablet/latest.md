@@ -1,15 +1,17 @@
-# screens-rust-tablet: failure
+# screens-rust-tablet: success
 
-- commit: f731427df246f0c69e7704ed8b4673721a13ec7d
+- commit: 17c07920ca72bd582398214d9a67524596e3300b
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50395002673
-- time: 2026-12-18T22:53:22Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50409033067
+- time: 2026-12-19T00:39:18Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: tablet: Settings › Places
+walk: tablet: Settings › Places › More for Bohle Plains
 walk: tablet: Settings › Places › More for Cairns
 walk: tablet: Settings › Places › More for London
 walk: tablet: Settings › Places › Use my location
@@ -18,8 +20,8 @@ walk: tablet: Settings › Places › Pick on a map › Map. Tap to drop the pin
 walk: tablet: Settings › Places › Pick on a map › Zoom in
 walk: tablet: Settings › Places › Pick on a map › Zoom out
 walk: tablet: Settings › Places › Pick on a map › Add
-PROBLEM: tablet: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 038.png)
-RECOVERED: tablet: back on Settings, Places skipped, carrying on
+walk: tablet: Settings › Places › Enter coordinates or paste a map link
+walk: tablet: Settings › Places › Import from Plenty Maps
 walk: tablet: Settings › Weather sources
 walk: tablet: Settings › Weather sources › Forecast and written outlook, BOM
 walk: tablet: Settings › Weather sources › Hourly and 14 days, Best match
@@ -37,7 +39,7 @@ walk: tablet: Settings › Weather units › Format › Temperature, Region defa
 walk: tablet: Settings › Weather units › Format › Currency, Region default: AUD
 walk: tablet: Settings › Weather units › Format › Thousands marks, $1,234.00
 walk: tablet: Settings › Weather units › Format › Energy, Region default: Kilojoules (kJ)
-walk: tablet: Settings › Weather units › Format › Date format, Region default: 18/12/2026
+walk: tablet: Settings › Weather units › Format › Date format, Region default: 19/12/2026
 walk: tablet: Settings › Weather units › Format › Time format, Region default: 12-hour
 walk: tablet: Settings › Weather units › Format › First day of the week, Region default: Monday
 walk: tablet: Settings › Today screen
@@ -127,7 +129,5 @@ walk: tablet: Settings › About › What's new
 walk: tablet: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: tablet: Settings › About › Privacy
 walk: tablet: Settings › Plenty Software
-121 screenshots, 1 problems: out/report.md
-Every problem found (1, each printed as PROBLEM when found):
-  1. tablet: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 038.png)
+123 screenshots, 0 problems: out/report.md
 ```
