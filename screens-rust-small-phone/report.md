@@ -203,7 +203,7 @@ The app's language: en-AU.
 - `089.png` small-phone: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
 - `090.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
-  - Same colours in every Plenty app: switched (no change shown), then back
+  - Same colours in every Plenty app: switched on, then back
 - `091.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
 - `092.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
