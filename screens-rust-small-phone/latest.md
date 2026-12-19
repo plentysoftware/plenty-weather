@@ -1,18 +1,20 @@
-# screens-rust-small-phone: failure
+# screens-rust-small-phone: success
 
-- commit: f731427df246f0c69e7704ed8b4673721a13ec7d
+- commit: 17c07920ca72bd582398214d9a67524596e3300b
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50395002673
-- time: 2026-12-18T23:03:29Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50409033067
+- time: 2026-12-19T01:00:45Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: small-phone: Settings › Places › Pick on a map › Zoom in
+walk: small-phone: Settings › Places › Pick on a map › Zoom out
 walk: small-phone: Settings › Places › Pick on a map › Add
-PROBLEM: small-phone: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 038.png)
-RECOVERED: small-phone: back on Settings, Places skipped, carrying on
+walk: small-phone: Settings › Places › Enter coordinates or paste a map link
+walk: small-phone: Settings › Places › Import from Plenty Maps
 walk: small-phone: Settings › Weather sources
 walk: small-phone: Settings › Weather sources › Forecast and written outlook, BOM
 walk: small-phone: Settings › Weather sources › Hourly and 14 days, Best match
@@ -30,7 +32,7 @@ walk: small-phone: Settings › Weather units › Format › Temperature, Region
 walk: small-phone: Settings › Weather units › Format › Currency, Region default: AUD
 walk: small-phone: Settings › Weather units › Format › Thousands marks, $1,234.00
 walk: small-phone: Settings › Weather units › Format › Energy, Region default: Kilojoules (kJ)
-walk: small-phone: Settings › Weather units › Format › Date format, Region default: 18/12/2026
+walk: small-phone: Settings › Weather units › Format › Date format, Region default: 19/12/2026
 walk: small-phone: Settings › Weather units › Format › Time format, Region default: 12-hour
 walk: small-phone: Settings › Weather units › Format › First day of the week, Region default: Monday
 walk: small-phone: Settings › Today screen
@@ -127,7 +129,5 @@ walk: small-phone: Settings › About › What's new
 walk: small-phone: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: small-phone: Settings › About › Privacy
 walk: small-phone: Settings › Plenty Software
-128 screenshots, 1 problems: out/report.md
-Every problem found (1, each printed as PROBLEM when found):
-  1. small-phone: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 038.png)
+130 screenshots, 0 problems: out/report.md
 ```
