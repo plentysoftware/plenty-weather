@@ -1,15 +1,17 @@
 # screens-rust-large-text: success
 
-- commit: 17c07920ca72bd582398214d9a67524596e3300b
+- commit: cd7ac7bfa025e1e597fa5a42d89a4b892b031807
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50409033067
-- time: 2026-12-19T01:22:59Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50425290296
+- time: 2026-12-19T02:33:33Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: large-text: Settings › Recycle bin › Use the recycle bin
+walk: large-text: Settings › Recycle bin › Cancel
 walk: large-text: Settings › Places
 walk: large-text: Settings › Places › More for Bohle Plains
 walk: large-text: Settings › Places › Share with someone
@@ -65,8 +67,6 @@ walk: large-text: Settings › Permissions
 walk: large-text: Settings › Permissions › Notifications, Allowed. For BOM warnings, rain starting soon and the morning forecast (pick which in Notification settings).
 walk: large-text: Settings › Permissions › Through Do Not Disturb, Not allowed. Lets emergency warnings (cyclones, the most serious storms) sound even when Do Not Disturb is on. Only if you turn on "Emergencies get through Do Not Disturb" in Notification settings.
 walk: large-text: Settings › Permissions › Battery, Not allowed. Lets Android run Weather's warning checks and widget updates on time. Without it, Android may hold them back to save battery, so a warning can come late.
-walk: large-text: Settings › Permissions › Internet, Allowed. To ask BOM and Open-Meteo for the weather, and your Plenty Connect server for your places if you use one. Android gives every app this one: it can't be turned off.
-walk: large-text: Settings › Permissions › App permissions
 walk: large-text: Settings › Make it yours
 walk: large-text: Settings › Make it yours › Widgets. 0 on your home screen
 walk: large-text: Settings › Make it yours › Widgets. 0 on your home screen › Add a widget
