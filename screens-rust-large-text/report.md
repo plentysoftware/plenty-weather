@@ -195,74 +195,75 @@ The app's language: en-AU.
   - Accent: opened a list of 10 choices
 - `086.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-  - Style, Plenty: did nothing on screen
-- `087.png` large-text: Settings › Make it yours › Corners, Round (over the page)
+- `087.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `088.png` large-text: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `088.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
+- `089.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
   - Names under the tabs, Always: did nothing on screen
-- `089.png` large-text: Settings › Accessibility
+- `090.png` large-text: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `090.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
+- `091.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `091.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `092.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `092.png` large-text: Settings › Accessibility › Bold text (switched)
+- `093.png` large-text: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `093.png` large-text: Settings › Accessibility › High contrast (switched)
+- `094.png` large-text: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `094.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `095.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `095.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
+- `096.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `096.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
+- `097.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `097.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `098.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `098.png` large-text: Settings › Accessibility › Bigger buttons (switched)
+- `099.png` large-text: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `099.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `100.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `100.png` large-text: Settings › Accessibility › No swiping (switched)
+- `101.png` large-text: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `101.png` large-text: Settings › Accessibility › Less motion (switched)
+- `102.png` large-text: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `102.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `103.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `103.png` large-text: Settings › Accessibility › Messages stay longer (switched)
+- `104.png` large-text: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `104.png` large-text: Settings › Language and region
+- `105.png` large-text: Settings › Language and region
   - Language and region: opened Language and region
-- `105.png` large-text: Settings › Language and region › Language, English (over the page)
+- `106.png` large-text: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `106.png` large-text: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+- `107.png` large-text: Settings › Language and region › Region, As the phone: Australia (a list of 9)
   - Region, As the phone: Australia: opened a list of 9 choices
-- `107.png` large-text: Settings › Language and region › Format
+- `108.png` large-text: Settings › Language and region › Format
   - Format: opened Format
-- `108.png` large-text: Settings › Format
+- `109.png` large-text: Settings › Format
   - Format: opened Format
-- `109.png` large-text: Settings › Privacy and security
+- `110.png` large-text: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `110.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
+- `111.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `111.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
+- `112.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `112.png` large-text: Settings › Privacy and security › Bureau of Meteorology. Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off. (switched)
+- `113.png` large-text: Settings › Privacy and security › Bureau of Meteorology. Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off. (switched)
   - Bureau of Meteorology. Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off.: switched on, then back
-- `113.png` large-text: Settings › Privacy and security › OpenStreetMap. The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates. (switched)
+- `114.png` large-text: Settings › Privacy and security › OpenStreetMap. The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates. (switched)
   - OpenStreetMap. The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates.: switched on, then back
-- `114.png` large-text: Settings › Privacy and security › Offline mode (switched)
+- `115.png` large-text: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `115.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `116.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `116.png` large-text: Settings › Privacy and security › Rough location for outside services (switched)
+- `117.png` large-text: Settings › Privacy and security › Rough location for outside services (switched)
   - Rough location for outside services: switched on, then back
-- `117.png` large-text: Settings › Privacy and security › What this app sent. 7 addresses this month
+- `118.png` large-text: Settings › Privacy and security › What this app sent. 7 addresses this month
   - What this app sent. 7 addresses this month: opened What this app sent
-- `118.png` large-text: Settings › Privacy and security › Share today's forecast (switched)
+- `119.png` large-text: Settings › Privacy and security › Share today's forecast (switched)
   - Share today's forecast: switched (no change shown), then back
-- `119.png` large-text: Settings › Help
+- `120.png` large-text: Settings › Help
   - Help: opened Help
   - Where does the weather come from?: did nothing on screen
   - How do I add a place?: did nothing on screen
@@ -272,11 +273,11 @@ The app's language: en-AU.
   - How do I keep my things safe?: did nothing on screen
   - How do I get updates?: did nothing on screen
   - More help on the web: opened another app or Android's own screen
-- `120.png` large-text: Settings › About
+- `121.png` large-text: Settings › About
   - About: opened About
-- `121.png` large-text: Settings › About › App version, 0.22.0 (over the page)
+- `122.png` large-text: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `122.png` large-text: Settings › About › Core version, 0.33.0 (over the page)
+- `123.png` large-text: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen

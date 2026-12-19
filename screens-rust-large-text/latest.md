@@ -1,9 +1,9 @@
 # screens-rust-large-text: success
 
-- commit: cd7ac7bfa025e1e597fa5a42d89a4b892b031807
+- commit: ef21c895dcc6333ffd0a1dd448ed21d91351bf36
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50425290296
-- time: 2026-12-19T02:33:33Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50446622472
+- time: 2026-12-19T06:09:07Z
 
 ## Errors
 ```
@@ -129,5 +129,5 @@ walk: large-text: Settings › About › What's new
 walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: large-text: Settings › About › Privacy
 walk: large-text: Settings › Plenty Software
-122 screenshots, 0 problems: out/report.md
+123 screenshots, 0 problems: out/report.md
 ```
