@@ -1,20 +1,22 @@
-# screens-rust-sideways: failure
+# screens-rust-sideways: success
 
-- commit: f731427df246f0c69e7704ed8b4673721a13ec7d
+- commit: 17c07920ca72bd582398214d9a67524596e3300b
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50395002673
-- time: 2026-12-18T22:47:59Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50409033067
+- time: 2026-12-19T00:46:58Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: sideways: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, Not locked
-walk: sideways: Settings › Your data
 walk: sideways: Settings › Your data › Choose what to export
 walk: sideways: Settings › Your data › Choose what to import
 walk: sideways: Settings › Your data › Transfer between devices
+walk: sideways: Settings › Your data › Transfer between devices › Save to a folder
+walk: sideways: Settings › Your data › Transfer between devices › Share
+walk: sideways: Settings › Your data › Transfer between devices › Send to a device nearby
+walk: sideways: Settings › Your data › Transfer between devices › From a file
 walk: sideways: Settings › Your data › What's stored
 walk: sideways: Settings › Backups
 walk: sideways: Settings › Backups › Backup folder, Not chosen
@@ -35,8 +37,8 @@ walk: sideways: Settings › Places › Pick on a map › Map. Tap to drop the p
 walk: sideways: Settings › Places › Pick on a map › Zoom in
 walk: sideways: Settings › Places › Pick on a map › Zoom out
 walk: sideways: Settings › Places › Pick on a map › Add
-PROBLEM: sideways: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 029.png)
-RECOVERED: sideways: back on Settings, Places skipped, carrying on
+walk: sideways: Settings › Places › Enter coordinates or paste a map link
+walk: sideways: Settings › Places › Import from Plenty Maps
 walk: sideways: Settings › Weather sources
 walk: sideways: Settings › Weather units
 walk: sideways: Settings › Weather units › Wind, From Format: km/h
@@ -47,7 +49,7 @@ walk: sideways: Settings › Weather units › Format › Temperature, Region de
 walk: sideways: Settings › Weather units › Format › Currency, Region default: AUD
 walk: sideways: Settings › Weather units › Format › Thousands marks, $1,234.00
 walk: sideways: Settings › Weather units › Format › Energy, Region default: Kilojoules (kJ)
-walk: sideways: Settings › Weather units › Format › Date format, Region default: 18/12/2026
+walk: sideways: Settings › Weather units › Format › Date format, Region default: 19/12/2026
 walk: sideways: Settings › Weather units › Format › Time format, Region default: 12-hour
 walk: sideways: Settings › Weather units › Format › First day of the week, Region default: Monday
 walk: sideways: Settings › Today screen
@@ -127,7 +129,5 @@ walk: sideways: Settings › About › What's new
 walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-91 screenshots, 1 problems: out/report.md
-Every problem found (1, each printed as PROBLEM when found):
-  1. sideways: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 029.png)
+98 screenshots, 0 problems: out/report.md
 ```
