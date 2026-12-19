@@ -1,24 +1,15 @@
 # screens-rust-sideways: success
 
-- commit: 17c07920ca72bd582398214d9a67524596e3300b
+- commit: cd7ac7bfa025e1e597fa5a42d89a4b892b031807
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50409033067
-- time: 2026-12-19T00:46:58Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50425290296
+- time: 2026-12-19T02:19:46Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: sideways: Settings › Your data › Choose what to export
-walk: sideways: Settings › Your data › Choose what to import
-walk: sideways: Settings › Your data › Transfer between devices
-walk: sideways: Settings › Your data › Transfer between devices › Save to a folder
-walk: sideways: Settings › Your data › Transfer between devices › Share
-walk: sideways: Settings › Your data › Transfer between devices › Send to a device nearby
-walk: sideways: Settings › Your data › Transfer between devices › From a file
-walk: sideways: Settings › Your data › What's stored
-walk: sideways: Settings › Backups
 walk: sideways: Settings › Backups › Backup folder, Not chosen
 walk: sideways: Settings › Backups › How often, Off
 walk: sideways: Settings › Backups › Keep, The newest 7
@@ -27,6 +18,8 @@ walk: sideways: Settings › Backups › Cancel
 walk: sideways: Settings › Backups › Back up now, Never
 walk: sideways: Settings › Backups › Restore from a backup
 walk: sideways: Settings › Recycle bin
+walk: sideways: Settings › Recycle bin › Use the recycle bin
+walk: sideways: Settings › Recycle bin › Cancel
 walk: sideways: Settings › Places
 walk: sideways: Settings › Places › More for Bohle Plains
 walk: sideways: Settings › Places › More for Cairns
@@ -40,6 +33,13 @@ walk: sideways: Settings › Places › Pick on a map › Add
 walk: sideways: Settings › Places › Enter coordinates or paste a map link
 walk: sideways: Settings › Places › Import from Plenty Maps
 walk: sideways: Settings › Weather sources
+walk: sideways: Settings › Weather sources › Forecast and written outlook, BOM
+walk: sideways: Settings › Weather sources › Hourly and 14 days, Best match
+walk: sideways: Settings › Weather sources › Current conditions, Nearest BOM station
+walk: sideways: Settings › Weather sources › Rain radar, BOM
+walk: sideways: Settings › Weather sources › Warnings, BOM
+walk: sideways: Settings › Weather sources › Air quality and pollen, Open-Meteo
+walk: sideways: Settings › Weather sources › How to reach Open-Meteo, Free service
 walk: sideways: Settings › Weather units
 walk: sideways: Settings › Weather units › Wind, From Format: km/h
 walk: sideways: Settings › Weather units › Pressure, From Format: hPa
@@ -129,5 +129,5 @@ walk: sideways: Settings › About › What's new
 walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-98 screenshots, 0 problems: out/report.md
+105 screenshots, 0 problems: out/report.md
 ```
