@@ -1,133 +1,133 @@
 # screens: success
 
-- commit: 6c7b6216449f1ecff7004ff9f35903657b506db0
+- commit: ef21c895dcc6333ffd0a1dd448ed21d91351bf36
 - ref: main
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/49731964959
-- time: 2026-12-16T06:42:15Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50455093736
+- time: 2026-12-19T07:33:34Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:20:37 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:232:23 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/RenamePatternTab.kt:135:24 Java type mismatch: inferred type is 'Date?', but 'Date' was expected.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:332:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:221:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:590:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:436:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-
-> Task :plenty-apps:commons:compileDebugJavaWithJavac
-> Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarDebug
-> Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-
-> Task :app:compileFossDebugKotlin
-w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/Bom.kt:214:45 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
-w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/PlaceAdder.kt:56:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/RadarPanel.kt:58:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/RadarPanel.kt:142:16 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-
-> Task :app:compileFossDebugJavaWithJavac
-> Task :app:compressFossDebugJavaRes
-> Task :app:mergeFossDebugJavaResource
-> Task :app:dexBuilderFossDebug
-> Task :app:mergeProjectDexFossDebug
-> Task :app:mergeLibDexFossDebug
-> Task :app:packageFossDebug
-> Task :app:createFossDebugApkListingFileRedirect
-> Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797401224085.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 1m 45s
-62 actionable tasks: 62 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-Screen: normal, 1080x2400, text 1x
-
-## light
-
-- test data from tools/screens_seed.sh: added
-- light: main screen: opened Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
-- light: tab Week, tab 3 of 5: opened Today: Light showers, low 73°, high 88°, 59% chance of rain
-- light: tab Alerts, tab 5 of 5: opened STORM
-- Settings > Plenty Connect: opened a new screen
-- Settings > Plenty Connect > Scan the QR code: opened a dialog
-- Settings > Plenty Connect > About Scan the QR code: opened a dialog
-- Settings > Plenty Connect > Paste a join link: opened a dialog
-- Settings > Other ways to sync: opened a new screen
-- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
-- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
-- Settings > Other ways to sync > About Sync through a folder: opened a dialog
-- Settings > Your data: opened a new screen
-- Settings > Your data > Choose what to export: opened a dialog
-- Settings > Your data > About Choose what to export: opened a dialog
-- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
-- Settings > Your data > About Choose what to import: opened a dialog
-- Settings > Your data > Move to a new phone: opened a new screen
-- Settings > Your data > About Move to a new phone: opened a dialog
-- Settings > Your data > What's stored: opened a dialog
-- Settings > Your data > About What's stored: opened a dialog
-- Settings > Recycle bin: opened a new screen
-- Settings > Places: opened a new screen
-- Settings > Places > Bohle Plains, QLD 4817: opened a new screen
-
-## dark (true black)
-
-- test data from tools/screens_seed.sh: added
-- dark (true black): main screen: opened Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
-- dark (true black): tab Week, tab 3 of 5: opened Today: Light showers, low 73°, high 88°, 59% chance of rain
-- dark (true black): tab Alerts, tab 5 of 5: opened STORM
-- Settings > Plenty Connect: opened a new screen
-- Settings > Other ways to sync: opened a new screen
-- Settings > Your data: opened a new screen
-- Settings > Recycle bin: opened a new screen
-- Settings > Places: opened a new screen
-- Settings > Weather sources: opened a new screen
-- Settings > Weather units: opened a new screen
-- Settings > Today screen: opened a new screen
-- Settings > Notifications: opened a new screen
-- Settings > Permissions: opened a new screen
-- Settings > Make it yours: opened a new screen
-- Settings > Accessibility: opened a new screen
-- Settings > Language and region: opened a new screen
-- Settings > Format: opened a new screen
-- Settings > Privacy and security: opened a new screen
-- Settings > Connection check: opened a dialog
-- Settings > Help: opened another app (com.android.chrome)
-- Settings > About: opened a new screen
-
-## The icon on the home screen
-
-0 problems
+walk: normal: Settings › Backups › Back up now, Never
+walk: normal: Settings › Backups › Restore from a backup
+walk: normal: Settings › Recycle bin
+walk: normal: Settings › Recycle bin › Use the recycle bin
+walk: normal: Settings › Recycle bin › Cancel
+walk: normal: Settings › Places
+walk: normal: Settings › Places › More for Bohle Plains
+walk: normal: Settings › Places › More for Cairns
+walk: normal: Settings › Places › More for London
+walk: normal: Settings › Places › Use my location
+walk: normal: Settings › Places › Pick on a map
+walk: normal: Settings › Places › Pick on a map › Map. Tap to drop the pin
+walk: normal: Settings › Places › Pick on a map › Zoom in
+walk: normal: Settings › Places › Pick on a map › Zoom out
+walk: normal: Settings › Places › Pick on a map › Add
+walk: normal: Settings › Places › Enter coordinates or paste a map link
+walk: normal: Settings › Places › Import from Plenty Maps
+walk: normal: Settings › Weather sources
+walk: normal: Settings › Weather sources › Forecast and written outlook, BOM
+walk: normal: Settings › Weather sources › Hourly and 14 days, Best match
+walk: normal: Settings › Weather sources › Current conditions, Nearest BOM station
+walk: normal: Settings › Weather sources › Rain radar, BOM
+walk: normal: Settings › Weather sources › Warnings, BOM
+walk: normal: Settings › Weather sources › Air quality and pollen, Open-Meteo
+walk: normal: Settings › Weather sources › How to reach Open-Meteo, Free service
+walk: normal: Settings › Weather units
+walk: normal: Settings › Weather units › Wind, From Format: km/h
+walk: normal: Settings › Weather units › Pressure, From Format: hPa
+walk: normal: Settings › Weather units › Format
+walk: normal: Settings › Weather units › Format › Units, Region default: Metric
+walk: normal: Settings › Weather units › Format › Temperature, Region default: Celsius (°C)
+walk: normal: Settings › Weather units › Format › Currency, Region default: AUD
+walk: normal: Settings › Weather units › Format › Thousands marks, $1,234.00
+walk: normal: Settings › Weather units › Format › Energy, Region default: Kilojoules (kJ)
+walk: normal: Settings › Weather units › Format › Date format, Region default: 19/12/2026
+walk: normal: Settings › Weather units › Format › Time format, Region default: 12-hour
+walk: normal: Settings › Weather units › Format › First day of the week, Region default: Monday
+walk: normal: Settings › Today screen
+walk: normal: Settings › Today screen › Wind
+walk: normal: Settings › Today screen › Rain
+walk: normal: Settings › Today screen › Air quality
+walk: normal: Settings › Today screen › Humidity
+walk: normal: Settings › Today screen › UV index
+walk: normal: Settings › Today screen › Visibility
+walk: normal: Settings › Today screen › Pressure
+walk: normal: Settings › Today screen › Feels like
+walk: normal: Settings › Today screen › Sunrise and sunset
+walk: normal: Settings › Today screen › Moon
+walk: normal: Settings › Today screen › Fire danger
+walk: normal: Settings › Today screen › Pollen
+walk: normal: Settings › Connection check
+walk: normal: Settings › Notifications
+walk: normal: Settings › Notifications › Weather warnings
+walk: normal: Settings › Notifications › Emergencies get through Do Not Disturb
+walk: normal: Settings › Notifications › Cancel
+walk: normal: Settings › Notifications › Which places, All my places
+walk: normal: Settings › Notifications › Check every, 30 minutes
+walk: normal: Settings › Notifications › Rain starting soon
+walk: normal: Settings › Notifications › Daily forecast, Off
+walk: normal: Settings › Notifications › Notification settings
+walk: normal: Settings › Permissions
+walk: normal: Settings › Permissions › Notifications, Allowed. For BOM warnings, rain starting soon and the morning forecast (pick which in Notification settings).
+walk: normal: Settings › Permissions › Through Do Not Disturb, Not allowed. Lets emergency warnings (cyclones, the most serious storms) sound even when Do Not Disturb is on. Only if you turn on "Emergencies get through Do Not Disturb" in Notification settings.
+walk: normal: Settings › Permissions › Battery, Not allowed. Lets Android run Weather's warning checks and widget updates on time. Without it, Android may hold them back to save battery, so a warning can come late.
+walk: normal: Settings › Permissions › Internet, Allowed. To ask BOM and Open-Meteo for the weather, and your Plenty Connect server for your places if you use one. Android gives every app this one: it can't be turned off.
+walk: normal: Settings › Permissions › App permissions
+walk: normal: Settings › Make it yours
+walk: normal: Settings › Make it yours › Widgets. 0 on your home screen
+walk: normal: Settings › Make it yours › Widgets. 0 on your home screen › Add a widget
+walk: normal: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets, Every hour
+walk: normal: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets now
+walk: normal: Settings › Make it yours › Add the Quick Settings tile
+walk: normal: Settings › Make it yours › Theme, Follow phone
+walk: normal: Settings › Make it yours › App colour
+walk: normal: Settings › Make it yours › Accent
+walk: normal: Settings › Make it yours › Same colours in every Plenty app
+walk: normal: Settings › Make it yours › Style, Plenty
+walk: normal: Settings › Make it yours › Corners, Round
+walk: normal: Settings › Make it yours › Spacing, Normal
+walk: normal: Settings › Make it yours › Names under the tabs, Always
+walk: normal: Settings › Accessibility
+walk: normal: Settings › Accessibility › Text size, Normal
+walk: normal: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: normal: Settings › Accessibility › Bold text
+walk: normal: Settings › Accessibility › High contrast
+walk: normal: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: normal: Settings › Accessibility › Easier reading spacing
+walk: normal: Settings › Accessibility › Show ticks on switches
+walk: normal: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: normal: Settings › Accessibility › Bigger buttons
+walk: normal: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: normal: Settings › Accessibility › No swiping
+walk: normal: Settings › Accessibility › Less motion
+walk: normal: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: normal: Settings › Accessibility › Messages stay longer
+walk: normal: Settings › Accessibility › Phone's accessibility settings
+walk: normal: Settings › Language and region
+walk: normal: Settings › Language and region › Language, English
+walk: normal: Settings › Language and region › Region, As the phone: Australia
+walk: normal: Settings › Language and region › Format
+walk: normal: Settings › Format
+walk: normal: Settings › Privacy and security
+walk: normal: Settings › Help
+walk: normal: Settings › Help › Where does the weather come from?
+walk: normal: Settings › Help › How do I add a place?
+walk: normal: Settings › Help › Why didn't I get a warning?
+walk: normal: Settings › Help › Is it really free? What's the catch?
+walk: normal: Settings › Help › Do I need a server or an account?
+walk: normal: Settings › Help › How do I keep my things safe?
+walk: normal: Settings › Help › How do I get updates?
+walk: normal: Settings › Help › More help on the web
+walk: normal: Settings › About
+walk: normal: Settings › About › App version, 0.22.0
+walk: normal: Settings › About › Core version, 0.33.0
+walk: normal: Settings › About › Made by, Plenty Software
+walk: normal: Settings › About › What's new
+walk: normal: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: normal: Settings › About › Privacy
+walk: normal: Settings › Plenty Software
+119 screenshots, 0 problems: out/report.md
 ```
