@@ -1,133 +1,133 @@
 # screens-small-phone: success
 
-- commit: 6c7b6216449f1ecff7004ff9f35903657b506db0
+- commit: ef21c895dcc6333ffd0a1dd448ed21d91351bf36
 - ref: main
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/49731964959
-- time: 2026-12-16T07:27:13Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50455093736
+- time: 2026-12-19T07:38:39Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1052:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1052:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1182:50 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1342:62 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1342:65 'static field CONTENT_ITEM_TYPE: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1343:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:50 'static field PROTOCOL: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/Converters.kt:41:34 Condition is always 'false'.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:21:97 Unchecked cast of 'MutableList<Contact?>' to 'ArrayList<Contact>'.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:78:46 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:150:67 Unchecked cast of 'MutableList<Long?>' to 'ArrayList<Long>'.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:25:26 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:38:71 'field locale: Locale!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:44:16 'field locale: Locale!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:28 'static field PROTOCOL_SKYPE: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:28 'static field PROTOCOL_GOOGLE_TALK: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:28 'static field PROTOCOL_QQ: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:28 'static field PROTOCOL_JABBER: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:171:66 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:40 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:64 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:68:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/SimpleContact.kt:88:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:242:34 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/models/contacts/Contact.kt:261:38 'static fun compare(p0: String!, p1: String!): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/FingerprintTab.kt:22:35 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:20:37 'constructor(): Handler' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/MyRecyclerView.kt:232:23 'val adapterPosition: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/RenamePatternTab.kt:135:24 Java type mismatch: inferred type is 'Date?', but 'Date' was expected.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuItemPopup.kt:124:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:35 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:332:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:221:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyEverything.kt:590:26 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/share/PlentyTransferActivity.kt:333:52 Condition is always 'true'.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:436:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:156:16 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:344:20 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-
-> Task :plenty-apps:commons:compileDebugJavaWithJavac
-> Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarDebug
-> Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-
-> Task :app:compileFossDebugKotlin
-w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/Bom.kt:214:45 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
-w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/PlaceAdder.kt:56:18 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/RadarPanel.kt:58:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-weather/plenty-weather/app/src/main/kotlin/org/plentysoftware/weather/RadarPanel.kt:142:16 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-
-> Task :app:compileFossDebugJavaWithJavac
-> Task :app:compressFossDebugJavaRes
-> Task :app:mergeFossDebugJavaResource
-> Task :app:dexBuilderFossDebug
-> Task :app:mergeProjectDexFossDebug
-> Task :app:mergeLibDexFossDebug
-> Task :app:packageFossDebug
-> Task :app:createFossDebugApkListingFileRedirect
-> Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797401224085.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 1m 45s
-62 actionable tasks: 62 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-Screen: small-phone, 720x1280, text 1x
-
-## light
-
-- test data from tools/screens_seed.sh: added
-- light: main screen: opened Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
-- light: tab Week, tab 3 of 5: opened Today: Light showers, low 73°, high 89°, 59% chance of rain
-
-## dark (true black)
-
-- test data from tools/screens_seed.sh: added
-
-## The icon on the home screen
-
-6 problems
+walk: small-phone: Settings › Places › Pick on a map › Zoom in
+walk: small-phone: Settings › Places › Pick on a map › Zoom out
+walk: small-phone: Settings › Places › Pick on a map › Add
+walk: small-phone: Settings › Places › Enter coordinates or paste a map link
+walk: small-phone: Settings › Places › Import from Plenty Maps
+walk: small-phone: Settings › Weather sources
+walk: small-phone: Settings › Weather sources › Forecast and written outlook, BOM
+walk: small-phone: Settings › Weather sources › Hourly and 14 days, Best match
+walk: small-phone: Settings › Weather sources › Current conditions, Nearest BOM station
+walk: small-phone: Settings › Weather sources › Rain radar, BOM
+walk: small-phone: Settings › Weather sources › Warnings, BOM
+walk: small-phone: Settings › Weather sources › Air quality and pollen, Open-Meteo
+walk: small-phone: Settings › Weather sources › How to reach Open-Meteo, Free service
+walk: small-phone: Settings › Weather units
+walk: small-phone: Settings › Weather units › Wind, From Format: km/h
+walk: small-phone: Settings › Weather units › Pressure, From Format: hPa
+walk: small-phone: Settings › Weather units › Format
+walk: small-phone: Settings › Weather units › Format › Units, Region default: Metric
+walk: small-phone: Settings › Weather units › Format › Temperature, Region default: Celsius (°C)
+walk: small-phone: Settings › Weather units › Format › Currency, Region default: AUD
+walk: small-phone: Settings › Weather units › Format › Thousands marks, $1,234.00
+walk: small-phone: Settings › Weather units › Format › Energy, Region default: Kilojoules (kJ)
+walk: small-phone: Settings › Weather units › Format › Date format, Region default: 19/12/2026
+walk: small-phone: Settings › Weather units › Format › Time format, Region default: 12-hour
+walk: small-phone: Settings › Weather units › Format › First day of the week, Region default: Monday
+walk: small-phone: Settings › Today screen
+walk: small-phone: Settings › Today screen › Wind
+walk: small-phone: Settings › Today screen › Rain
+walk: small-phone: Settings › Today screen › Air quality
+walk: small-phone: Settings › Today screen › Humidity
+walk: small-phone: Settings › Today screen › UV index
+walk: small-phone: Settings › Today screen › Visibility
+walk: small-phone: Settings › Today screen › Pressure
+walk: small-phone: Settings › Today screen › Feels like
+walk: small-phone: Settings › Today screen › Sunrise and sunset
+walk: small-phone: Settings › Today screen › Moon
+walk: small-phone: Settings › Today screen › Fire danger
+walk: small-phone: Settings › Today screen › Pollen
+walk: small-phone: Settings › Connection check
+walk: small-phone: Settings › Notifications
+walk: small-phone: Settings › Notifications › Weather warnings
+walk: small-phone: Settings › Notifications › Emergencies get through Do Not Disturb
+walk: small-phone: Settings › Notifications › Cancel
+walk: small-phone: Settings › Notifications › Which places, All my places
+walk: small-phone: Settings › Notifications › Check every, 30 minutes
+walk: small-phone: Settings › Notifications › Rain starting soon
+walk: small-phone: Settings › Notifications › Daily forecast, Off
+walk: small-phone: Settings › Notifications › Notification settings
+walk: small-phone: Settings › Permissions
+walk: small-phone: Settings › Permissions › Notifications, Allowed. For BOM warnings, rain starting soon and the morning forecast (pick which in Notification settings).
+walk: small-phone: Settings › Permissions › Through Do Not Disturb, Not allowed. Lets emergency warnings (cyclones, the most serious storms) sound even when Do Not Disturb is on. Only if you turn on "Emergencies get through Do Not Disturb" in Notification settings.
+walk: small-phone: Settings › Permissions › Battery, Not allowed. Lets Android run Weather's warning checks and widget updates on time. Without it, Android may hold them back to save battery, so a warning can come late.
+walk: small-phone: Settings › Permissions › Internet, Allowed. To ask BOM and Open-Meteo for the weather, and your Plenty Connect server for your places if you use one. Android gives every app this one: it can't be turned off.
+walk: small-phone: Settings › Permissions › App permissions
+walk: small-phone: Settings › Make it yours
+walk: small-phone: Settings › Make it yours › Widgets. 0 on your home screen
+walk: small-phone: Settings › Make it yours › Widgets. 0 on your home screen › Add a widget
+walk: small-phone: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets, Every hour
+walk: small-phone: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets now
+walk: small-phone: Settings › Make it yours › Add the Quick Settings tile
+walk: small-phone: Settings › Make it yours › Theme, Follow phone
+walk: small-phone: Settings › Make it yours › App colour
+walk: small-phone: Settings › Make it yours › Accent
+walk: small-phone: Settings › Make it yours › Same colours in every Plenty app
+walk: small-phone: Settings › Make it yours › Style, Plenty
+walk: small-phone: Settings › Make it yours › Corners, Round
+walk: small-phone: Settings › Make it yours › Spacing, Normal
+walk: small-phone: Settings › Make it yours › Names under the tabs, Always
+walk: small-phone: Settings › Accessibility
+walk: small-phone: Settings › Accessibility › Text size, Normal
+walk: small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: small-phone: Settings › Accessibility › Bold text
+walk: small-phone: Settings › Accessibility › High contrast
+walk: small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: small-phone: Settings › Accessibility › Easier reading spacing
+walk: small-phone: Settings › Accessibility › Show ticks on switches
+walk: small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: small-phone: Settings › Accessibility › Bigger buttons
+walk: small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: small-phone: Settings › Accessibility › No swiping
+walk: small-phone: Settings › Accessibility › Less motion
+walk: small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: small-phone: Settings › Accessibility › Messages stay longer
+walk: small-phone: Settings › Accessibility › Phone's accessibility settings
+walk: small-phone: Settings › Language and region
+walk: small-phone: Settings › Language and region › Language, English
+walk: small-phone: Settings › Language and region › Region, As the phone: Australia
+walk: small-phone: Settings › Language and region › Format
+walk: small-phone: Settings › Format
+walk: small-phone: Settings › Privacy and security
+walk: small-phone: Settings › Privacy and security › App lock, Off
+walk: small-phone: Settings › Privacy and security › Hide from screenshots
+walk: small-phone: Settings › Privacy and security › Bureau of Meteorology. Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off.
+walk: small-phone: Settings › Privacy and security › Bureau of Meteorology
+walk: small-phone: Settings › Privacy and security › Hourly detail, the 14 days, the next hour, air quality and place search (api.open-meteo.com, or your own key or server). The weather can't be shown without it.
+walk: small-phone: Settings › Privacy and security › OpenStreetMap. The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates.
+walk: small-phone: Settings › Privacy and security › OpenStreetMap
+walk: small-phone: Settings › Privacy and security › Offline mode
+walk: small-phone: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: small-phone: Settings › Privacy and security › Rough location for outside services
+walk: small-phone: Settings › Privacy and security › What this app sent. 7 addresses this month
+walk: small-phone: Settings › Privacy and security › Share today's forecast
+walk: small-phone: Settings › Help
+walk: small-phone: Settings › Help › Where does the weather come from?
+walk: small-phone: Settings › Help › How do I add a place?
+walk: small-phone: Settings › Help › Why didn't I get a warning?
+walk: small-phone: Settings › Help › Is it really free? What's the catch?
+walk: small-phone: Settings › Help › Do I need a server or an account?
+walk: small-phone: Settings › Help › How do I keep my things safe?
+walk: small-phone: Settings › Help › How do I get updates?
+walk: small-phone: Settings › Help › More help on the web
+walk: small-phone: Settings › About
+walk: small-phone: Settings › About › App version, 0.22.0
+walk: small-phone: Settings › About › Core version, 0.33.0
+walk: small-phone: Settings › About › Made by, Plenty Software
+walk: small-phone: Settings › About › What's new
+walk: small-phone: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: small-phone: Settings › About › Privacy
+walk: small-phone: Settings › Plenty Software
+130 screenshots, 0 problems: out/report.md
 ```

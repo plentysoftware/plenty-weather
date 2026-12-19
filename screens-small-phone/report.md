@@ -1,97 +1,301 @@
-# Screen check: org.plentysoftware.weather.debug
+# Screens check: org.plentysoftware.weather.debug
 
 ## Problems
 
-- The screenshot for **light: tab Radar, tab 4 of 5** came out empty
-- The screenshot for **light: tab Alerts, tab 5 of 5** came out empty
-- The screenshot for **light: settings** came out empty
-- The screenshot for **dark (true black): main screen** came out empty
-- The screenshot for **dark (true black): settings** came out empty
-- The screenshot for **app drawer** came out empty
-Screen: small-phone, 720x1280, text 1x
+None.
 
+The app's language: en-AU.
 
-## light
+## small-phone
 
-
-![light: first open 1](shots/001-light-first-open-1.png)  
-light: first open 1
-
-![light: first open 2](shots/002-light-first-open-2.png)  
-light: first open 2
-
-![light: first open 3](shots/003-light-first-open-3.png)  
-light: first open 3
-
-![light: first open 4](shots/004-light-first-open-4.png)  
-light: first open 4
-
-- test data from tools/screens_seed.sh: added
-
-![light: main screen](shots/005-light-main-screen.png)  
-light: main screen
-
-![light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.](shots/006-light-main-screen-warning-severe-thunderstorm-warning-for-to.png)  
-light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
-
-- light: main screen: opened Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts.
-
-![light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Bohle Plains](shots/007-light-main-screen-warning-severe-thunderstorm-warning-for-to.png)  
-light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Bohle Plains
-
-![light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Settings](shots/008-light-main-screen-warning-severe-thunderstorm-warning-for-to.png)  
-light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Settings
-
-![light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Cairns (changed)](shots/009-light-main-screen-warning-severe-thunderstorm-warning-for-to.png)  
-light: main screen: Warning: Severe Thunderstorm Warning for Townsville and Herbert and Lower Burdekin. Opens Alerts. > Cairns (changed)
-
-![light: tab Today, tab 1 of 5](shots/010-light-tab-today-tab-1-of-5.png)  
-light: tab Today, tab 1 of 5
-
-![light: tab Hourly, tab 2 of 5](shots/011-light-tab-hourly-tab-2-of-5.png)  
-light: tab Hourly, tab 2 of 5
-
-![light: tab Week, tab 3 of 5](shots/012-light-tab-week-tab-3-of-5.png)  
-light: tab Week, tab 3 of 5
-
-![light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain](shots/013-light-tab-week-tab-3-of-5-today-light-showers-low-73-high-89.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain
-
-- light: tab Week, tab 3 of 5: opened Today: Light showers, low 73°, high 89°, 59% chance of rain
-
-![light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Cairns](shots/014-light-tab-week-tab-3-of-5-today-light-showers-low-73-high-89.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Cairns
-
-![light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Settings](shots/015-light-tab-week-tab-3-of-5-today-light-showers-low-73-high-89.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Settings
-
-![light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Bohle Plains (changed)](shots/016-light-tab-week-tab-3-of-5-today-light-showers-low-73-high-89.png)  
-light: tab Week, tab 3 of 5: Today: Light showers, low 73°, high 89°, 59% chance of rain > Bohle Plains (changed)
-
-![light: tab Radar, tab 4 of 5](shots/017-light-tab-radar-tab-4-of-5.png)  
-light: tab Radar, tab 4 of 5
-
-![light: tab Alerts, tab 5 of 5](shots/018-light-tab-alerts-tab-5-of-5.png)  
-light: tab Alerts, tab 5 of 5
-
-![light: settings](shots/019-light-settings.png)  
-light: settings
-
-
-## dark (true black)
-
-
-- test data from tools/screens_seed.sh: added
-
-![dark (true black): main screen](shots/020-dark-true-black-main-screen.png)  
-dark (true black): main screen
-
-![dark (true black): settings](shots/021-dark-true-black-settings.png)  
-dark (true black): settings
-
-
-## The icon on the home screen
-
-
-![app drawer](shots/022-app-drawer.png)  
-app drawer
+- `001.png` small-phone: Join Plenty Connect
+- `002.png` small-phone: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` small-phone: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` small-phone: main screen
+- `005.png` small-phone: the Hourly tab
+  - Hourly tab: pictured
+- `006.png` small-phone: the Week tab
+  - Week tab: pictured
+- `007.png` small-phone: the Radar tab
+  - Radar tab: pictured
+- `008.png` small-phone: Settings
+- `009.png` small-phone: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `010.png` small-phone: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `011.png` small-phone: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `012.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `013.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `014.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `015.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, Not locked (over the page)
+  - Lock the sync files, Not locked: changed the page
+- `016.png` small-phone: Settings › Your data
+  - Your data: opened Your data
+- `017.png` small-phone: Settings › Your data › Choose what to export (over the page)
+  - Choose what to export: opened a dialog
+  - Choose what to import: opened another app or Android's own screen
+- `018.png` small-phone: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `019.png` small-phone: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+  - Share: did nothing on screen
+- `020.png` small-phone: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+- `021.png` small-phone: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `022.png` small-phone: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `023.png` small-phone: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `024.png` small-phone: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `025.png` small-phone: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `026.png` small-phone: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `027.png` small-phone: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+  - Restore from a backup: did nothing on screen
+- `028.png` small-phone: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `029.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `030.png` small-phone: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `031.png` small-phone: Settings › Places
+  - Places: opened Places
+- `032.png` small-phone: Settings › Places › More for Bohle Plains (over the page)
+  - More for Bohle Plains: opened a dialog
+- `033.png` small-phone: Settings › Places › More for Cairns (over the page)
+  - More for Cairns: opened a dialog
+- `034.png` small-phone: Settings › Places › More for London (over the page)
+  - More for London: opened a dialog
+- `035.png` small-phone: Settings › Places › Use my location (over the page)
+  - Use my location: opened a dialog
+- `036.png` small-phone: Settings › Places › Pick on a map
+  - Pick on a map: opened Pick on a map
+- `037.png` small-phone: Settings › Places › Pick on a map › Map. Tap to drop the pin (over the page)
+  - Map. Tap to drop the pin: changed the page
+  - Zoom in: did nothing on screen
+  - Zoom out: did nothing on screen
+- `038.png` small-phone: Settings › Places › Pick on a map › Add (back to Places)
+  - Add: closed Pick on a map, back to Places
+  - (opened Pick on a map again to carry on)
+- `039.png` small-phone: Settings › Places › Enter coordinates or paste a map link (over the page)
+  - Enter coordinates or paste a map link: opened a dialog
+- `040.png` small-phone: Settings › Places › Import from Plenty Maps (over the page)
+  - Import from Plenty Maps: opened a dialog
+- `041.png` small-phone: Settings › Weather sources
+  - Weather sources: opened Weather sources
+- `042.png` small-phone: Settings › Weather sources › Forecast and written outlook, BOM (over the page)
+  - Forecast and written outlook, BOM: opened a dialog
+- `043.png` small-phone: Settings › Weather sources › Hourly and 14 days, Best match (a list of 9)
+  - Hourly and 14 days, Best match: opened a list of 9 choices
+- `044.png` small-phone: Settings › Weather sources › Current conditions, Nearest BOM station (over the page)
+  - Current conditions, Nearest BOM station: opened a dialog
+- `045.png` small-phone: Settings › Weather sources › Rain radar, BOM (over the page)
+  - Rain radar, BOM: opened a dialog
+- `046.png` small-phone: Settings › Weather sources › Warnings, BOM (over the page)
+  - Warnings, BOM: opened a dialog
+- `047.png` small-phone: Settings › Weather sources › Air quality and pollen, Open-Meteo (over the page)
+  - Air quality and pollen, Open-Meteo: opened a dialog
+- `048.png` small-phone: Settings › Weather sources › How to reach Open-Meteo, Free service (over the page)
+  - How to reach Open-Meteo, Free service: opened a dialog
+- `049.png` small-phone: Settings › Weather units
+  - Weather units: opened Weather units
+- `050.png` small-phone: Settings › Weather units › Wind, From Format: km/h (over the page)
+  - Wind, From Format: km/h: opened a dialog
+- `051.png` small-phone: Settings › Weather units › Pressure, From Format: hPa (over the page)
+  - Pressure, From Format: hPa: opened a dialog
+- `052.png` small-phone: Settings › Weather units › Format
+  - Format: opened Format
+- `053.png` small-phone: Settings › Weather units › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `054.png` small-phone: Settings › Weather units › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `055.png` small-phone: Settings › Weather units › Format › Currency, Region default: AUD (a list of 9)
+  - Currency, Region default: AUD: opened a list of 9 choices
+- `056.png` small-phone: Settings › Weather units › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `057.png` small-phone: Settings › Weather units › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `058.png` small-phone: Settings › Weather units › Format › Date format, Region default: 19/12/2026 (a list of 9)
+  - Date format, Region default: 19/12/2026: opened a list of 9 choices
+- `059.png` small-phone: Settings › Weather units › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `060.png` small-phone: Settings › Weather units › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `061.png` small-phone: Settings › Today screen
+  - Today screen: opened Today screen
+- `062.png` small-phone: Settings › Today screen › Wind (switched)
+  - Wind: switched on, then back
+- `063.png` small-phone: Settings › Today screen › Rain (switched)
+  - Rain: switched on, then back
+- `064.png` small-phone: Settings › Today screen › Air quality (switched)
+  - Air quality: switched on, then back
+- `065.png` small-phone: Settings › Today screen › Humidity (switched)
+  - Humidity: switched on, then back
+- `066.png` small-phone: Settings › Today screen › UV index (switched)
+  - UV index: switched (no change shown), then back
+- `067.png` small-phone: Settings › Today screen › Visibility (switched)
+  - Visibility: switched on, then back
+- `068.png` small-phone: Settings › Today screen › Pressure (switched)
+  - Pressure: switched on, then back
+- `069.png` small-phone: Settings › Today screen › Feels like (switched)
+  - Feels like: switched on, then back
+- `070.png` small-phone: Settings › Today screen › Sunrise and sunset (switched)
+  - Sunrise and sunset: switched on, then back
+- `071.png` small-phone: Settings › Today screen › Moon (switched)
+  - Moon: switched on, then back
+- `072.png` small-phone: Settings › Today screen › Fire danger (switched)
+  - Fire danger: switched on, then back
+- `073.png` small-phone: Settings › Today screen › Pollen (switched)
+  - Pollen: switched on, then back
+  - Connection check: did nothing on screen
+- `074.png` small-phone: Settings › Notifications
+  - Notifications: opened Notifications
+- `075.png` small-phone: Settings › Notifications › Weather warnings (switched)
+  - Weather warnings: switched on, then back
+- `076.png` small-phone: Settings › Notifications › Emergencies get through Do Not Disturb (switched)
+  - Emergencies get through Do Not Disturb: switched on, then back
+- `077.png` small-phone: Settings › Notifications › Cancel (over the page)
+  - Cancel: changed the page
+- `078.png` small-phone: Settings › Notifications › Which places, All my places (over the page)
+  - Which places, All my places: opened a dialog
+- `079.png` small-phone: Settings › Notifications › Check every, 30 minutes (over the page)
+  - Check every, 30 minutes: opened a dialog
+- `080.png` small-phone: Settings › Notifications › Rain starting soon (switched)
+  - Rain starting soon: switched (no change shown), then back
+- `081.png` small-phone: Settings › Notifications › Daily forecast, Off (a list of 9)
+  - Daily forecast, Off: opened a list of 9 choices
+  - Notification settings: opened another app or Android's own screen
+- `082.png` small-phone: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. For BOM warnings, rain starting soon and the morning forecast (pick which in Notification settings).: opened another app or Android's own screen
+  - Through Do Not Disturb, Not allowed. Lets emergency warnings (cyclones, the most serious storms) sound even when Do Not Disturb is on. Only if you turn on "Emergencies get through Do Not Disturb" in Notification settings.: opened another app or Android's own screen
+  - Battery, Not allowed. Lets Android run Weather's warning checks and widget updates on time. Without it, Android may hold them back to save battery, so a warning can come late.: did nothing on screen
+  - Internet, Allowed. To ask BOM and Open-Meteo for the weather, and your Plenty Connect server for your places if you use one. Android gives every app this one: it can't be turned off.: did nothing on screen
+  - App permissions: opened another app or Android's own screen
+- `083.png` small-phone: Settings › Make it yours
+  - Make it yours: opened Make it yours
+- `084.png` small-phone: Settings › Make it yours › Widgets. 0 on your home screen
+  - Widgets. 0 on your home screen: opened Widgets
+  - Add a widget: opened another app or Android's own screen
+- `085.png` small-phone: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets, Every hour (over the page)
+  - Update widgets, Every hour: opened a dialog
+- `086.png` small-phone: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets now (over the page)
+  - Update widgets now: changed the page
+  - Add the Quick Settings tile: did nothing on screen
+- `087.png` small-phone: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `088.png` small-phone: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `089.png` small-phone: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `090.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `091.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `092.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `093.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `094.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Names under the tabs, Always: opened a dialog
+- `095.png` small-phone: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `096.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `097.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `098.png` small-phone: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `099.png` small-phone: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `100.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `101.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `102.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `103.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `104.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `105.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `106.png` small-phone: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `107.png` small-phone: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `108.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `109.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `110.png` small-phone: Settings › Language and region
+  - Language and region: opened Language and region
+- `111.png` small-phone: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `112.png` small-phone: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+  - Region, As the phone: Australia: opened a list of 9 choices
+- `113.png` small-phone: Settings › Language and region › Format
+  - Format: opened Format
+- `114.png` small-phone: Settings › Format
+  - Format: opened Format
+- `115.png` small-phone: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `116.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `117.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `118.png` small-phone: Settings › Privacy and security › Bureau of Meteorology. Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off. (switched)
+  - Bureau of Meteorology. Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off.: switched on, then back
+- `119.png` small-phone: Settings › Privacy and security › Bureau of Meteorology (switched)
+  - Bureau of Meteorology: switched on, then back
+  - Hourly detail, the 14 days, the next hour, air quality and place search (api.open-meteo.com, or your own key or server). The weather can't be shown without it.: did nothing on screen
+- `120.png` small-phone: Settings › Privacy and security › OpenStreetMap. The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates. (switched)
+  - OpenStreetMap. The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates.: switched on, then back
+- `121.png` small-phone: Settings › Privacy and security › OpenStreetMap (switched)
+  - OpenStreetMap: switched on, then back
+- `122.png` small-phone: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `123.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `124.png` small-phone: Settings › Privacy and security › Rough location for outside services (switched)
+  - Rough location for outside services: switched on, then back
+- `125.png` small-phone: Settings › Privacy and security › What this app sent. 7 addresses this month
+  - What this app sent. 7 addresses this month: opened What this app sent
+- `126.png` small-phone: Settings › Privacy and security › Share today's forecast (switched)
+  - Share today's forecast: switched on, then back
+- `127.png` small-phone: Settings › Help
+  - Help: opened Help
+  - Where does the weather come from?: did nothing on screen
+  - How do I add a place?: did nothing on screen
+  - Why didn't I get a warning?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `128.png` small-phone: Settings › About
+  - About: opened About
+- `129.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `130.png` small-phone: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
