@@ -1,9 +1,9 @@
 # household-rust-release: success
 
-- commit: b570cf7bf1c7f22e9b70249d21f69c3358ffe8da
+- commit: ef21c895dcc6333ffd0a1dd448ed21d91351bf36
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50394636066
-- time: 2026-12-18T22:17:25Z
+- run: https://github.com/plentysoftware/plenty-weather/actions/runs/50452776103
+- time: 2026-12-19T06:30:37Z
 
 ## Errors
 ```
@@ -80,13 +80,13 @@ w: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-conn
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:compileFossReleaseArtProfile
 > Task :app:convertShrunkResourcesToBinaryFossRelease
+> Task :app:compileFossReleaseArtProfile
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797631445786.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797661026120.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-weather/plenty-weather/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -96,7 +96,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 9s
+BUILD SUCCESSFUL in 3m 20s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.weather before its first start (su)
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:WtS-ZC_mwbyWjFq-AIq4l8SqFoe91ata2ts_2U5AF1x7IfKwpw", "dev_AL1hv8f2.", "removed", null], ["s1:I5MbQhhhJ-i5_Lu6khaFz0ymcyR0H_z1o49dOMPTrRAzmvlWiTk", "dev_Dd5dKZRW.", "on", null], ["s1:uQWl7GlvyfRy6GxPJexGl6fntVZnXz5fffgMCiDL5SD38RYE_eqOXUCI79S2bpZzp_2NiWj1", "dev_GDqcNQnt.", "on", null]], "records": {"weather": {"per_AzFn7lTn.": 2}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:7w0PY8tqo4pQ0rGN-45WIKCrwm0XuuBhemqLHX7X2j9EZSawVg", "dev_0PhozksP.", "removed", null], ["s1:yyLAm4CiwELb6MDSdGPv3Ka99kwh-6aAk1vOK_Z8XpfpGckKaeA", "dev_wL6ET89A.", "on", null], ["s1:RNHzWwe0rV8pkVj4U98gF1pefGzjuotA-tZHvSqFYD_2nGl0ivWsDnJ2LrnF-OJSLDzI67kg", "dev_f-ps79Zb.", "on", null]], "records": {"weather": {"per_0ANOF1X_.": 2}}}
 - screenshots allowed in org.plentysoftware.weather before its first start (su)
-- uninstalled and installed again: {"devices": [["s1:WtS-ZC_mwbyWjFq-AIq4l8SqFoe91ata2ts_2U5AF1x7IfKwpw", "dev_AL1hv8f2.", "removed", null], ["s1:I5MbQhhhJ-i5_Lu6khaFz0ymcyR0H_z1o49dOMPTrRAzmvlWiTk", "dev_Dd5dKZRW.", "on", null], ["s1:uQWl7GlvyfRy6GxPJexGl6fntVZnXz5fffgMCiDL5SD38RYE_eqOXUCI79S2bpZzp_2NiWj1", "dev_GDqcNQnt.", "on", null]], "records": {"weather": {"per_AzFn7lTn.": 2}}}
+- uninstalled and installed again: {"devices": [["s1:7w0PY8tqo4pQ0rGN-45WIKCrwm0XuuBhemqLHX7X2j9EZSawVg", "dev_0PhozksP.", "removed", null], ["s1:yyLAm4CiwELb6MDSdGPv3Ka99kwh-6aAk1vOK_Z8XpfpGckKaeA", "dev_wL6ET89A.", "on", null], ["s1:RNHzWwe0rV8pkVj4U98gF1pefGzjuotA-tZHvSqFYD_2nGl0ivWsDnJ2LrnF-OJSLDzI67kg", "dev_f-ps79Zb.", "on", null]], "records": {"weather": {"per_0ANOF1X_.": 2}}}
 3 problems
 ```
