@@ -2,7 +2,7 @@
 
 ## Problems
 
-- large-text: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 041.png)
+None.
 
 The app's language: en-AU.
 
@@ -95,176 +95,190 @@ The app's language: en-AU.
   - Map. Tap to drop the pin: changed the page
   - Zoom in: did nothing on screen
   - Zoom out: did nothing on screen
-  - Add: did nothing on screen
-  - (came back to Pick on a map, not Places)
-  - (came back to Pick on a map, not Settings)
-  - PROBLEM: large-text: Settings › Places: the walk lost its place: it was on Pick on a map, not Settings (picture 041.png)
-  - (brought the app back to Settings, Places skipped: carrying on)
+- `041.png` large-text: Settings › Places › Pick on a map › Add (back to Places)
+  - Add: closed Pick on a map, back to Places
+  - (opened Pick on a map again to carry on)
+- `042.png` large-text: Settings › Places › Enter coordinates or paste a map link (over the page)
+  - Enter coordinates or paste a map link: opened a dialog
+- `043.png` large-text: Settings › Places › Import from Plenty Maps (over the page)
+  - Import from Plenty Maps: opened a dialog
   - Weather sources: did nothing on screen
-- `042.png` large-text: Settings › Weather units
+- `044.png` large-text: Settings › Weather units
   - Weather units: opened Weather units
-- `043.png` large-text: Settings › Weather units › Wind, From Format: km/h (over the page)
+- `045.png` large-text: Settings › Weather units › Wind, From Format: km/h (over the page)
   - Wind, From Format: km/h: opened a dialog
-- `044.png` large-text: Settings › Weather units › Pressure, From Format: hPa (over the page)
+- `046.png` large-text: Settings › Weather units › Pressure, From Format: hPa (over the page)
   - Pressure, From Format: hPa: opened a dialog
-- `045.png` large-text: Settings › Weather units › Format
+- `047.png` large-text: Settings › Weather units › Format
   - Format: opened Format
-- `046.png` large-text: Settings › Weather units › Format › Units, Region default: Metric (over the page)
+- `048.png` large-text: Settings › Weather units › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `047.png` large-text: Settings › Weather units › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `049.png` large-text: Settings › Weather units › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `048.png` large-text: Settings › Weather units › Format › Currency, Region default: AUD (a list of 9)
+- `050.png` large-text: Settings › Weather units › Format › Currency, Region default: AUD (a list of 9)
   - Currency, Region default: AUD: opened a list of 9 choices
-- `049.png` large-text: Settings › Weather units › Format › Thousands marks, $1,234.00 (over the page)
+- `051.png` large-text: Settings › Weather units › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `050.png` large-text: Settings › Weather units › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `052.png` large-text: Settings › Weather units › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `051.png` large-text: Settings › Weather units › Format › Date format, Region default: 18/12/2026 (a list of 9)
-  - Date format, Region default: 18/12/2026: opened a list of 9 choices
-- `052.png` large-text: Settings › Weather units › Format › Time format, Region default: 12-hour (over the page)
+- `053.png` large-text: Settings › Weather units › Format › Date format, Region default: 19/12/2026 (a list of 9)
+  - Date format, Region default: 19/12/2026: opened a list of 9 choices
+- `054.png` large-text: Settings › Weather units › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `053.png` large-text: Settings › Weather units › Format › First day of the week, Region default: Monday (over the page)
+- `055.png` large-text: Settings › Weather units › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `054.png` large-text: Settings › Today screen
+- `056.png` large-text: Settings › Today screen
   - Today screen: opened Today screen
-- `055.png` large-text: Settings › Today screen › Wind (switched)
+- `057.png` large-text: Settings › Today screen › Wind (switched)
   - Wind: switched on, then back
-- `056.png` large-text: Settings › Today screen › Rain (switched)
+- `058.png` large-text: Settings › Today screen › Rain (switched)
   - Rain: switched on, then back
-- `057.png` large-text: Settings › Today screen › Air quality (switched)
+- `059.png` large-text: Settings › Today screen › Air quality (switched)
   - Air quality: switched on, then back
-- `058.png` large-text: Settings › Today screen › Humidity (switched)
+- `060.png` large-text: Settings › Today screen › Humidity (switched)
   - Humidity: switched on, then back
-- `059.png` large-text: Settings › Today screen › UV index (switched)
+- `061.png` large-text: Settings › Today screen › UV index (switched)
   - UV index: switched on, then back
-- `060.png` large-text: Settings › Today screen › Visibility (switched)
+- `062.png` large-text: Settings › Today screen › Visibility (switched)
   - Visibility: switched on, then back
-- `061.png` large-text: Settings › Today screen › Pressure (switched)
-  - Pressure: switched (no change shown), then back
-- `062.png` large-text: Settings › Today screen › Feels like (switched)
+- `063.png` large-text: Settings › Today screen › Pressure (switched)
+  - Pressure: switched on, then back
+- `064.png` large-text: Settings › Today screen › Feels like (switched)
   - Feels like: switched on, then back
-- `063.png` large-text: Settings › Today screen › Sunrise and sunset (switched)
+- `065.png` large-text: Settings › Today screen › Sunrise and sunset (switched)
   - Sunrise and sunset: switched on, then back
-- `064.png` large-text: Settings › Today screen › Moon (switched)
+- `066.png` large-text: Settings › Today screen › Moon (switched)
   - Moon: switched on, then back
-- `065.png` large-text: Settings › Today screen › Fire danger (switched)
+- `067.png` large-text: Settings › Today screen › Fire danger (switched)
   - Fire danger: switched on, then back
-- `066.png` large-text: Settings › Today screen › Pollen (switched)
+- `068.png` large-text: Settings › Today screen › Pollen (switched)
   - Pollen: switched on, then back
-- `067.png` large-text: Settings › Connection check (over the page)
+- `069.png` large-text: Settings › Connection check (over the page)
   - Connection check: opened a dialog
-- `068.png` large-text: Settings › Notifications
+- `070.png` large-text: Settings › Notifications
   - Notifications: opened Notifications
-- `069.png` large-text: Settings › Notifications › Weather warnings (switched)
+- `071.png` large-text: Settings › Notifications › Weather warnings (switched)
   - Weather warnings: switched on, then back
-- `070.png` large-text: Settings › Notifications › Emergencies get through Do Not Disturb (switched)
+- `072.png` large-text: Settings › Notifications › Emergencies get through Do Not Disturb (switched)
   - Emergencies get through Do Not Disturb: switched on, then back
-- `071.png` large-text: Settings › Notifications › Cancel (over the page)
+- `073.png` large-text: Settings › Notifications › Cancel (over the page)
   - Cancel: changed the page
-- `072.png` large-text: Settings › Notifications › Which places, All my places (over the page)
+- `074.png` large-text: Settings › Notifications › Which places, All my places (over the page)
   - Which places, All my places: opened a dialog
-- `073.png` large-text: Settings › Notifications › Check every, 30 minutes (over the page)
+- `075.png` large-text: Settings › Notifications › Check every, 30 minutes (over the page)
   - Check every, 30 minutes: opened a dialog
-- `074.png` large-text: Settings › Notifications › Rain starting soon (switched)
+- `076.png` large-text: Settings › Notifications › Rain starting soon (switched)
   - Rain starting soon: switched on, then back
-  - Daily forecast, Off: did nothing on screen
+- `077.png` large-text: Settings › Notifications › Daily forecast, Off (a list of 9)
+  - Daily forecast, Off: opened a list of 9 choices
   - Notification settings: opened another app or Android's own screen
-- `075.png` large-text: Settings › Permissions
+- `078.png` large-text: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed. For BOM warnings, rain starting soon and the morning forecast (pick which in Notification settings).: opened another app or Android's own screen
   - Through Do Not Disturb, Not allowed. Lets emergency warnings (cyclones, the most serious storms) sound even when Do Not Disturb is on. Only if you turn on "Emergencies get through Do Not Disturb" in Notification settings.: opened another app or Android's own screen
   - Battery, Not allowed. Lets Android run Weather's warning checks and widget updates on time. Without it, Android may hold them back to save battery, so a warning can come late.: did nothing on screen
-- `076.png` large-text: Settings › Make it yours
+  - Internet, Allowed. To ask BOM and Open-Meteo for the weather, and your Plenty Connect server for your places if you use one. Android gives every app this one: it can't be turned off.: did nothing on screen
+  - App permissions: opened another app or Android's own screen
+- `079.png` large-text: Settings › Make it yours
   - Make it yours: opened Make it yours
-- `077.png` large-text: Settings › Make it yours › Widgets. 0 on your home screen
+- `080.png` large-text: Settings › Make it yours › Widgets. 0 on your home screen
   - Widgets. 0 on your home screen: opened Widgets
   - Add a widget: opened another app or Android's own screen
-- `078.png` large-text: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets, Every hour (over the page)
+- `081.png` large-text: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets, Every hour (over the page)
   - Update widgets, Every hour: opened a dialog
-- `079.png` large-text: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets now (over the page)
+- `082.png` large-text: Settings › Make it yours › Widgets. 0 on your home screen › Update widgets now (over the page)
   - Update widgets now: changed the page
-- `080.png` large-text: Settings › Make it yours › Add the Quick Settings tile
+- `083.png` large-text: Settings › Make it yours › Add the Quick Settings tile
   - Add the Quick Settings tile: opened 
-- `081.png` large-text: Settings › Make it yours › Theme, Follow phone (over the page)
+- `084.png` large-text: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
   - App colour: did nothing on screen
-- `082.png` large-text: Settings › Make it yours › Accent (a list of 10)
+- `085.png` large-text: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `083.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `086.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
   - Style, Plenty: did nothing on screen
-- `084.png` large-text: Settings › Make it yours › Corners, Round (over the page)
+- `087.png` large-text: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `085.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
+- `088.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
   - Names under the tabs, Always: did nothing on screen
-- `086.png` large-text: Settings › Accessibility
+- `089.png` large-text: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `087.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
+- `090.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `088.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `091.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `089.png` large-text: Settings › Accessibility › Bold text (switched)
+- `092.png` large-text: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `090.png` large-text: Settings › Accessibility › High contrast (switched)
+- `093.png` large-text: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `091.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `094.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `092.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
+- `095.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `093.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
+- `096.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `094.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `097.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `095.png` large-text: Settings › Accessibility › Bigger buttons (switched)
+- `098.png` large-text: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `096.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `099.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `097.png` large-text: Settings › Accessibility › No swiping (switched)
+- `100.png` large-text: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `098.png` large-text: Settings › Accessibility › Less motion (switched)
+- `101.png` large-text: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `099.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `102.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `100.png` large-text: Settings › Accessibility › Messages stay longer (switched)
+- `103.png` large-text: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `101.png` large-text: Settings › Language and region
+- `104.png` large-text: Settings › Language and region
   - Language and region: opened Language and region
-- `102.png` large-text: Settings › Language and region › Language, English (over the page)
+- `105.png` large-text: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `103.png` large-text: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+- `106.png` large-text: Settings › Language and region › Region, As the phone: Australia (a list of 9)
   - Region, As the phone: Australia: opened a list of 9 choices
-- `104.png` large-text: Settings › Language and region › Format
+- `107.png` large-text: Settings › Language and region › Format
   - Format: opened Format
-- `105.png` large-text: Settings › Format
+- `108.png` large-text: Settings › Format
   - Format: opened Format
-- `106.png` large-text: Settings › Privacy and security
+- `109.png` large-text: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `107.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
+- `110.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `108.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
+- `111.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `109.png` large-text: Settings › Privacy and security › Bureau of Meteorology. Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off. (switched)
+- `112.png` large-text: Settings › Privacy and security › Bureau of Meteorology. Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off. (switched)
   - Bureau of Meteorology. Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off.: switched on, then back
-- `110.png` large-text: Settings › Privacy and security › OpenStreetMap. The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates. (switched)
+- `113.png` large-text: Settings › Privacy and security › OpenStreetMap. The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates. (switched)
   - OpenStreetMap. The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates.: switched on, then back
-- `111.png` large-text: Settings › Privacy and security › Offline mode (switched)
+- `114.png` large-text: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `112.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `115.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `113.png` large-text: Settings › Privacy and security › Rough location for outside services (switched)
+- `116.png` large-text: Settings › Privacy and security › Rough location for outside services (switched)
   - Rough location for outside services: switched on, then back
-- `114.png` large-text: Settings › Privacy and security › What this app sent. 7 addresses this month
+- `117.png` large-text: Settings › Privacy and security › What this app sent. 7 addresses this month
   - What this app sent. 7 addresses this month: opened What this app sent
-- `115.png` large-text: Settings › Privacy and security › Share today's forecast (switched)
+- `118.png` large-text: Settings › Privacy and security › Share today's forecast (switched)
   - Share today's forecast: switched (no change shown), then back
-  - Help: did nothing on screen
-- `116.png` large-text: Settings › About
+- `119.png` large-text: Settings › Help
+  - Help: opened Help
+  - Where does the weather come from?: did nothing on screen
+  - How do I add a place?: did nothing on screen
+  - Why didn't I get a warning?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `120.png` large-text: Settings › About
   - About: opened About
-- `117.png` large-text: Settings › About › App version, 0.22.0 (over the page)
+- `121.png` large-text: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `118.png` large-text: Settings › About › Core version, 0.33.0 (over the page)
+- `122.png` large-text: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
