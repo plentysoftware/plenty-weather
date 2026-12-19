@@ -43,9 +43,16 @@ warnings = {"data": [{"id": "QLD_PW014_IDQ21035", "type": "severe_thunderstorm_w
 raw = {"bomObs": json.dumps(obs), "bomDaily": json.dumps(daily), "bomHourly": json.dumps(hourly), "bomWarnings": json.dumps(warnings), "om": None, "air": None, "at": 1}
 os.makedirs(f"{out}/weather", exist_ok=True)
 json.dump(raw, open(f"{out}/weather/seed-aitkenvale.json", "w"))
+# the made-up person has already been told of these two warnings (0.20.4's seen list, taken over at the first start):
+# otherwise their notice drops down over the first screens just as the check reads them (Join Plenty Connect, 19 Dec)
+def ms(t):
+    return int(dt.datetime.strptime(t, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc).timestamp() * 1000)
+seen = "".join(f'<long name="seed-aitkenvale|{x["id"]}|{ms(x["issue_time"])}" value="{int(time.time() * 1000)}" />' for x in warnings["data"])
+os.makedirs(f"{out}/shared_prefs", exist_ok=True)
+open(f"{out}/shared_prefs/plenty_weather_seen.xml", "w").write("<?xml version='1.0' encoding='utf-8' standalone='yes' ?><map>" + seen + "</map>")
 PY
 adb push /tmp/weather-seed /data/local/tmp/ >/dev/null
 adb shell chmod -R 755 /data/local/tmp/weather-seed
-adb shell run-as "$PKG" sh -c "'mkdir -p files/weather && cp /data/local/tmp/weather-seed/places.json files/places.json && cp /data/local/tmp/weather-seed/weather/seed-aitkenvale.json files/weather/seed-aitkenvale.json'"
+adb shell run-as "$PKG" sh -c "'mkdir -p files/weather && cp /data/local/tmp/weather-seed/places.json files/places.json && cp /data/local/tmp/weather-seed/weather/seed-aitkenvale.json files/weather/seed-aitkenvale.json && mkdir -p shared_prefs && cp /data/local/tmp/weather-seed/shared_prefs/plenty_weather_seen.xml shared_prefs/plenty_weather_seen.xml'"
 adb shell rm -rf /data/local/tmp/weather-seed
 echo "seeded"
