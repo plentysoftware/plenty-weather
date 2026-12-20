@@ -156,6 +156,6 @@ mod tests {
         assert_eq!(degrees("ESE"), Some(112.5));
         assert_eq!(degrees(" wnw "), Some(292.5));
         assert_eq!(degrees("nonsense"), None);
-        assert!((km(-19.26, 146.82, -19.26, 146.81) - 10.0).abs() < 1.5);
+        assert!((km(-19.26, 146.82, -19.26, 146.915) - 10.0).abs() < 1.5);
     }
 }

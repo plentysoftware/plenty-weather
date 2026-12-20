@@ -165,10 +165,7 @@ mod tests {
                 "https://api.weather.bom.gov.au/v1/locations/rk86kv/warnings",
                 "bom-rk86kv-warnings.json",
             ),
-            (
-                "https://api.open-meteo.com/",
-                "om-forecast-aitkenvale.json",
-            ),
+            ("https://api.open-meteo.com/", "om-forecast-aitkenvale.json"),
             (
                 "https://air-quality-api.open-meteo.com/",
                 "om-air-aitkenvale.json",

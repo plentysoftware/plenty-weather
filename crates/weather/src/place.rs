@@ -324,7 +324,7 @@ mod tests {
         assert_eq!(back, p);
         let mut new = ids();
         let odd = Place::from_json(
-            &json!({"lat": "-19.25", "lon": 146.79, "name": " ", "geohash": "rk8-64u!fxyzab", "mine": true}),
+            &json!({"lat": "-19.25", "lon": 146.79, "name": " ", "geohash": "rk8-6ky!h5pzab", "mine": true}),
             &mut new,
         )
         .unwrap();
