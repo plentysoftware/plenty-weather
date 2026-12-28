@@ -1,0 +1,268 @@
+# Screens check: org.plentysoftware.weather.debug
+
+## Problems
+
+None.
+
+The app's language: en-AU.
+
+(sideways: Android didn't turn the screen; it's made 2400 × 1080 instead)
+
+## sideways
+
+- `001.png` sideways: Join Plenty Connect
+- `002.png` sideways: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` sideways: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` sideways: main screen
+- `005.png` sideways: the Hourly tab
+  - Hourly tab: pictured
+- `006.png` sideways: the Week tab
+  - Week tab: pictured
+- `007.png` sideways: the Radar tab
+  - Radar tab: pictured
+- `008.png` sideways: the Alerts tab
+  - Alerts tab: pictured
+- `009.png` sideways: Settings
+- `010.png` sideways: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `011.png` sideways: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `012.png` sideways: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `013.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `014.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `015.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+  - Lock the sync files, Not locked: did nothing on screen
+- `016.png` sideways: Settings › Your data
+  - Your data: opened Your data
+  - Choose what to export: did nothing on screen
+  - Choose what to import: opened another app or Android's own screen
+- `017.png` sideways: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `018.png` sideways: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `019.png` sideways: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `020.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - What's stored: did nothing on screen
+- `021.png` sideways: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `022.png` sideways: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `023.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
+- `024.png` sideways: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `025.png` sideways: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+  - Back up now, Never: did nothing on screen
+  - Restore from a backup: opened another app or Android's own screen
+  - Recycle bin: did nothing on screen
+- `026.png` sideways: Settings › Places
+  - Places: opened Places
+- `027.png` sideways: Settings › Places › More for Aitkenvale (over the page)
+  - More for Aitkenvale: opened a dialog
+- `028.png` sideways: Settings › Places › More for Cairns (over the page)
+  - More for Cairns: opened a dialog
+- `029.png` sideways: Settings › Places › More for London (over the page)
+  - More for London: opened a dialog
+- `030.png` sideways: Settings › Places › Use my location (over the page)
+  - Use my location: opened a dialog
+- `031.png` sideways: Settings › Places › Pick on a map
+  - Pick on a map: opened Pick on a map
+- `032.png` sideways: Settings › Places › Pick on a map › Map. Tap to drop the pin (over the page)
+  - Map. Tap to drop the pin: changed the page
+  - Zoom in: did nothing on screen
+  - Zoom out: did nothing on screen
+- `033.png` sideways: Settings › Places › Pick on a map › Add (back to Places)
+  - Add: closed Pick on a map, back to Places
+  - (opened Pick on a map again to carry on)
+- `034.png` sideways: Settings › Places › Enter coordinates or paste a map link (over the page)
+  - Enter coordinates or paste a map link: opened a dialog
+- `035.png` sideways: Settings › Places › Import from Plenty Maps (over the page)
+  - Import from Plenty Maps: opened a dialog
+- `036.png` sideways: Settings › Weather sources
+  - Weather sources: opened Weather sources
+- `037.png` sideways: Settings › Weather sources › Forecast and written outlook, BOM (over the page)
+  - Forecast and written outlook, BOM: opened a dialog
+  - Hourly and 14 days, Best match: did nothing on screen
+- `038.png` sideways: Settings › Weather sources › Current conditions, Nearest BOM station (over the page)
+  - Current conditions, Nearest BOM station: opened a dialog
+- `039.png` sideways: Settings › Weather sources › Rain radar, BOM (over the page)
+  - Rain radar, BOM: opened a dialog
+- `040.png` sideways: Settings › Weather sources › Warnings, BOM (over the page)
+  - Warnings, BOM: opened a dialog
+- `041.png` sideways: Settings › Weather sources › Air quality and pollen, Open-Meteo (over the page)
+  - Air quality and pollen, Open-Meteo: opened a dialog
+- `042.png` sideways: Settings › Weather sources › How to reach Open-Meteo, Free service (over the page)
+  - How to reach Open-Meteo, Free service: opened a dialog
+- `043.png` sideways: Settings › Weather units
+  - Weather units: opened Weather units
+- `044.png` sideways: Settings › Weather units › Wind, From Format: km/h (over the page)
+  - Wind, From Format: km/h: opened a dialog
+- `045.png` sideways: Settings › Weather units › Pressure, From Format: hPa (over the page)
+  - Pressure, From Format: hPa: opened a dialog
+- `046.png` sideways: Settings › Weather units › Format
+  - Format: opened Format
+- `047.png` sideways: Settings › Weather units › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+  - Temperature, Region default: Celsius (°C): did nothing on screen
+- `048.png` sideways: Settings › Weather units › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `049.png` sideways: Settings › Weather units › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+  - Energy, Region default: Kilojoules (kJ): did nothing on screen
+- `050.png` sideways: Settings › Weather units › Format › Date format, Region default: 27/12/2026 (over the page)
+  - Date format, Region default: 27/12/2026: opened a dialog
+  - Time format, Region default: 12-hour: did nothing on screen
+- `051.png` sideways: Settings › Weather units › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `052.png` sideways: Settings › Today screen
+  - Today screen: opened Today screen
+- `053.png` sideways: Settings › Today screen › Wind (switched)
+  - Wind: switched on, then back
+- `054.png` sideways: Settings › Today screen › Rain (switched)
+  - Rain: switched (no change shown), then back
+- `055.png` sideways: Settings › Today screen › Air quality (switched)
+  - Air quality: switched on, then back
+- `056.png` sideways: Settings › Today screen › Humidity (switched)
+  - Humidity: switched on, then back
+- `057.png` sideways: Settings › Today screen › UV index (switched)
+  - UV index: switched on, then back
+- `058.png` sideways: Settings › Today screen › Visibility (switched)
+  - Visibility: switched on, then back
+- `059.png` sideways: Settings › Today screen › Pressure (switched)
+  - Pressure: switched on, then back
+- `060.png` sideways: Settings › Today screen › Feels like (switched)
+  - Feels like: switched on, then back
+- `061.png` sideways: Settings › Today screen › Sunrise and sunset (switched)
+  - Sunrise and sunset: switched (no change shown), then back
+- `062.png` sideways: Settings › Today screen › Moon (switched)
+  - Moon: switched on, then back
+- `063.png` sideways: Settings › Today screen › Fire danger (switched)
+  - Fire danger: switched on, then back
+- `064.png` sideways: Settings › Today screen › Pollen (switched)
+  - Pollen: switched on, then back
+- `065.png` sideways: Settings › Connection check (over the page)
+  - Connection check: opened a dialog
+- `066.png` sideways: Settings › Notifications
+  - Notifications: opened Notifications
+- `067.png` sideways: Settings › Notifications › Weather warnings (switched)
+  - Weather warnings: switched on, then back
+- `068.png` sideways: Settings › Notifications › Emergencies get through Do Not Disturb (switched)
+  - Emergencies get through Do Not Disturb: switched (no change shown), then back
+- `069.png` sideways: Settings › Notifications › Which places, All my places (over the page)
+  - Which places, All my places: opened a dialog
+- `070.png` sideways: Settings › Notifications › Check every, 30 minutes (over the page)
+  - Check every, 30 minutes: opened a dialog
+- `071.png` sideways: Settings › Notifications › Rain starting soon (switched)
+  - Rain starting soon: switched on, then back
+- `072.png` sideways: Settings › Notifications › Daily forecast, Off (over the page)
+  - Daily forecast, Off: opened a dialog
+  - Notification settings: opened another app or Android's own screen
+- `073.png` sideways: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. For BOM warnings, rain starting soon and the morning forecast (pick which in Notification settings).: did nothing on screen
+  - Through Do Not Disturb, Not allowed. Lets emergency warnings (cyclones, the most serious storms) sound even when Do Not Disturb is on. Only if you turn on "Emergencies get through Do Not Disturb" in Notification settings.: opened another app or Android's own screen
+  - Battery, Not allowed. Lets Android run Weather's warning checks and widget updates on time. Without it, Android may hold them back to save battery, so a warning can come late.: did nothing on screen
+  - Internet, Allowed. To ask BOM and Open-Meteo for the weather, and your Plenty Connect server for your places if you use one. Android gives every app this one: it can't be turned off.: did nothing on screen
+  - App permissions: opened another app or Android's own screen
+  - Make it yours: did nothing on screen
+- `074.png` sideways: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `075.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `076.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched (no change shown), then back
+- `077.png` sideways: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched (no change shown), then back
+- `078.png` sideways: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `079.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched (no change shown), then back
+- `080.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `081.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `082.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `083.png` sideways: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `084.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `085.png` sideways: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `086.png` sideways: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched (no change shown), then back
+- `087.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `088.png` sideways: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `089.png` sideways: Settings › Language and region
+  - Language and region: opened Language and region
+- `090.png` sideways: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `091.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `092.png` sideways: Settings › Language and region › Format
+  - Format: opened Format
+- `093.png` sideways: Settings › Format
+  - Format: opened Format
+- `094.png` sideways: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `095.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+  - App lock, Off: opened a list of 12 choices
+- `096.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `097.png` sideways: Settings › Privacy and security › Bureau of Meteorology. Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off. (switched)
+  - Bureau of Meteorology. Forecasts, observations, warnings and radar pictures for places in Australia (api.weather.bom.gov.au, and ftp.bom.gov.au for the radar). Off: Open-Meteo gives the forecast, and the radar and warnings are off.: switched on, then back
+- `098.png` sideways: Settings › Privacy and security › Bureau of Meteorology (switched)
+  - Bureau of Meteorology: switched (no change shown), then back
+  - Hourly detail, the 14 days, the next hour, air quality and place search (api.open-meteo.com, or your own key or server). The weather can't be shown without it.: did nothing on screen
+- `099.png` sideways: Settings › Privacy and security › OpenStreetMap. The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates. (switched)
+  - OpenStreetMap. The map for Pick on a map (tile.openstreetmap.org), only while it's open, and a name for a point outside Australia (nominatim.openstreetmap.org is sent the point, at most once a second). Off: Pick on a map isn't offered, and a point outside Australia is named by its coordinates.: switched on, then back
+- `100.png` sideways: Settings › Privacy and security › OpenStreetMap (switched)
+  - OpenStreetMap: switched (no change shown), then back
+- `101.png` sideways: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `102.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `103.png` sideways: Settings › Privacy and security › Rough location for outside services (switched)
+  - Rough location for outside services: switched on, then back
+- `104.png` sideways: Settings › Privacy and security › What this app sent. 7 addresses this month
+  - What this app sent. 7 addresses this month: opened What this app sent
+- `105.png` sideways: Settings › Privacy and security › Share today's forecast (switched)
+  - Share today's forecast: switched (no change shown), then back
+- `106.png` sideways: Settings › Help
+  - Help: opened Help
+  - Where does the weather come from?: did nothing on screen
+  - How do I add a place?: did nothing on screen
+  - Why didn't I get a warning?: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `107.png` sideways: Settings › About
+  - About: opened About
+- `108.png` sideways: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `109.png` sideways: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
